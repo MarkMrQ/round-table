@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round Table | Plan a night together</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--ink:#193f35;--pine:#174b3a;--muted:#58695f;--line:#dedfd5;--paper:#fffefa;--cream:#f7f6ef;--rust:#a24227;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid #c9d0c4;border-radius:10px;padding:10px 14px;min-width:0}
+button,select{cursor:pointer}button{font-weight:600;font-size:14px;line-height:1.35;min-height:42px}
+button:hover,select:hover{border-color:var(--pine)}button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #247a92;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary,[aria-pressed=true].person{background:var(--pine);color:white;border-color:var(--pine)}
+.link{background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding:5px 2px;color:var(--pine)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(36px,5vw,58px)}h2{font-size:30px}h3{font-size:23px}
+main,.bar{width:min(1110px,93%);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.row,.spread,.brand,nav,.person,.tools,.fields{display:flex;align-items:center;gap:12px}
+.bar,.spread{justify-content:space-between}.bar{min-height:74px;padding:10px 0}.brand{font: bold 24px var(--serif);letter-spacing:-.04em;gap:9px}
+.brand svg{height:38px;width:38px}
+nav{gap:4px;background:#eeefe7;padding:4px;border-radius:13px}nav button{background:transparent;border-color:transparent;padding:8px 18px;min-height:36px}
+nav button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #1d382219;border-color:#e1e4dc}
+.hero{padding:36px 0 24px;position:relative;isolation:isolate}
+.hero p{margin-top:10px;color:var(--muted);max-width:70%}.hero svg{position:absolute;height:135px;width:255px;right:2%;top:9px;z-index:-1}
+.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:var(--rust);margin-bottom:7px}
+.people{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:15px}
+.person{gap:10px;text-align:left;padding:13px 10px;border:1px solid var(--line);border-radius:14px;position:relative;font-size:16px;box-shadow:0 2px 3px #283e2c04}
+.person small{display:block;font-weight:400;font-size:12px;opacity:.87;margin-top:3px}
+.avatar{background:var(--tint);display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;font:21px var(--serif);color:var(--ink)}
+.person[aria-pressed=true] .avatar{background:#e2eccb}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
+.info{background:#f2ecdc;border:1px solid #e8dfc7;padding:16px 20px;font-size:14px;border-radius:14px;color:#584323;overflow-wrap:anywhere}
+.info p+p,.note+.note{margin-top:7px}.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.info .link{min-height:auto;margin-left:10px}
+.bad{color:#8f2f25}.muted,small{color:var(--muted);font-size:14px}button small{color:inherit}
+.counts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
+.prefer{--tone:#684476;--fill:#f1e7f6}.yes{--tone:#245f42;--fill:#e2efde}.limit{--tone:#87550d;--fill:#f9eacf}.no{--tone:#a13928;--fill:#fbe2da}.ask{--tone:#4d5c6e;--fill:#e9ecf0}
+.stat{background:var(--fill);color:var(--tone);border:2px solid transparent;display:flex;justify-content:space-between;align-items:center;padding:13px 17px;border-radius:14px;font-size:15px;gap:5px}
+.stat:hover,.stat[aria-pressed=true]{border-color:var(--tone)}.stat b{font:32px var(--serif)}
+.tools{flex-wrap:wrap;margin:15px 0}.tools input{flex:1;min-width:150px}.tools select{max-width:100%}
+.tablebox{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:14px}
+th,td{padding:12px 15px;border-bottom:1px solid #e9ebe3;text-align:center;min-width:102px}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--paper);min-width:170px;z-index:1}
+thead th,thead th:first-child{position:sticky;top:0;background:#eef0e7;z-index:2;white-space:nowrap}thead th:first-child{z-index:3}
+tbody tr:hover th,tbody tr:hover td{background:#f7f8f2}
+th small{display:block;font-size:12px;font-weight:400}
+.pill{background:var(--fill);color:var(--tone);font-weight:650;font-size:13px;display:inline-block;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.empty{text-align:center;padding:35px 12px}.empty p{margin:10px auto}
+#matrixHelp{margin:8px 0;font-size:13px}
+.fields{align-items:flex-start;flex-wrap:wrap}.fields label{flex:1;min-width:min(100%,260px);font-size:14px;font-weight:600}
+textarea{display:block;resize:vertical;width:100%;font-weight:400;margin:6px 0 10px;font-size:16px}
+#choose{font-size:18px;font-weight:600}.checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:7px}.checks input{width:19px;height:19px;accent-color:var(--pine)}
+.progress{height:6px;border-radius:20px;background:#e1e6dc;margin-top:12px;overflow:hidden}.progress span{display:block;height:100%;background:#38875b}
+#editor .tools{position:sticky;top:0;z-index:4;background:var(--cream);padding:10px 0;margin:0}
+#edRows{margin-bottom:16px}.sectionHead{margin:20px 0 9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);font-size:15px;padding:7px 0}
+.item select option{background:white;color:var(--ink)}.item select{font-size:16px;background:var(--fill);color:var(--tone);border-color:transparent;padding:7px 5px;max-width:51%;min-height:42px}
+.bottom{position:sticky;bottom:0;background:var(--paper);padding:12px 16px;z-index:5;border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 18px #364c3910}
+footer{padding:24px 0 48px;font-size:13px;color:var(--muted)}footer p+p{margin-top:7px}
+dialog{background:var(--paper);color:inherit;padding:24px;border:1px solid var(--line);border-radius:18px;width:min(94%,600px);max-height:90dvh}
+dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
+#alert{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:10px;padding:13px 24px;z-index:20;width:max-content;max-width:91%;box-shadow:0 4px 24px #2b382d24}
+#alert:empty,[hidden]{display:none!important}.wrap{flex-wrap:wrap}#disk{color:var(--rust);font-size:14px}
+@media(max-width:930px){.people{grid-template-columns:repeat(3,1fr)}.stat{font-size:14px;padding:10px}.hero svg{width:22%}.grid{grid-template-columns:1fr}}
+@media(max-width:710px){.bar{flex-wrap:wrap;gap:9px}.bar nav{order:3;width:100%}nav button{flex:1}.hero{padding:23px 0 16px}.hero svg{display:none}.hero p{max-width:none;font-size:15px}.people{gap:7px}.person{font-size:14px;gap:6px;padding:10px 8px}.avatar{width:30px;height:30px;font-size:17px}.counts{grid-template-columns:1fr 1fr;gap:7px}.stat b{font-size:27px}.stat{padding:9px 12px}.card{padding:15px}.tools{gap:7px}.tools input{min-width:100%}.tools select{flex:1;width:40%;padding:10px 5px}.info{padding:12px}.spread{gap:8px;flex-wrap:wrap}th,td{min-width:90px;padding:10px 7px}th:first-child{min-width:117px;max-width:132px}.brand{font-size:22px}.bottom{font-size:13px;padding:10px}.row{gap:7px}h2{font-size:26px}.card .row{flex-wrap:wrap}.bottom button{padding:9px}.bottom .muted{font-size:12px}.item{font-size:14px}.pill{font-size:12px;padding:5px 8px}}
+@media(max-width:500px){.people{grid-template-columns:repeat(2,1fr)}.person{padding:9px 12px;gap:9px}.stat{font-size:13px;padding:8px}.tools input{width:100%}#editSearch{min-width:130px;width:40%}dialog{padding:16px}}
+@media(max-width:980px){.counts{grid-template-columns:1fr 1fr}.counts .stat:last-child{grid-column:1/-1}}
+#club .hero svg{top:12px}
+#club .hero p{max-width:71%}
+#desk{margin:4px 0 18px}
+#sections{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #d6dacd;border-bottom:1px solid #d6dacd;padding:10px 0;margin:12px 0 22px}
+#sections button{background:transparent;flex:auto;border-color:transparent;padding:10px 12px}
+#sections button:hover{border-color:var(--pine)}
+#sections button[aria-pressed=true]{color:white;background:var(--pine)}
+#hubHome .intro{padding:21px 24px;color:#fff9e7;background:#193f35;border-radius:17px}
+#hubHome .intro p{font-size:14px;color:#d4e5d6;margin-top:8px}
+#hubHome .intro button{background:#e2eccb; color:#193f35;border:none}
+.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.shelf{display:flex;flex-direction:column;align-items:stretch;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-align:left;padding:19px;font-weight:400;font-size:15px;overflow-wrap:anywhere}
+.shelf .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.shelf .tileIcon{width:46px;height:46px;background:var(--chip);display:grid;place-items:center;border-radius:50%}
+.tileIcon svg{width:25px;height:25px}
+.shelf .stitle{font:26px var(--serif);letter-spacing:-.03em}
+.shelf .go{font-weight:bold;font-size:13px;margin-top:auto;padding-top:5px}
+.shelf small{color:var(--muted)}
+#shelfNote{margin:6px 0 12px;max-width:860px}
+#voteArea .tablebox{max-height:65vh}
+#voteArea th:first-child{min-width:195px;max-width:285px;overflow-wrap:anywhere}
+#voteArea td{min-width:108px;padding:8px}
+#voteArea small{margin-top:4px}
+#voteArea .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+#club a,#voteArea .remove{color:var(--pine);font-size:12px;font-weight:500;line-height:1.6;text-decoration:underline;text-underline-offset:2px}
+#voteArea .remove{min-height:26px;color:var(--muted);background:none;border:none;padding:0}
+.pick{display:inline-flex;gap:3px}
+.pick button{padding:8px 7px;min-width:43px;font-weight:600;background:white;font-size:13px;border-radius:8px}
+.pick button[aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+#club .summary{border-radius:13px;padding:14px 18px;background:#e7ecdc;font-size:14px;margin:12px 0;overflow-wrap:anywhere}
+#club .summary b{display:block;font-size:16px;margin-bottom:4px}
+#club .summary ol{margin:9px 0;padding-left:22px}
+#club .summary li{padding:4px 0}
+#club .summary a{margin-left:8px}
+#newPick label{display:block;margin:12px 0;flex:1;min-width:0;font-weight:600;font-size:14px}
+#newPick input,#newPick select{display:block;width:100%;margin-top:4px;font-weight:400;font-size:16px}
+#previewVotes{margin:10px 0;overflow-y:auto;max-height:25vh}
+#guide summary{cursor:pointer;font-weight:600}
+#guide p{margin-top:10px}
+#hubPairs .card{overflow-wrap:anywhere;margin:12px 0}
+#hubPairs p{margin-top:7px}
+#hubPairs .meter{height:6px;background:#eeeede;margin:14px 0;border-radius:4px}
+#hubPairs .meter div{height:100%;background:#428164;border-radius:4px}
+#hubPairs details{margin-top:12px}
+#hubPairs summary{cursor:pointer}
+#hubPairs .link{min-height:32px}
+#hubHome .summary{margin-top:16px}
+#hubVotes .tablebox th:first-child{z-index:1}
+#hubVotes .tablebox thead th:first-child{z-index:3}
+#hubVotes .tablebox thead th{z-index:2}
+#clubEmpty{padding:24px}
+@media(max-width:930px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){#club .hero p{max-width:100%}#desk{flex-wrap:wrap;justify-content:flex-start}#desk button{font-size:13px;padding:9px}#sections{gap:4px}#sections button{padding:7px 10px;font-size:14px}.shelf{padding:14px;gap:6px;font-size:14px}.shelves{gap:9px}.shelf .stitle{font-size:22px}.shelf .tileIcon{width:36px;height:36px}.tileIcon svg{width:21px;height:21px}#hubHome .intro{padding:17px}#hubHome .intro h2{font-size:24px}#voteArea th:first-child{min-width:113px;max-width:138px}#voteArea td{min-width:96px;padding:6px 4px}#voteArea th{font-size:13px}#voteArea .pill{white-space:normal}#voteArea .actions{gap:7px}.pick button{min-width:41px;padding:8px 4px}#identity{gap:8px}#identity select{max-width:100%}#voteArea .tablebox{max-height:60vh}.brand{font-size:21px}#backup{font-size:13px}}
+@media(max-width:365px){.shelves{grid-template-columns:1fr}}
+#profileExtras,#drinksStart{scroll-margin:16px}
+#profileExtras p,.cupBoard p,#mealPlan p{margin:8px 0}
+.dietFields,.cups,.serveGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0}
+.dietFields label,.cups label,.longField{font-size:14px;font-weight:650;display:block;min-width:0}
+.dietFields select,.cups input:not([type=checkbox]){width:100%;margin-top:7px;display:block;font-weight:400;font-size:16px;padding:10px}
+.cups>div{border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}
+.cups label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:16px}
+.cups input[type=checkbox]{accent-color:var(--pine);width:20px;height:20px;margin:0}
+.cups>div:has(input:checked){background:#e7efdc;border-color:#95b897}
+#drinksStart{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+#shortReply{margin-top:16px}
+#mealPlan,.cupBoard{overflow-wrap:anywhere}
+#mealPlan .card{padding:18px}
+#mealPlan .pairRow,.serveLine{padding:12px 0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line)}
+#mealPlan .pairRow:last-child,.serveLine:last-child{border-bottom:0}
+#mealPlan .pairRow b{font-size:15px}
+#mealPlan .pairRow>div{white-space:pre-wrap;font-size:14px}
+#mealPlan .pairRow button,.serveLine button{padding:0;text-align:left;min-height:28px;align-self:start}
+#checkDiet,.attention{background:#fff0d6;color:#6b4612;border-radius:10px;padding:12px;font-size:14px}
+#mealPlan .attention{margin-top:12px}
+.serveGrid .card{padding:15px;margin:0;display:flex;flex-direction:column;gap:7px}
+.serveGrid strong{font:23px var(--serif)}
+.serveGrid .pill{align-self:flex-start}
+.cupBoard h3{margin-bottom:5px}
+.cupBoard .serveLine div{white-space:pre-wrap}
+#review{max-height:28vh;overflow:auto}
+@media(max-width:940px){.dietFields,.cups,.serveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dietFields,.cups,.serveGrid{grid-template-columns:1fr;gap:10px}#mealPlan .pairRow,.serveLine{grid-template-columns:76px minmax(0,1fr)}.serveGrid .card{gap:4px}#profileExtras h2{font-size:23px}.dietFields select{max-width:100%}.longField{overflow-wrap:anywhere}}
+#voteArea .history{width:148px;display:block;margin:7px auto 1px;padding:8px 4px;min-height:40px;font-size:14px;background:#f7f7f1}
+#voteArea .history:has(option:checked:not([value=""])){border-color:#40755f;color:#163d34;background:#e8f2e3}
+#voteArea .tablebox th:first-child{min-width:210px}
+#voteArea .actions{gap:9px}
+#pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0}
+#pager button{min-height:38px}
+.buyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.buyBlock{background:#eeefe6;border-radius:12px;padding:13px;font-size:14px;overflow-wrap:anywhere}
+.buyBlock summary{font-weight:bold;cursor:pointer}
+.buyLine{padding:9px 0;display:grid;gap:4px;border-top:1px solid #d5dacd;margin-top:8px}
+.buyLine small{font-size:12px}
+#publicID{align-items:center;flex-wrap:wrap;gap:8px}
+#publicID input{flex:1;min-width:135px}
+#publicID button{white-space:nowrap}
+#publicID .muted{flex-basis:100%}
+#baseField select,#ownField select{max-width:100%}
+@media(max-width:710px){.buyGrid{grid-template-columns:1fr}#voteArea .tablebox th:first-child{min-width:128px;max-width:145px}#voteArea .history{width:134px;font-size:16px}#pager{gap:6px}#pager button{padding:7px}#genreFilter{flex-basis:100%}#stockBtns{flex-wrap:wrap}#publicID input{width:100%}}
+#publicID{background:#fffefa;border:1px solid #d5dacd;margin:6px 0 16px}
+#publicID form{gap:14px}#publicID p{margin:9px 0 0}
+#publicID #first{min-height:46px}
+#club .hero h1{max-width:75%}
+#club .hero{padding-top:46px}
+#club .hero p{line-height:1.55}
+.welcomeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.welcomeGrid section{text-align:left;padding:22px;border-radius:16px;background:#dfead7}
+.welcomeGrid section:nth-child(2){background:#f8e5ce}
+.welcomeGrid section:nth-child(3){background:#e8e4f2}
+.welcomeGrid h3{margin:12px 0 7px;font-size:26px}
+.welcomeGrid p{font-size:15px}
+.welcomeGrid svg{height:28px;width:28px}
+#clubEmpty{border:0;background:transparent;padding:0}
+#identity{padding:10px 14px}
+#identity .primary{margin-left:auto}
+@media(max-width:710px){.welcomeGrid{grid-template-columns:1fr;gap:8px}.welcomeGrid section{padding:16px}.welcomeGrid h3{font-size:22px;margin-top:3px}.welcomeGrid svg{float:right}#publicID #first{width:100%;flex-basis:100%}#club .hero h1{max-width:100%}#club .hero{padding-top:24px}#publicID form{gap:7px}#publicID form button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="#fff9df" stroke-width="2" stroke-linecap="round"><circle cx="21" cy="21" r="21" fill="#174b3a" stroke="none"/><circle cx="21" cy="21" r="10"/><path d="M7 12v7q2 3 4 0v-7M9 12v18M33 30V12q-4 3-3 10h3M17 25q4-8 9-9-1 8-7 7"/></svg>Round Table</div>
+<nav hidden id="navigation" aria-label="Views"><button id="plannerTab" aria-pressed="true">Group plans</button><button id="editorTab" aria-pressed="false">Food &amp; drinks</button></nav>
+<button hidden id="backup">Private backup ↓</button><span id="guestTag" class="muted" hidden>Guest checklist</span>
+</div></header>
+<main>
+
+<p id="disk" role="status"></p>
+<p id="loading" class="card">To use the interactive hub, download this file and open it in a browser with JavaScript enabled.</p>
+<section id="club" hidden>
+<div class="hero">
+<div class="eyebrow" id="clubTag">Round Table &nbsp; / &nbsp; Private host</div>
+<h1 id="clubTitle">What’s the plan?</h1>
+<p id="clubIntro">Pick the people coming. Find a meal, music and something to do together.</p>
+<svg aria-hidden="true" viewBox="0 0 250 140" stroke="#193f35" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="130" cy="122" rx="110" ry="6" fill="#e2e1d5" stroke="none"/>
+<g transform="rotate(-13 92 75)">
+<rect x="28" y="23" width="100" height="93" rx="6" fill="#f3be75"/>
+<path d="M37 39h42m-42 7h30m-30 7h16" fill="none"/>
+<circle cx="116" cy="69" r="52" fill="#193f35"/>
+<g fill="none" stroke="#658779" stroke-width="1"><circle cx="116" cy="69" r="46"/><circle cx="116" cy="69" r="42"/><circle cx="116" cy="69" r="32"/><circle cx="116" cy="69" r="28"/></g>
+<circle cx="116" cy="69" r="18" fill="#eb8363"/><circle cx="116" cy="69" r="4" fill="#fff9df"/></g>
+<g transform="rotate(13 186 80)"><rect x="156" y="51" width="66" height="67" rx="11" fill="#fffefa"/>
+<path d="M157 61q0-12 9-16h52q11 0 11 11v48l-8 9V61q0-10-10-10h-48Z" fill="#b3c99e"/>
+<g fill="#bc5035" stroke="none"><circle cx="173" cy="68" r="5"/><circle cx="205" cy="68" r="5"/><circle cx="173" cy="101" r="5"/><circle cx="205" cy="101" r="5"/><circle cx="189" cy="84" r="5"/></g></g>
+<path d="M182 7l4 12 11 3-11 3-4 12-4-12-11-3 11-3Z" fill="#efb449"/><path d="M12 75h14M19 68v14m211-58h12m-6-6v12" fill="none"/>
+</svg></div>
+<div id="hostPick">
+<div class="spread" style="margin-bottom:6px"><strong id="headCount"></strong><div class="row"><button id="everyone" class="link">Everyone</button><button id="clear" class="link">Clear</button></div></div>
+<div id="people" class="people"></div>
+
+</div>
+<div id="publicID" class="card">
+<form id="enter" class="row wrap"><label for="first"><b>First name</b></label><input id="first" maxlength="36" placeholder="Use the name your host knows" autocomplete="given-name" required><button class="primary" type="submit">Start planning →</button></form>
+<p class="muted" id="privacy">Only you can see your answers in this tab. Save a reply before closing. Your host receives it when you send it.</p>
+<div id="inside" class="spread" hidden><strong id="personal"></strong><button class="link" id="restart">Change name</button></div>
+<p role="alert" id="nameError" class="bad"></p></div>
+<div class="spread card" id="identity" hidden><select id="who" hidden aria-label="Profile"></select><button id="resumePicks">Load my reply</button><button id="submitVotes" class="primary">Send my picks</button></div>
+<div class="spread" id="desk">
+<div class="row wrap"><button id="invite">Save guest form ↓</button><button id="readBallot">Import votes</button></div>
+<button id="planText" class="primary">Share tonight’s picks</button>
+</div>
+<div class="sections" id="sections" aria-label="Round Table sections"></div>
+<div id="hubHome"></div>
+<div id="hubVotes" hidden>
+<div class="spread"><h2 id="shelfTitle"></h2><button class="primary" id="newTitle">+ Add a pick</button></div>
+<p class="muted" id="shelfNote"></p>
+<div class="tools"><input type="search" id="findTitle" aria-label="Search suggestions" placeholder="Search suggestions"><select id="typeFilter" aria-label="Type of suggestion"></select><select id="genreFilter" hidden aria-label="Genre"></select><select id="stateFilter" aria-label="Vote filter"></select></div>
+<div id="collection"></div><div class="spread" id="stockBtns">
+<div id="pager" hidden><button id="prior">← Previous</button><small id="sliceCount"></small><button id="later">Next →</button></div><button hidden id="myShelf">Share wishlist</button></div><div id="voteArea"></div>
+<div class="spread" style="margin-top:12px"><small id="voteCount" role="status"></small><button class="link" id="shareList">Share shortlist</button></div>
+</div>
+<div class="cupBoard" id="drinksArea" hidden>
+<div class="spread"><h2>Drinks for tonight</h2><div class="row wrap"><button class="link" id="drinkDinner">Check dietary needs</button><button id="drinkEdit">Edit drinks</button></div></div>
+<div id="drinkRows"></div></div>
+<div id="hubPairs" hidden></div>
+<div id="dinnerArea" hidden><div class="spread"><h2>Dinner</h2><button id="foodEdit">Profiles &amp; private replies</button></div>
+<div id="mealPlan"></div><div id="notesBox" class="info" hidden></div>
+<div id="results" hidden>
+<div class="counts" id="counts" aria-label="Filter by group answer"></div>
+<div class="card">
+<div class="spread"><h2>Ingredient matrix</h2><button class="link" id="reset">Show all ingredients</button></div>
+<p class="muted" id="matrixHelp">“All say yes” only covers the ingredient as listed. Read the notes before cooking.</p>
+<div class="tools"><input type="search" id="search" placeholder="Search ingredients or groups" aria-label="Search ingredients or groups"><select id="category" aria-label="Ingredient group"></select><select id="filter" aria-label="Group answer"></select></div>
+<div class="spread muted" style="margin:0 0 10px"><span id="shown" role="status"></span><span id="scrollHint">Scroll across for individual answers →</span></div>
+<div class="tablebox" role="region" tabindex="0" aria-label="Comparison table" id="box"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><p id="missing" class="empty" hidden>No matches. Clear filters or check unlisted foods directly with your guests.</p></div>
+</div></div>
+<div hidden id="empty"></div>
+</div>
+<div class="card empty" id="clubEmpty" hidden></div>
+<details class="card" id="guide"><summary>How to collect votes in the group chat</summary><p>Add suggestions, then choose <b>Save guest form</b>. Send that file to the group. It has names and suggestions only. Keep the host file private.</p><p>Each person opens the form in a browser, picks their name and sends you their votes. Use <b>Import votes</b> to review each reply. For food and drinks, ask guests to send their checklist or short update privately and import it under <b>Food &amp; drinks</b>.</p><p>Save a fresh guest form when the list changes. Use <b>Share tonight’s picks</b> for the group or <b>Matches</b> for smaller plans. Copies do not sync. Save a private backup after collecting replies.</p></details>
+</section>
+<div id="editor" hidden>
+<div class="hero"><div id="kicker" class="eyebrow">Guest profiles</div><h1 id="edTitle">Food &amp; drinks</h1><p id="edIntro" style="max-width:100%"></p></div>
+<div class="card">
+<div class="spread"><div class="row"><label for="choose" id="chooseLabel">Guest</label><select id="choose"></select></div><button id="paste">Import reply</button></div>
+<div id="profileCount" class="muted" style="margin-top:14px"></div><div class="progress"><span id="meter"></span></div>
+</div>
+<details id="original" class="card" hidden><summary style="cursor:pointer;font-weight:600">Original reply · 21 December 2026</summary><div id="originalText" style="margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px"></div></details>
+<div id="edContent" hidden>
+<div id="profileExtras" class="card">
+<div class="spread"><h2>Dietary needs</h2><button class="link" id="jumpDrinks">Go to drinks ↓</button></div>
+<p class="muted">Choose what applies. Leave anything you haven’t confirmed unanswered.</p>
+<div class="dietFields">
+<label>Eating pattern<select id="diet"></select></label>
+<label>Gluten requirements<select id="gluten"></select></label>
+<label>Wheat allergy<select id="wheat"></select></label>
+</div>
+<label class="longField">Other requirements and preparation notes
+<textarea id="dietNotes" maxlength="1600" rows="2" placeholder="For example, halal, kosher, dairy-free, exceptions, or how to avoid cross-contact"></textarea></label>
+<label class="longField">Allergies &amp; cross-contact<textarea id="allergy" rows="3" placeholder="List allergens, including foods outside this list, and precautions. Write “None” only if confirmed."></textarea></label>
+<div id="checkDiet" role="status" hidden></div>
+<div class="spread" id="drinksStart"><h2>Favourite drinks</h2><button class="link" id="jumpDiet">Back to diet ↑</button></div>
+<p class="muted">Pick as many as you like. Include brands, milk preferences or how you take yours. Send your full drinks list each time.</p>
+<div class="cups">
+<div><label><input id="coffee" type="checkbox">Coffee</label><input id="coffeeNote" aria-label="Coffee order" placeholder="Flat white, decaf, oat milk…" maxlength="300"></div>
+<div><label><input id="tea" type="checkbox">Tea</label><input id="teaNote" aria-label="Tea order" placeholder="Earl Grey, green, milk, sugar…" maxlength="300"></div>
+<div><label><input id="still" type="checkbox">Still water</label><input id="stillNote" aria-label="Still water preference" placeholder="Tap, bottled, chilled…" maxlength="300"></div>
+<div><label><input id="sparkling" type="checkbox">Sparkling water</label><input id="sparklingNote" aria-label="Sparkling water preference" placeholder="Brand, lemon, ice…" maxlength="300"></div>
+<div><label><input id="soft" type="checkbox">Soft drinks</label><input id="softNote" aria-label="Favourite soft drink brands" placeholder="Coke Zero, Sprite, Fanta…" maxlength="300"></div>
+<div><label><input id="otherDrink" type="checkbox">Other drinks</label><input id="otherDrinkNote" aria-label="Other drink choices" placeholder="Orange juice, kombucha…" maxlength="300"></div>
+</div>
+<div class="checks"><label><input type="checkbox" id="anyDrink">No particular drink preference</label></div>
+<p class="muted">Separate different soft drinks or other drinks with commas. A blank choice means no answer.</p>
+<div id="shortReply" hidden><button class="primary" id="sendExtras">Send diet &amp; drinks only</button>
+<p class="muted">This private update includes dietary needs, allergies and drinks. For ingredient or cooking changes, send the full checklist.</p></div>
+</div>
+
+<div class="card">
+<h3 style="margin-bottom:14px">Before cooking</h3>
+<div class="fields">
+
+<label>Portions, preferences &amp; other foods<textarea id="notes" rows="3" placeholder="Describe limits, substitutions, favourites and anything missing from the list."></textarea></label>
+</div>
+<strong style="font-size:14px">Preparation to avoid</strong><div class="checks"><label><input id="fried" type="checkbox"> Fried food</label><label><input id="fat" type="checkbox"> High-fat dishes</label></div>
+<p class="muted" style="margin-top:8px">Unchecked methods are unconfirmed. Describe any other restrictions in the notes.</p>
+</div>
+<h2>Ingredients</h2>
+<p class="muted" style="margin-top:7px">Choose “Allergy” for each listed allergen, even if you wrote it above. Explain any limits above. Leave anything uncertain unanswered.</p>
+<div class="tools"><input id="editSearch" type="search" aria-label="Find an ingredient" placeholder="Find an ingredient"><select id="editCategory" aria-label="Filter by ingredient group"></select><button id="edReset" class="link">Clear filters</button></div>
+<div id="edRows"></div>
+<div class="bottom spread"><div><strong id="progress"></strong><div class="muted" id="saveState"></div></div><div class="row"><button id="return" class="primary">Back to plans</button><button id="send" class="primary">Send full checklist</button></div></div>
+</div>
+</div>
+<footer><p id="storageHelp"></p><p>This checklist covers 130 foods, mainly vegetables, herbs and spices. Check other ingredients, product labels, preparation and cross-contact with guests. A yes here cannot guarantee allergy safety.</p></footer>
+</main>
+<dialog id="addBox" aria-label="New suggestion">
+<div class="spread"><h2>Add a pick</h2><button data-close>Close</button></div>
+<form id="newPick">
+<label>Type<select id="newKind"></select></label>
+<label>Name or title<input id="newName" required maxlength="120" placeholder="What should we try?"></label>
+<label id="byLine">Artist or band<input id="newBy" maxlength="100"></label>
+<div class="row" id="capacity"><label>Min. players<input id="low" type="number" min="1" max="999"></label><label>Max. players<input id="high" type="number" min="1" max="999"></label></div>
+<label id="baseField" hidden>Base game<select id="parentGame"></select></label>
+<label id="ownField" hidden>Whose collection or wishlist?<select id="keeper"></select></label>
+<label id="actionField" hidden>Collection status<select id="intent"><option value="have">Already own</option><option value="want">Want to buy</option><option value="">Suggestion only</option></select></label>
+<p class="muted" id="newNote"></p>
+<p role="alert" class="bad" id="addError"></p>
+<button class="primary" type="submit">Add suggestion</button></form></dialog>
+<dialog id="transfer" aria-label="Share or import picks">
+<div class="spread"><h2 id="transferTitle"></h2><button data-close>Close</button></div>
+<p id="transferHelp"></p>
+<input id="ballotFile" type="file" accept=".txt,text/plain" aria-label="Open vote file" style="width:100%" hidden>
+<textarea id="transcript" rows="9" aria-label="Picks and votes"></textarea>
+<div id="previewVotes" class="note" role="status"></div>
+<div class="row wrap"><button id="merge" class="primary">Apply votes</button><button id="copyPicks" class="primary">Copy text</button><button id="sendPicks">Share…</button><button id="filePicks">Save text ↓</button></div>
+</dialog>
+<dialog id="importer" aria-label="Import a reply"><div class="spread"><h2 id="importTitle">Import reply</h2><button data-close>Close</button></div>
+<p>Paste one full checklist or a short diet and drinks update. Blank fields keep earlier answers. An answered drinks section replaces the previous drinks list. Review any changes to allergies before saving.</p>
+<input type="file" id="upload" accept=".txt,text/plain" aria-label="Load text reply" style="width:100%">
+<textarea rows="7" id="raw" aria-label="Paste reply" placeholder="Paste a checklist or diet and drinks update…"></textarea>
+<p id="review" role="status" class="note"></p>
+<button id="apply" class="primary" disabled>Save answers</button></dialog>
+<dialog id="out" aria-label="Share your answers"><div class="spread"><h2>Your answers</h2><button data-close>Close</button></div>
+<p>Send privately to the host. This may include personal dietary or allergy information.</p>
+<textarea id="message" rows="9" readonly aria-label="Answers to share"></textarea>
+<div class="row wrap"><button class="primary" id="share">Share…</button><button id="copy">Copy text</button><button id="download">Save text file ↓</button></div><p id="feedback" role="status"></p></dialog>
+<div id="alert" role="status"></div>
+<script id="seed" type="application/json">{"guest":true,"id":"ballot","picks":[{"kind":"Track","title":"September","by":"Earth, Wind & Fire","min":0,"max":0},{"kind":"Track","title":"Dreams","by":"Fleetwood Mac","min":0,"max":0},{"kind":"Track","title":"One More Time","by":"Daft Punk","min":0,"max":0},{"kind":"Track","title":"Dancing Queen","by":"ABBA","min":0,"max":0},{"kind":"Track","title":"Mr. Brightside","by":"The Killers","min":0,"max":0},{"kind":"Track","title":"Levitating","by":"Dua Lipa","min":0,"max":0},{"kind":"Band","title":"Queen","by":"","min":0,"max":0},{"kind":"Band","title":"Fleetwood Mac","by":"","min":0,"max":0},{"kind":"Band","title":"The Beatles","by":"","min":0,"max":0},{"kind":"Artist","title":"Beyoncé","by":"","min":0,"max":0},{"kind":"Artist","title":"David Bowie","by":"","min":0,"max":0},{"kind":"Artist","title":"Bad Bunny","by":"","min":0,"max":0},{"kind":"Album","title":"Rumours","by":"Fleetwood Mac","min":0,"max":0},{"kind":"Album","title":"Discovery","by":"Daft Punk","min":0,"max":0},{"kind":"Genre","title":"Disco","by":"","min":0,"max":0},{"kind":"Genre","title":"Rock","by":"","min":0,"max":0},{"kind":"Genre","title":"House","by":"","min":0,"max":0},{"kind":"Genre","title":"Soul","by":"","min":0,"max":0},{"kind":"Genre","title":"Reggaeton","by":"","min":0,"max":0},{"kind":"Card game","title":"Uno","by":"","min":0,"max":0},{"kind":"Card game","title":"Rummy","by":"","min":0,"max":0},{"kind":"Card game","title":"Exploding Kittens","by":"","min":0,"max":0},{"kind":"Board game","title":"Catan","by":"","min":0,"max":0},{"kind":"Board game","title":"Ticket to Ride","by":"","min":0,"max":0},{"kind":"Board game","title":"Scrabble","by":"","min":0,"max":0},{"kind":"Board game","title":"Azul","by":"","min":0,"max":0},{"kind":"Party game","title":"Charades","by":"","min":0,"max":0},{"kind":"Party game","title":"Codenames","by":"","min":0,"max":0},{"kind":"Party game","title":"Taboo","by":"","min":0,"max":0},{"kind":"Video game","title":"Mario Kart","by":"","min":0,"max":0},{"kind":"Video game","title":"Overcooked","by":"","min":0,"max":0},{"kind":"Film to watch","title":"Knives Out","by":"","min":0,"max":0},{"kind":"Film to watch","title":"The Grand Budapest Hotel","by":"","min":0,"max":0},{"kind":"Film to watch","title":"Palm Springs","by":"","min":0,"max":0},{"kind":"Show to watch","title":"The Bear","by":"","min":0,"max":0},{"kind":"Show to watch","title":"Slow Horses","by":"","min":0,"max":0},{"kind":"Show to watch","title":"Severance","by":"","min":0,"max":0},{"kind":"Film I recommend","title":"Parasite","by":"","min":0,"max":0},{"kind":"Film I recommend","title":"The Intouchables","by":"","min":0,"max":0},{"kind":"Show I recommend","title":"Breaking Bad","by":"","min":0,"max":0},{"kind":"Show I recommend","title":"Fleabag","by":"","min":0,"max":0},{"kind":"Cinema trip","title":"Interstellar (re-release idea)","by":"","min":0,"max":0},{"kind":"Cinema trip","title":"The Lord of the Rings (marathon idea)","by":"","min":0,"max":0}]}</script>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const seed = JSON.parse($('seed').textContent);
+const guest = seed.guest;
+const names=['Guest'];
+const tones = ['#efd3b2','#c9dded','#f0d7d4','#e0ddbd','#dbd3e9','#c9e2d7'];
+const groups = [["Root vegetables", ["Potatoes", "Sweet potatoes", "Carrots", "Parsnips", "Turnips", "Swede", "Beetroot", "Radishes", "Daikon", "Celeriac", "Cassava", "Yams", "Taro", "Jerusalem artichokes"]], ["Leafy greens", ["Lettuce", "Spinach", "Rocket", "Kale", "Swiss chard", "Watercress", "Endive", "Chicory", "Radicchio", "Lamb’s lettuce", "Collard greens", "Sorrel"]], ["Cabbage family", ["Broccoli", "Tenderstem broccoli", "Cauliflower", "Romanesco", "Brussels sprouts", "White cabbage", "Red cabbage", "Savoy cabbage", "Chinese cabbage", "Pak choi", "Kohlrabi"]], ["Nightshades", ["Tomatoes", "Cherry tomatoes", "Aubergines", "Red peppers", "Green peppers", "Yellow peppers", "Orange peppers", "Chilli peppers", "Jalapeños", "Padrón peppers", "Tomatillos"]], ["Onions and garlic", ["White onions", "Red onions", "Yellow onions", "Spring onions", "Shallots", "Garlic", "Leeks", "Chives", "Wild garlic"]], ["Squashes", ["Courgettes", "Cucumber", "Pumpkin", "Butternut squash", "Spaghetti squash", "Acorn squash", "Pattypan squash", "Chayote"]], ["Legumes", ["Green beans", "Runner beans", "Broad beans", "Peas", "Sugar snap peas", "Mangetout", "Chickpeas", "Lentils", "Kidney beans", "Black beans", "White beans", "Butter beans", "Pinto beans", "Edamame", "Soybeans", "Mung beans"]], ["Other ingredients", ["Asparagus", "Celery", "Fennel", "Artichokes", "Sweetcorn", "Baby corn", "Okra", "Bamboo shoots", "Bean sprouts", "Hearts of palm", "Water chestnuts", "Nopales", "Avocado", "Olives"]], ["Mushrooms", ["Button mushrooms", "Chestnut mushrooms", "Portobello", "Shiitake", "Oyster mushrooms", "Enoki", "Porcini", "Chanterelles", "Morels"]], ["Herbs and spices", ["Parsley", "Coriander", "Basil", "Mint", "Rosemary", "Thyme", "Oregano", "Dill", "Sage", "Tarragon", "Bay leaves", "Lemongrass", "Black pepper", "Paprika", "Cumin", "Turmeric", "Ginger", "Cinnamon", "Nutmeg"]], ["Pickled and fermented", ["Pickled onions", "Gherkins", "Sauerkraut", "Kimchi", "Pickled beetroot", "Pickled peppers", "Pickled garlic"]]];
+const foods = groups.flatMap(([group,list])=>list.map(name=>({group,name})));
+const N = foods.length;
+const choices = ['Unanswered','Can eat','Cannot eat','With limits','Allergy','Prefer not'];
+const tone = ['ask','yes','no','limit','no','prefer'];
+const labels = {yes:'All say yes',limit:'With limits',prefer:'Prefer not',no:'Avoid',ask:'Ask first'};
+const signs = {yes:'✓',limit:'◐',prefer:'−',no:'×',ask:'?'};
+const dietLabels={
+  diet:['Unanswered','No dietary pattern restrictions','Vegan','Vegetarian','Pescatarian','Flexitarian','Plant-based','Other / ask me'],
+  gluten:['Unanswered','No gluten restriction','Coeliac disease','Gluten-free required','Gluten sensitivity / intolerance','Prefer gluten-free','Unsure / ask me'],
+  wheat:['Unanswered','No','Yes','Unsure / ask me']
+};
+const cups={coffee:'Coffee',tea:'Tea',still:'Still water',sparkling:'Sparkling water',soft:'Soft drinks',otherDrink:'Other drinks'};
+const cupIds=Object.keys(cups), dietKeys=Object.keys(dietLabels);
+const emptyExtras=()=>({diet:'',gluten:'',wheat:'',dietNotes:'',anyDrink:false,drinks:{}});
+function validExtras(ex){
+  if(!ex||typeof ex!=='object'||Array.isArray(ex)||Object.keys(ex).sort().join()!=='anyDrink,diet,dietNotes,drinks,gluten,wheat')return false;
+  const drinks=ex.drinks;
+  return dietKeys.every(k=>ex[k]===''||dietLabels[k].slice(1).includes(ex[k]))&&
+    typeof ex.dietNotes==='string'&&ex.dietNotes.length<=1600&&typeof ex.anyDrink==='boolean'&&
+    !!drinks&&typeof drinks==='object'&&!Array.isArray(drinks)&&
+    (!ex.anyDrink||Object.keys(drinks).length===0)&&Object.entries(drinks).every(([k,v])=>cupIds.includes(k)&&typeof v==='string'&&v.length<=300);
+}
+function getExtras(p){return p.extras||emptyExtras()}
+function hasDrinks(ex){return ex.anyDrink||Object.keys(ex.drinks).length>0}
+function hasExtras(ex){return hasDrinks(ex)||dietKeys.some(k=>ex[k])||!!ex.dietNotes.trim()}
+function hydrateProfile(p){return {...p,extras:getExtras(p)}}
+function loadExtras(p){
+  const ex=getExtras(p);
+  for(const k of dietKeys)$(k).value=ex[k];
+  $('dietNotes').value=ex.dietNotes;
+  $('anyDrink').checked=ex.anyDrink;
+  for(const k of cupIds){
+    $(k).checked=Object.hasOwn(ex.drinks,k);$(k+'Note').value=ex.drinks[k]||'';
+  }
+  warnDiet(p);
+}
+function conflicts(p){
+  const ex=getExtras(p);
+  const a=norm(p.allergy);
+  return (ex.wheat==='Yes'||p.answers.includes(4))&&/^(none|no|no allergies|none known|no known allergies|no allergies at all)[.!]?$/.test(a);
+}
+function warnDiet(p){
+  const b=$('checkDiet');
+  b.hidden=!conflicts(p);b.textContent=b.hidden?'':'The allergy notes say none, but an allergy is marked. Check both answers before serving.';
+}
+function readExtras(source){
+  if(current<0)return;
+  const ex=emptyExtras();
+  for(const k of dietKeys)ex[k]=$(k).value;
+  ex.dietNotes=$('dietNotes').value;
+  if(source==='anyDrink'&&$('anyDrink').checked){
+    for(const k of cupIds){$(k).checked=false;$(k+'Note').value=''}
+  }
+  for(const k of cupIds){
+    if(source===k&&!$(k).checked)$(k+'Note').value='';
+    if(source===k+'Note'&&$(k+'Note').value.trim())$(k).checked=true;
+    if($(k).checked){ex.drinks[k]=$(k+'Note').value;$('anyDrink').checked=false}
+  }
+  ex.anyDrink=$('anyDrink').checked;
+  db[current].extras=ex;warnDiet(db[current]);persist();
+}
+function drinkLine(ex){
+  if(ex.anyDrink)return 'No particular preference';
+  return cupIds.filter(k=>Object.hasOwn(ex.drinks,k)).map(k=>cups[k]+(ex.drinks[k].trim()?' ('+ex.drinks[k].trim()+')':'')).join(' · ')||'Ask first';
+}
+function drinksFor(ids){
+  const orders=new Map(),pending=[],flexible=[];
+  for(const i of ids){
+    const ex=getExtras(db[i]);
+    if(!hasDrinks(ex))pending.push(i);
+    if(ex.anyDrink)flexible.push(i);
+    for(const k of cupIds){
+      if(!Object.hasOwn(ex.drinks,k))continue;
+      const desc=ex.drinks[k].trim();
+      const parts=['soft','otherDrink'].includes(k)?desc.split(',').map(s=>s.trim()).filter(Boolean):[];
+      for(const name of parts.length?parts:[cups[k]]){
+        const id=k+'|'+norm(name).replace(/\s+/g,' ');
+        if(!orders.has(id))orders.set(id,{name,guests:[],k});
+        const entry=orders.get(id);
+        if(!entry.guests.includes(i))entry.guests.push(i);
+      }
+    }
+  }
+  return {orders:[...orders.values()].sort((a,b)=>b.guests.length-a.guests.length||a.name.localeCompare(b.name)),pending,flexible};
+}
+function dietLine(p){
+  const ex=getExtras(p);
+  return [ex.diet||'Diet unanswered',ex.gluten||'Gluten unanswered','Wheat allergy · '+(ex.wheat||'Unanswered')].join('  /  ');
+}
+function foodPlan(ids){
+  const x=ids.map(i=>getExtras(db[i])),plans=[];
+  const diets=x.map(ex=>ex.diet);
+  if(diets.includes('Vegan'))plans.push('Plan a vegan option. Check stocks, sauces and toppings too.');
+  else if(diets.includes('Vegetarian'))plans.push('Plan a vegetarian option without meat or fish.');
+  else if(diets.includes('Pescatarian'))plans.push('Leave meat and poultry out of the shared dish. Check individual fish preferences.');
+  if(diets.some(v=>['Flexitarian','Plant-based','Other / ask me'].includes(v)))plans.push('Confirm individual diet rules and exceptions.');
+  if(x.some(ex=>['Coeliac disease','Gluten-free required'].includes(ex.gluten)))plans.push('Gluten-free food required. Check labels, preparation and cross-contact with the guest.');
+  if(x.some(ex=>['Gluten sensitivity / intolerance','Unsure / ask me'].includes(ex.gluten)))plans.push('Confirm gluten limits and preparation before planning the meal.');
+  if(x.some(ex=>ex.gluten==='Prefer gluten-free'))plans.push('A guest prefers gluten-free food.');
+  if(x.some(ex=>ex.wheat==='Yes'))plans.push('Wheat allergy reported. Check wheat separately, including in gluten-free products.');
+  if(x.some(ex=>ex.wheat==='Unsure / ask me'))plans.push('Clarify possible wheat allergy before serving.');
+  if(ids.some(i=>conflicts(db[i])))plans.push('Conflicting allergy answers. Confirm with the guest before serving.');
+  return plans;
+}
+function drawDiet(){
+  const plans=foodPlan(active),pending=active.filter(i=>dietKeys.some(k=>!getExtras(db[i])[k]));
+  $('mealPlan').innerHTML='<div class="card"><h3>Dietary needs</h3>'+
+    (plans.length?'<div class="attention">'+plans.map(t=>'<p>'+escapeText(t)+'</p>').join('')+'</div>':'')+
+    (pending.length?'<p class="muted">Missing dietary answers from '+listNames(pending)+'.</p>':'')+
+    active.map(i=>{
+      const p=db[i],ex=getExtras(p);
+      return '<div class="pairRow"><button class="link" data-profile="'+i+'">'+names[i]+'</button><div>'+
+        (conflicts(p)?'<strong class="bad">Confirm conflicting allergy answers.</strong><br>':'')+
+        escapeText(dietLine(p))+(ex.dietNotes.trim()?'<br><b>Notes</b> · '+escapeText(ex.dietNotes.trim()):'')+'</div></div>';
+    }).join('')+'<p class="muted">The ingredient votes below cover individual foods. Check the full recipe, products and preparation separately.</p></div>';
+}
+function drawDrinks(){
+  const data=drinksFor(active);
+  $('drinkRows').innerHTML='<p class="muted">Counts show people who like each drink. One person can have several favourites.</p>'+
+    (data.pending.length?'<p class="attention">Ask about drinks · '+listNames(data.pending)+'</p>':'')+
+    (data.flexible.length?'<p>No particular preference · '+listNames(data.flexible)+'</p>':'')+
+    (data.orders.length?'<div class="serveGrid">'+data.orders.map(({name,guests,k})=>'<div class="card"><span class="pill yes">'+guests.length+' of '+active.length+'</span><strong>'+escapeText(name)+'</strong><span>'+listNames(guests)+'</span>'+(['soft','otherDrink'].includes(k)?'<small>'+cups[k]+'</small>':'')+'</div>').join('')+'</div>':'')+
+    '<div class="card"><h3>How everyone takes theirs</h3><p class="muted">Select a name to edit. Check dietary needs and allergies before serving.</p>'+
+    active.map(i=>'<div class="serveLine"><button class="link" data-profile="'+i+'">'+names[i]+'</button><div>'+escapeText(drinkLine(getExtras(db[i])))+'</div></div>').join('')+'</div>';
+}
+function jumpToDrinks(){ $('drinksStart').scrollIntoView?.({block:'start'}) }
+function openDrinkProfile(i){edit(i);jumpToDrinks()}
+function setupExtras(){
+  for(const k of dietKeys){
+    $(k).innerHTML=optionList(dietLabels[k].map((s,i)=>[i?s:'',s]));
+    $(k).onchange=()=>readExtras(k);
+  }
+  $('dietNotes').oninput=()=>readExtras('dietNotes');
+  $('anyDrink').onchange=()=>readExtras('anyDrink');
+  for(const k of cupIds){
+    $(k).onchange=()=>readExtras(k);
+    $(k+'Note').oninput=()=>readExtras(k+'Note');
+  }
+  $('jumpDrinks').onclick=jumpToDrinks;
+  $('jumpDiet').onclick=()=>$('profileExtras').scrollIntoView?.({block:'start'});
+  $('mealPlan').onclick=e=>{const b=e.target.closest('button');if(b)edit(+b.dataset.profile)};
+  $('drinkRows').onclick=e=>{const b=e.target.closest('button');if(b)openDrinkProfile(+b.dataset.profile)};
+  $('drinkEdit').onclick=()=>openDrinkProfile(active.includes(current)?current:active[0]);
+  $('drinkDinner').onclick=()=>changePage('food');
+  $('shortReply').hidden=!guest;
+  $('sendExtras').onclick=()=>{
+    if(!hasExtras(getExtras(db[current]))&&!db[current].allergy.trim()){notify('Add a dietary answer or drink first.');return}
+    showFoodReply(true);
+  };
+}
+
+const blank = () => ({extras:emptyExtras(),answers:Array(N).fill(0),allergy:'',notes:'',fried:false,fat:false});
+const count = p => p.answers.filter(Boolean).length;
+const escapeText = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘']/g,'').trim().toLowerCase();
+const byName = new Map(foods.map((f,i)=>[norm(f.name),i]));
+const key = 'roundtable.130.v1.'+seed.id;
+const valid = p => p && (p.extras===undefined||validExtras(p.extras)) && Array.isArray(p.answers) && p.answers.length===N &&
+  p.answers.every(v=>Number.isInteger(v)&&v>=0&&v<choices.length) &&
+  ['allergy','notes'].every(k=>typeof p[k]==='string') && ['fried','fat'].every(k=>typeof p[k]==='boolean');
+let db = names.map((_,i)=>seed.records?.[i] || blank());
+let writable = true, lastStored = null;
+const pristine = '<!doctype html>\n'+document.documentElement.outerHTML;
+function diskWarning(msg){
+  writable=false;
+  $('disk').textContent=msg+(guest?' Save your reply as text before closing.':' Use “Private backup” before closing and open that copy next time.');
+}
+if(!guest){
+  try{
+    lastStored=localStorage.getItem(key);
+    if(lastStored===null && seed.id==='roundtable-hub-1'){
+      const recent=localStorage.getItem('roundtable.130.v1.dinner-21dec26-v2');
+      if(recent){
+        const previous=JSON.parse(recent);
+        if(Array.isArray(previous)&&previous.length===names.length&&previous.every(valid))db=previous;
+      }
+    }
+    if(lastStored===null && seed.id==='dinner-21dec26-v2'){
+      const old=localStorage.getItem('roundtable.130.v1.dinner-21dec26-v1');
+      if(old){
+        const previous=JSON.parse(old);
+        if(Array.isArray(previous)&&previous.length===names.length&&previous.every(valid)){
+          db=previous.map((profile,i)=>i===1?db[i]:profile);
+          $('disk').textContent='A previous local profile is available.';
+        }
+      }
+    }
+    if(lastStored!==null){
+      const saved=JSON.parse(lastStored);
+      if(!Array.isArray(saved)||saved.length!==names.length||!saved.every(valid))throw Error();
+      db=saved;
+    }
+  }catch{diskWarning('Local saving unavailable. Showing the answers built into this file.')}
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)diskWarning('Another window changed the data. Automatic saving paused.')});
+}
+function persist(){
+  if(!guest && writable){
+    try{
+      if(localStorage.getItem(key)!==lastStored)throw Error();
+      const next=JSON.stringify(db);
+      localStorage.setItem(key,next);lastStored=next;
+    } catch {diskWarning('Could not safely update browser storage.')}
+  }
+  $('saveState').textContent=guest?'Save or send before closing':writable?'Saved in this browser':'In memory only';
+}
+function download(name,body,type){
+  const url=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+let timer;
+function notify(msg){$('alert').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('alert').textContent='',3500)}
+db=db.map(hydrateProfile);
+let active=[0], current=guest?-1:1, summaries=[];
+function verdict(values){
+  if(values.some(v=>tone[v]==='no'))return 'no';
+  if(!values.length||values.includes(0))return 'ask';
+  if(values.includes(5))return 'prefer';
+  return values.includes(3)?'limit':'yes';
+}
+function pill(key,label){return '<span class="pill '+key+'">'+signs[key]+' '+label+'</span>'}
+function renderNotes(){
+  const output=[], pending=[], unknown=[];
+  for(const i of active){
+    const p=db[i], lines=[];
+    if(!count(p))pending.push(names[i]);
+    const allergyItems=foods.filter((_,k)=>p.answers[k]===4).map(f=>f.name);
+    if(allergyItems.length)lines.push('<b class="bad">Allergy · '+allergyItems.join(', ')+'</b>');
+    if(p.allergy.trim()&&!conflicts(p))lines.push('<b>Allergies &amp; cross-contact</b> · '+escapeText(p.allergy.trim()));
+    else unknown.push(names[i]);
+    const prep=[p.fried?'fried food':'',p.fat?'high-fat dishes':''].filter(Boolean);
+    if(prep.length)lines.push('<b>Avoid '+prep.join(' and ')+'.</b>');
+    if(p.notes.trim())lines.push(escapeText(p.notes.trim()));
+    else if(p.answers.includes(3))lines.push('Ask about the limits before cooking.');
+    if(lines.length)output.push('<div class="note"><strong>'+names[i]+'</strong> · '+lines.join(' ')+'</div>');
+  }
+  if(pending.length)output.unshift('<div class="note"><strong>Waiting for ingredient answers</strong> · '+pending.join(', ')+'</div>');
+  if(unknown.length)output.push('<div class="note"><b>Check allergies and cross-contact with</b> '+unknown.join(', ')+'.</div>');
+  if(output.length)output.push('<div class="note">Read these notes alongside the results. Free text is not applied automatically.<button class="link" id="openProfile">Edit profiles</button></div>');
+  $('notesBox').hidden=!output.length;$('notesBox').innerHTML=output.join('');
+  if($('openProfile'))$('openProfile').onclick=()=>edit(active[0]);
+}
+function drawPlan(){
+  $('headCount').textContent=active.length+' of '+names.length+' selected';
+  $('people').innerHTML=names.map((name,i)=>{
+    const on=active.includes(i),n=count(db[i]);
+    return '<button class="person" aria-pressed="'+on+'" data-i="'+i+'"><span class="avatar" aria-hidden="true" style="--tint:'+tones[i]+'">'+(on?'✓':name[0])+'</span><span>'+name+'<small>'+(page==='food'?(n?n+' / '+N:'No answers'):page==='drinks'?(hasDrinks(getExtras(db[i]))?'Answered':'Ask first'):library.filter(x=>hasReply(x,i)).length+' picks')+'</small></span></button>';
+  }).join('');
+  $('results').hidden=!active.length;$('empty').hidden=!!active.length;
+  renderNotes();drawDiet();
+  if(!active.length)return;
+  summaries=foods.map((_,j)=>verdict(active.map(i=>db[i].answers[j])));
+  $('counts').innerHTML=Object.keys(labels).map(k=>'<button class="stat '+k+'" data-status="'+k+'" aria-pressed="'+($('filter').value===k)+'"><span>'+signs[k]+' &nbsp;'+labels[k]+'</span><b>'+summaries.filter(v=>v===k).length+'</b></button>').join('');
+  $('thead').innerHTML='<tr><th scope="col">Ingredient</th><th scope="col">Group</th>'+active.map(i=>'<th scope="col">'+names[i]+'</th>').join('')+'</tr>';
+  drawRows();
+}
+function matches(f,q,cat){return (!cat||f.group===cat)&&norm(f.name+' '+f.group).includes(q)}
+function drawRows(){
+  const q=norm($('search').value), cat=$('category').value, filter=$('filter').value;
+  let rows=[];
+  foods.forEach((f,j)=>{
+    if(!matches(f,q,cat)||(filter&&summaries[j]!==filter))return;
+    rows.push('<tr><th scope="row">'+f.name+'<small>'+f.group+'</small></th><td>'+pill(summaries[j],labels[summaries[j]])+'</td>'+
+      active.map(i=>{const v=db[i].answers[j];return '<td>'+pill(tone[v],choices[v])+'</td>'}).join('')+'</tr>');
+  });
+  $('tbody').innerHTML=rows.join('');
+  $('missing').hidden=!!rows.length;
+  $('shown').textContent=rows.length+' of '+N+' ingredients';
+  $('box').scrollTop=0;$('box').scrollLeft=0;
+  $('scrollHint').hidden=$('box').scrollWidth<=$('box').clientWidth;
+  document.querySelectorAll('.stat').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.status===filter)));
+}
+function selectGuests(list){
+  active=list.sort((a,b)=>a-b);
+  $('filter').value='';refreshClub();
+}
+$('people').onclick=e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const i=+btn.dataset.i;
+  selectGuests(active.includes(i)?active.filter(n=>n!==i):[...active,i]);
+  $('people').children[i].focus({preventScroll:true});
+};
+$('everyone').onclick=()=>selectGuests(names.map((_,i)=>i));
+$('clear').onclick=()=>selectGuests([]);
+$('counts').onclick=e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const key=btn.dataset.status;
+  $('filter').value=$('filter').value===key?'':key;drawRows();
+};
+$('reset').onclick=()=>{$('search').value=$('category').value=$('filter').value='';drawRows()};
+for(const id of ['search','category','filter'])$(id).oninput=drawRows;
+function view(isEdit){
+  $('editor').hidden=!isEdit;$('club').hidden=isEdit;
+  $('editorTab').setAttribute('aria-pressed',String(isEdit));$('plannerTab').setAttribute('aria-pressed',String(!isEdit));
+  window.scrollTo(0,0);
+}
+function plan(){changePage(lastPage)}
+function edit(i){
+  $('paste').hidden=i<0;
+  $('original').hidden=guest||i!==0||!$('originalReply');
+  if(!$('original').hidden){
+    const orig=JSON.parse($('originalReply').textContent);
+    $('originalText').textContent=[
+      orig.guest+' · forwarded by '+orig.forwardedBy+' · archived separately from edits',
+      'Can eat ('+orig.canEat.length+') · '+orig.canEat.join(', '),
+      'Cannot eat ('+orig.cannotEat.length+') · '+orig.cannotEat.join(', '),
+      'Unanswered · None',...orig.messages
+    ].join('\n\n');
+  }
+  current=i;view(true);$('choose').value=String(i);
+  $('edContent').hidden=i<0;
+  if(i<0){$('profileCount').textContent='Select your name to begin.';return}
+  const p=db[i];
+  loadExtras(p);
+  for(const k of ['notes','allergy'])$(k).value=p[k];
+  for(const k of ['fried','fat'])$(k).checked=p[k];
+  $('editSearch').value=$('editCategory').value='';
+  renderEditor();progress();
+}
+function progress(){
+  const a=db[current].answers, n=count(db[current]), partial=a.filter(v=>v===3).length;
+  $('profileCount').textContent=n+' of '+N+' ingredients answered · '+(a.filter(v=>v===1).length+partial)+' can eat ('+partial+' with limits) · '+a.filter(v=>tone[v]==='no').length+' to avoid · '+a.filter(v=>v===5).length+' prefer not · '+(N-n)+' unanswered';
+  $('progress').textContent=names[current]+' · '+n+' / '+N;
+  $('meter').style.width=(n/N*100)+'%';
+  $('saveState').textContent=guest?'Save or send before closing':writable?'Local to this browser':'In memory only';
+}
+function renderEditor(){
+  let last='', html='', q=norm($('editSearch').value),cat=$('editCategory').value;
+  foods.forEach((f,j)=>{
+    if(!matches(f,q,cat))return;
+    if(f.group!==last){
+      if(last)html+='</div>';
+      html+='<h3 class="sectionHead">'+f.group+'</h3><div class="grid">';last=f.group;
+    }
+    const v=db[current].answers[j];
+    html+='<label class="item"><span>'+f.name+'</span><select data-food="'+j+'" class="'+tone[v]+'">'+choices.map((s,k)=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+  });
+  $('edRows').innerHTML=html?html+'</div>':'<p class="empty">No results. Add any other foods in the notes above.</p>';
+}
+$('edRows').onchange=e=>{
+  const el=e.target;if(el.tagName!=='SELECT')return;
+  db[current].answers[+el.dataset.food]=+el.value;el.className=tone[+el.value];warnDiet(db[current]);progress();persist();
+};
+for(const k of ['notes','allergy','fried','fat'])$(k).oninput=()=>{db[current][k]=$(k).type==='checkbox'?$(k).checked:$(k).value;warnDiet(db[current]);persist()};
+$('editSearch').oninput=$('editCategory').oninput=renderEditor;
+$('edReset').onclick=()=>{$('editSearch').value=$('editCategory').value='';renderEditor()};
+$('choose').onchange=()=>edit(+$('choose').value);
+$('editorTab').onclick=()=>edit(current);$('plannerTab').onclick=$('return').onclick=plan;
+const order=[2,1,3,4,5,0];
+const heading=v=>v===0?'Not answered':choices[v];
+function packExtras(p){
+  return 'Diet and drinks: '+JSON.stringify(getExtras(p));
+}
+function unpackExtras(raw){
+  let x;
+  try{x=JSON.parse(raw)}catch{throw Error('The diet and drinks line is incomplete. Try the text file.')}
+  if(!validExtras(x))throw Error('Invalid diet or drink answer. Check the original reply.');
+  return x;
+}
+function shortAnswer(i){
+  const p=db[i];
+  return ['Round Table update · '+names[i],packExtras(p),'Allergies & cross-contact: '+JSON.stringify(p.allergy),'End update'].join('\n');
+}
+function parseUpdate(s,i){
+  const lines=s.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(norm(lines[0]||'')!==norm('Round Table update · '+names[i]))throw Error('Name mismatch. Choose the correct guest.');
+  if(lines.length!==4||!lines[1].startsWith('Diet and drinks: ')||!lines[2].startsWith('Allergies & cross-contact: ')||lines[3]!=='End update')throw Error('Paste the complete update, including its last line.');
+  const ex=unpackExtras(lines[1].slice('Diet and drinks: '.length));
+  let allergy;
+  try{allergy=JSON.parse(lines[2].slice('Allergies & cross-contact: '.length));if(typeof allergy!=='string')throw Error()}
+  catch{throw Error('Check the allergies line.')}
+  if(!hasExtras(ex)&&!allergy.trim())throw Error('There is nothing to update.');
+  return {...blank(),extras:ex,allergy};
+}
+function buildUpdate(raw,i){
+  const short=raw.trimStart().startsWith('Round Table update · '),p=db[i];
+  const reply=short?parseUpdate(raw,i):parseReply(raw,i);
+  const old=getExtras(p),ex=getExtras(reply);
+  const merged={...old};
+  for(const k of [...dietKeys,'dietNotes'])if(ex[k].trim())merged[k]=ex[k];
+  if(hasDrinks(ex)){merged.drinks=ex.drinks;merged.anyDrink=ex.anyDrink}
+  const next={...p,extras:merged};
+  if(reply.allergy.trim())next.allergy=reply.allergy;
+  if(!short){
+    next.answers=reply.answers.map((v,j)=>v||p.answers[j]);
+    if(reply.notes.trim())next.notes=reply.notes;
+    next.fried=reply.fried||p.fried;next.fat=reply.fat||p.fat;
+  }
+  const lines=[names[i]+' · '+(short?'Diet and drinks update':count(reply)+' ingredient answers')];
+  if(dietKeys.some(k=>ex[k]))lines.push(dietLine(next));
+  if(ex.dietNotes.trim())lines.push('Diet notes · '+ex.dietNotes);
+  if(hasDrinks(ex))lines.push('New drinks list · '+drinkLine(ex));
+  if(reply.allergy.trim())lines.push('New allergy notes · '+next.allergy);
+  if(!short)lines.push(next.answers.filter(v=>tone[v]==='no').length+' to avoid · '+next.answers.filter(v=>v===3).length+' with limits · '+next.answers.filter(v=>v===5).length+' prefer not');
+  const removed=p.answers.flatMap((v,j)=>v===4&&next.answers[j]!==4?[foods[j].name]:[]);
+  if(removed.length)lines.push('Check changes to listed allergies · '+removed.join(', '));
+  if(conflicts(next))lines.push('Conflicting allergy answers. Confirm with this guest.');
+  lines.push(short?'Ingredient answers and cooking notes stay unchanged.':'Only answered items update. Clear old restrictions manually after confirming.');
+  return {next,summary:lines.join('\n'),short};
+}
+function showFoodReply(short){
+  $('message').value=short?shortAnswer(current):formatReply(current);
+  $('feedback').textContent='';
+  $('share').hidden=typeof navigator.share!=='function';$('out').showModal();
+}
+
+function formatReply(i){
+  const p=db[i];
+  const lines=order.map(v=>heading(v)+': '+(foods.filter((_,k)=>p.answers[k]===v).map(f=>f.name).join(', ')||'None marked'));
+  return ['My food checklist','Guest: '+names[i],...lines,packExtras(p),'Avoid fried food: '+(p.fried?'Yes':'Unconfirmed'),
+    'Avoid high-fat dishes: '+(p.fat?'Yes':'Unconfirmed'),'Allergies & cross-contact: '+JSON.stringify(p.allergy),'Notes: '+p.notes].join('\n\n');
+}
+function parseReply(raw,i){
+  const str=raw.replace(/\r\n?/g,'\n').trimStart();
+  const start=str.search(/^Notes\s*:/im);
+  if(start<0)throw Error('Include the full reply through the Notes line.');
+  const p=blank();p.notes=str.slice(start).replace(/^Notes\s*:[ \t]?/i,'');
+  if(/^.*My food checklist/im.test(p.notes))throw Error('Include just one reply at a time.');
+  const head=str.slice(0,start).replace(/^(?:\[[^\]\n]+\] [^\n]*?: )?My food checklist[ \t]*/i,'').trim();
+  const seen=new Set(), fields=new Map();
+  for(const s of head.split('\n')){
+    const line=s.replace(/^[\s🔴🟢]+/u,'').trim();
+    if(!line)continue;
+    const pos=line.indexOf(':');
+    if(pos<0)throw Error('Unexpected line. Paste a single complete checklist.');
+    const k=norm(line.slice(0,pos)),v=line.slice(pos+1).trim();
+    if(fields.has(k))throw Error('Duplicate section: '+k);
+    fields.set(k,v);
+  }
+  const extended=fields.has('guest');
+  if(extended&&norm(fields.get('guest'))!==norm(names[i]))throw Error('Name mismatch. Choose the matching guest profile first.');
+  if(extended){
+    if(fields.has('diet and drinks')){
+      p.extras=unpackExtras(fields.get('diet and drinks'));fields.delete('diet and drinks');
+    }
+    for(const [key,field] of [['avoid fried food','fried'],['avoid high-fat dishes','fat']]){
+      if(!['Yes','Unconfirmed'].includes(fields.get(key)))throw Error('Missing preparation answer.');
+      p[field]=fields.get(key)==='Yes';fields.delete(key);
+    }
+    try{p.allergy=JSON.parse(fields.get('allergies & cross-contact'));if(typeof p.allergy!=='string')throw Error()}catch{throw Error('Check the allergies line or import the saved text file.')}
+    fields.delete('allergies & cross-contact');fields.delete('guest');
+  }
+  for(const v of (extended?order:[2,1,0])){
+    const key=norm(heading(v)), value=fields.get(key);
+    if(!value)throw Error('Missing section: '+heading(v));
+    fields.delete(key);
+    if(norm(value)==='none marked')continue;
+    for(const item of value.split(',')){
+      const j=byName.get(norm(item));
+      if(j===undefined)throw Error('Unrecognised ingredient: '+item);
+      if(seen.has(j))throw Error('Repeated ingredient: '+item);
+      seen.add(j);p.answers[j]=v;
+    }
+  }
+  if(fields.size)throw Error('Unexpected section: '+[...fields.keys()][0]);
+  if(seen.size!==N)throw Error('Found '+seen.size+' of '+N+' ingredients. Please include all sections.');
+  return p;
+}
+function review(){
+  $('apply').disabled=true;
+  if(!$('raw').value.trim()){$('review').textContent='';return}
+  try{
+    const info=buildUpdate($('raw').value,current);
+    $('review').textContent=info.summary;
+    $('apply').disabled=false;
+  }catch(e){$('review').textContent=e.message}
+}
+$('paste').onclick=()=>{
+  $('importTitle').textContent='Import for '+names[current];
+  $('raw').value=$('upload').value='';review();$('importer').showModal();
+};
+$('raw').oninput=review;
+$('upload').onchange=async()=>{
+  const file=$('upload').files[0];if(!file)return;
+  $('apply').disabled=true;$('raw').value='';
+  try{if(file.size>500000)throw Error();$('raw').value=await file.text();review()}
+  catch{$('review').textContent='Cannot read that file. Paste the reply instead.'}
+};
+$('apply').onclick=()=>{
+  let next;
+  try{next=buildUpdate($('raw').value,current).next}catch{review();return}
+  const p=db[current];
+  if((count(p)||p.notes||p.allergy||p.fried||p.fat||hasExtras(getExtras(p)))&&!confirm('Apply the reviewed changes for '+names[current]+'? Blank fields keep previous answers. An updated drinks list replaces the old one.'))return;
+  db[current]=next;persist();$('importer').close();edit(current);notify('Imported answers for '+names[current]);
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('send').onclick=()=>showFoodReply(false);
+$('share').onclick=async()=>{
+  try{await navigator.share({text:$('message').value})}
+  catch(e){$('feedback').textContent=e.name==='AbortError'?'Sharing cancelled.':'Sharing unavailable. Copy the text or save a file instead.'}
+};
+$('copy').onclick=async()=>{
+  const el=$('message');el.focus();el.select();el.setSelectionRange(0,el.value.length);
+  try{await navigator.clipboard.writeText(el.value);$('feedback').textContent='Copied. Paste into your chat with the host.'}
+  catch{$('feedback').textContent='Use Copy on the selected text, or save the text file.'}
+};
+$('download').onclick=()=>download(names[current]+'-food-checklist.txt',$('message').value,'text/plain');
+function optionList(entries){return entries.map(([v,title])=>'<option value="'+v+'">'+title+'</option>').join('')}
+$('choose').innerHTML=optionList([...(guest?[[-1,'Select your name']]:[]),...names.map((n,i)=>[i,n])]);
+$('category').innerHTML=$('editCategory').innerHTML=optionList([['','All groups'],...groups.map(([g])=>[g,g])]);
+$('filter').innerHTML=optionList([['','All answers'],...Object.entries(labels)]);
+$('navigation').hidden=$('backup').hidden=$('return').hidden=$('paste').hidden=guest;
+$('guestTag').hidden=$('send').hidden=!guest;
+$('edIntro').textContent=guest?'Send a short diet and drinks update, or fill in the ingredients too and send the full checklist. Send either reply privately to your host.':'Enter answers here or import a guest’s private reply. Keep the host backup private.';
+$('storageHelp').textContent=guest?'This form keeps answers in this tab only. Use Send full checklist to send or save a text file before closing.':'Private host file. Edits are saved in this browser when available. Use Private backup to keep the latest answers or move to another device. Copies do not sync.';
+if(guest){
+  $('paste').textContent='Resume from reply';$('kicker').textContent='Dinner invitation';$('chooseLabel').textContent='Your name';
+}
+const sections={home:'Tonight',food:'Dinner',drinks:'Drinks',music:'Music',games:'Games',screen:'Films & TV',cinema:'Cinema',matches:'Matches'};
+const kinds={
+  music:['Track','Artist','Band','Album','Genre'],
+  games:['Card game','Board game','Party game','Video game','Other game','Expansion'],
+  screen:['Film to watch','Show to watch','Film I recommend','Show I recommend'],
+  cinema:['Cinema trip']
+};
+const prompts={
+  music:'Would you listen to this? Tracks everyone likes go on the shared playlist. Artists, bands, albums and genres stay on a separate shortlist.',
+  games:'Yes means you’d play. Use the menu for ownership or purchase interest. The host shortlist requires a copy in the group. Check unlisted player limits.',
+  screen:'Record what you’ve seen. “Again” means you’d rewatch and “done” means you’d pass. On recommendations, Yes means you recommend it. Film Swap details are an archive.',
+  cinema:'Who wants to go? Two yes votes make a possible outing, even if the whole group isn’t interested. Check local screenings separately.'
+};
+const cardInfo={
+  food:['#dfeaca','<circle cx="12" cy="12" r="6"/><path d="M2 3v6q1.5 2 3 0V3M3.5 10v11M21 21V3q-4 5-3 10h3"/>'],
+  drinks:['#c7e4dd','<path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 3l1 3m4-3 1 3M2 22h19"/>'],
+  music:['#f5d5ad','<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12q0-5 5-7m4 14q5-2 5-7"/>'],
+  games:['#e8dff1','<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1M8 16h.1M16 16h.1M12 12h.1"/>'],
+  screen:['#cde3e5','<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M10 9l5 2.5-5 2.5Z"/>'],
+  cinema:['#f5d2c4','<path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z M15 6v2m0 3v2m0 3v2"/>'],
+  matches:['#f4e4ae','<circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/>']
+};
+const esc=escapeText;
+const categories=Object.keys(kinds);
+const isKind=k=>categories.find(c=>kinds[c].includes(k));
+const titleOf=x=>x.title+(x.by?(x.kind==='Expansion'?' for ':' · ')+x.by:'');
+const identifier=x=>JSON.stringify([x.kind,norm(x.title).replace(/\s+/g,' '),norm(x.by).replace(/\s+/g,' ')]);
+function detailsOf(x){return {kind:x.kind,title:x.title,by:x.by,min:x.min,max:x.max}}
+function cleanPick(x){
+  if(!x||!isKind(x.kind)||typeof x.title!=='string'||!x.title.trim()||x.title.length>120||
+     typeof x.by!=='string'||x.by.length>120||/[\x00-\x1f]/.test(x.title+x.by)||
+     ![x.min,x.max].every(n=>Number.isInteger(n)&&n>=0&&n<=999)||
+     ((x.min||x.max)&&(!x.min||x.max<x.min||isKind(x.kind)!=='games'))||
+     (['Track','Album','Expansion'].includes(x.kind)?!x.by.trim():!!x.by))throw Error('Check the title, artist and player limits.');
+  return {...detailsOf(x),title:x.title.trim(),by:x.by.trim()};
+}
+function hydrate(arr){
+  if(!Array.isArray(arr)||arr.length>3000)throw Error('Invalid collection.');
+  const used=new Set();
+  return arr.map(o=>{
+    const x=cleanPick(o),id=identifier(x);
+    if(used.has(id))throw Error('Duplicate suggestion.');
+    used.add(id);
+    const votes=guest||!o.votes?names.map(()=>0):o.votes;
+    if(!Array.isArray(votes)||votes.length!==names.length||!votes.every(n=>[0,1,-1].includes(n)))throw Error('Invalid votes.');
+    const flags=guest||!o.flags?names.map(()=>''):o.flags;
+    if(!Array.isArray(flags)||flags.length!==names.length||!flags.every(f=>flagOK(x,f)))throw Error('Invalid collection status.');
+    return {...x,votes:[...votes],flags:[...flags]};
+  });
+}
+const filmRows=[["tt2356777","True Detective",2014,1,"Crime, Drama, Mystery",55,"","Vince Vaughn, Colin Farrell, Rachel McAdams"],["tt0109830","Forrest Gump",1994,0,"Drama, Romance",142,"Robert Zemeckis","Tom Hanks, Robin Wright, Gary Sinise"],["tt0133093","The Matrix",1999,0,"Action, Sci-Fi",136,"Lana Wachowski, Lilly Wachowski","Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss"],["tt27497448","A Knight of the Seven Kingdoms",2026,1,"Action, Adventure, Drama",0,"","Peter Claffey, Dexter Sol Ansell, Daniel Ings"],["tt0317248","City of God",2004,0,"Crime, Drama",130,"Kátia Lund, Fernando Meirelles","Alexandre Rodrigues, Leandro Firmino, Matheus Nachtergaele"],["tt0073486","One Flew Over the Cuckoo's Nest",1975,0,"Drama",133,"Miloš Forman","Jack Nicholson, Louise Fletcher, Michael Berryman"],["tt0253474","The Pianist",2003,0,"Biography, Drama, Music",150,"Roman Polanski","Adrien Brody, Thomas Kretschmann, Frank Finlay"],["tt0047396","Rear Window",1954,0,"Drama, Mystery, Thriller",112,"Alfred Hitchcock","James Stewart, Grace Kelly, Wendell Corey"],["tt6763664","The Haunting of Hill House",2018,1,"Drama, Horror, Mystery",572,"","Michiel Huisman, Carla Gugino, Henry Thomas"],["tt1190634","The Boys",2019,1,"Action, Comedy, Crime",60,"","Karl Urban, Jack Quaid, Antony Starr"],["tt1675434","The Intouchables",2011,0,"Comedy, Drama",112,"Olivier Nakache, Éric Toledano","François Cluzet, Omar Sy, Anne Le Ny"],["tt9059760","Normal People",2020,1,"Drama, Romance",339,"","Paul Mescal, Daisy Edgar-Jones, Desmond Eastwood"],["tt31514146","I Swear",2026,0,"Biography, Drama",120,"Kirk Jones","Robert Aramayo, Maxine Peake, Somerled Campbell"],["tt0078788","Apocalypse Now",1979,0,"Drama, Mystery, War",147,"Francis Ford Coppola","Martin Sheen, Marlon Brando, Robert Duvall"],["tt12042730","Project Hail Mary",2026,0,"Adventure, Comedy, Drama",156,"Phil Lord, Christopher Miller","Ryan Gosling, Sandra Hüller, James Ortiz"],["tt1637727","The Killing",2011,1,"Crime, Drama, Mystery",45,"","Mireille Enos, Joel Kinnaman, Billy Campbell"],["tt0087843","Once Upon a Time in America",1984,0,"Crime, Drama",229,"Sergio Leone","Robert De Niro, James Woods, Elizabeth McGovern"],["tt37287335","Obsession",2026,0,"Horror, Romance, Thriller",108,"Curry Barker","Michael Johnston, Inde Navarrette, Cooper Tomlinson"],["tt1392214","Prisoners",2013,0,"Crime, Drama, Mystery",153,"Denis Villeneuve","Hugh Jackman, Jake Gyllenhaal, Viola Davis"],["tt0268978","A Beautiful Mind",2002,0,"Biography, Drama, Mystery",135,"Ron Howard","Russell Crowe, Ed Harris, Jennifer Connelly"],["tt0105695","Unforgiven",1992,0,"Drama, Western",130,"Clint Eastwood","Clint Eastwood, Gene Hackman, Morgan Freeman"],["tt8772296","Euphoria",2019,1,"Drama",55,"","Zendaya, Hunter Schafer, Maude Apatow"],["tt0066921","A Clockwork Orange",1971,0,"Crime, Sci-Fi",136,"Stanley Kubrick","Malcolm McDowell, Patrick Magee, Michael Bates"],["tt0092005","Stand by Me",1986,0,"Adventure, Comedy, Drama",89,"Rob Reiner","Wil Wheaton, River Phoenix, Corey Feldman"],["tt2267998","Gone Girl",2014,0,"Drama, Mystery, Thriller",149,"David Fincher","Ben Affleck, Rosamund Pike, Neil Patrick Harris"],["tt2024544","12 Years a Slave",2013,0,"Biography, Drama, History",134,"Steve McQueen","Chiwetel Ejiofor, Michael Kenneth Williams, Michael Fassbender"],["tt1291584","Warrior",2011,0,"Action, Drama, Sport",140,"Gavin O'Connor","Tom Hardy, Nick Nolte, Joel Edgerton"],["tt0116282","Fargo",1996,0,"Crime, Drama, Thriller",98,"Joel Coen, Ethan Coen","William H. Macy, Frances McDormand, Steve Buscemi"],["tt7772588","For All Mankind",2019,1,"Drama, Sci-Fi",60,"","Joel Kinnaman, Michael Dorman, Wrenn Schmidt"],["tt24053860","The Day of the Jackal",2024,1,"Action, Crime, Drama",0,"","Eddie Redmayne, Lashana Lynch, Eleanor Matsuura"],["tt14688458","Silo",2023,1,"Drama, Mystery, Sci-Fi",0,"","Rebecca Ferguson, Common, Chinaza Uche"],["tt1895587","Spotlight",2015,0,"Biography, Crime, Drama",129,"Tom McCarthy","Mark Ruffalo, Michael Keaton, Rachel McAdams"],["tt0117666","Sling Blade",1996,0,"Drama",135,"Billy Bob Thornton","Billy Bob Thornton, Dwight Yoakam, J.T. Walsh"],["tt0063522","Rosemary's Baby",1968,0,"Drama, Horror",137,"Roman Polanski","Mia Farrow, John Cassavetes, Ruth Gordon"],["tt0758758","Into the Wild",2007,0,"Adventure, Biography, Drama",148,"Sean Penn","Emile Hirsch, Vince Vaughn, Catherine Keener"],["tt0114746","12 Monkeys",1995,0,"Mystery, Sci-Fi, Thriller",129,"Terry Gilliam","Bruce Willis, Madeleine Stowe, Brad Pitt"],["tt0450259","Blood Diamond",2006,0,"Adventure, Drama, Thriller",143,"Edward Zwick","Leonardo DiCaprio, Djimon Hounsou, Jennifer Connelly"],["tt0401792","Sin City",2005,0,"Crime, Thriller",124,"Frank Miller, Quentin Tarantino, Robert Rodriguez","Mickey Rourke, Clive Owen, Bruce Willis"],["tt0276919","Dogville",2003,0,"Crime, Drama",171,"Lars von Trier","Nicole Kidman, Paul Bettany, Lauren Bacall"],["tt22202452","Pluribus",2025,1,"Drama, Sci-Fi",0,"","Rhea Seehorn, Karolina Wydra, Carlos-Manuel Vesga"],["tt0327056","Mystic River",2003,0,"Crime, Drama, Mystery",138,"Clint Eastwood","Sean Penn, Tim Robbins, Kevin Bacon"],["tt0790636","Dallas Buyers Club",2013,0,"Biography, Drama",117,"Jean-Marc Vallée","Matthew McConaughey, Jennifer Garner, Jared Leto"],["tt0118749","Boogie Nights",1997,0,"Drama",155,"Paul Thomas Anderson","Mark Wahlberg, Julianne Moore, Burt Reynolds"],["tt0181875","Almost Famous",2000,0,"Adventure, Comedy, Drama",122,"Cameron Crowe","Billy Crudup, Patrick Fugit, Kate Hudson"],["tt0780536","In Bruges",2008,0,"Comedy, Crime, Drama",107,"Martin McDonagh","Colin Farrell, Brendan Gleeson, Ciarán Hinds"],["tt7653254","Marriage Story",2019,0,"Drama, Romance",137,"Noah Baumbach","Adam Driver, Scarlett Johansson, Julia Greer"],["tt0106519","Carlito's Way",1993,0,"Crime, Drama, Thriller",144,"Brian De Palma","Al Pacino, Sean Penn, Penelope Ann Miller"],["tt0106469","Blood In, Blood Out",1993,0,"Biography, Crime, Drama",180,"Taylor Hackford","Damian Chapa, Jesse Borrego, Benjamin Bratt"],["tt5180504","The Witcher",2019,1,"Action, Adventure, Drama",60,"Tomek Baginski","Freya Allan, Anya Chalotra, Eamon Farren"],["tt1139797","Let the Right One In",2008,0,"Drama, Fantasy, Horror",114,"Tomas Alfredson","Kåre Hedebrant, Lina Leandersson, Per Ragnar"],["tt0093773","Predator",1987,0,"Action, Adventure, Horror",107,"John McTiernan","Arnold Schwarzenegger, Carl Weathers, Kevin Peter Hall"],["tt0088846","Brazil",1985,0,"Drama, Sci-Fi, Thriller",132,"Terry Gilliam","Jonathan Pryce, Kim Greist, Robert De Niro"],["tt1182345","Moon",2009,0,"Drama, Mystery, Sci-Fi",97,"Duncan Jones","Sam Rockwell, Kevin Spacey, Dominique McElligott"],["tt0099077","Awakenings",1990,0,"Biography, Drama",121,"Penny Marshall","Robert De Niro, Robin Williams, Julie Kavner"],["tt4034228","Manchester by the Sea",2016,0,"Drama",137,"Kenneth Lonergan","Casey Affleck, Michelle Williams, Kyle Chandler"],["tt0107943","The Remains of the Day",1993,0,"Drama, Romance",134,"James Ivory","Anthony Hopkins, Emma Thompson, John Haycraft"],["tt0300140","Lilya 4-Ever",2002,0,"Crime, Drama",109,"Lukas Moodysson","Oksana Akinshina, Artyom Bogucharskiy, Pavel Ponomaryov"],["tt1568346","The Girl with the Dragon Tattoo",2011,0,"Crime, Drama, Mystery",158,"David Fincher","Daniel Craig, Rooney Mara, Christopher Plummer"],["tt1285016","The Social Network",2010,0,"Biography, Drama",120,"David Fincher","Jesse Eisenberg, Andrew Garfield, Justin Timberlake"],["tt0427312","Grizzly Man",2005,0,"Documentary, Biography",103,"Werner Herzog","Timothy Treadwell, Amie Huguenard, Werner Herzog"],["tt1302006","The Irishman",2019,0,"Biography, Crime, Drama",209,"Martin Scorsese","Robert De Niro, Al Pacino, Joe Pesci"],["tt6048596","The Sinner",2017,1,"Crime, Drama, Mystery",1,"Antonio Campos","Bill Pullman, Jessica Hecht, Dohn Norwood"],["tt0106489","A Bronx Tale",1993,0,"Crime, Drama",121,"Robert De Niro","Robert De Niro, Chazz Palminteri, Lillo Brancato"],["tt1535109","Captain Phillips",2013,0,"Action, Biography, Crime",134,"Paul Greengrass","Tom Hanks, Barkhad Abdi, Barkhad Abdirahman"],["tt3748528","Rogue One: A Star Wars Story",2016,0,"Action, Adventure, Sci-Fi",133,"Gareth Edwards","Felicity Jones, Diego Luna, Alan Tudyk"],["tt0162222","Cast Away",2000,0,"Adventure, Drama, Romance",143,"Robert Zemeckis","Tom Hanks, Helen Hunt, Paul Sanchez"],["tt0092965","Empire of the Sun",1987,0,"Drama, War",153,"Steven Spielberg","Christian Bale, John Malkovich, Miranda Richardson"],["tt6710474","Everything Everywhere All at Once",2022,0,"Action, Adventure, Comedy",139,"Daniel Kwan, Daniel Scheinert","Michelle Yeoh, Stephanie Hsu, Jamie Lee Curtis"],["tt0104257","A Few Good Men",1992,0,"Drama, Thriller",138,"Rob Reiner","Tom Cruise, Jack Nicholson, Demi Moore"],["tt3397884","Sicario",2015,0,"Action, Crime, Drama",121,"Denis Villeneuve","Emily Blunt, Josh Brolin, Benicio Del Toro"],["tt0119174","The Game",1997,0,"Drama, Mystery, Thriller",129,"David Fincher","Michael Douglas, Deborah Kara Unger, Sean Penn"],["tt0109445","Clerks",1994,0,"Comedy",92,"Kevin Smith","Brian O'Halloran, Jeff Anderson, Marilyn Ghigliotti"],["tt0485947","Mr. Nobody",2009,0,"Drama, Fantasy, Romance",141,"Jaco Van Dormael","Jared Leto, Sarah Polley, Diane Kruger"],["tt32916440","Marty Supreme",2025,0,"Drama, Sport",149,"Josh Safdie","Timothée Chalamet, Gwyneth Paltrow, Odessa A&apos;zion"],["tt2980516","The Theory of Everything",2014,0,"Biography, Drama, Romance",123,"James Marsh","Eddie Redmayne, Felicity Jones, Tom Prior"],["tt1024648","Argo",2012,0,"Biography, Drama, History",120,"Ben Affleck","Ben Affleck, Bryan Cranston, John Goodman"],["tt0081283","Ordinary People",1980,0,"Drama",124,"Robert Redford","Donald Sutherland, Mary Tyler Moore, Judd Hirsch"],["tt5362988","Wind River",2017,0,"Crime, Drama, Mystery",107,"Taylor Sheridan","Elizabeth Olsen, Jeremy Renner, Graham Greene"],["tt0425210","Lucky Number Slevin",2006,0,"Crime, Drama, Thriller",110,"Paul McGuigan","Josh Hartnett, Ben Kingsley, Morgan Freeman"],["tt4354880","Mr. Mercedes",2017,1,"Crime, Drama, Mystery",60,"","Brendan Gleeson, Holland Taylor, Jharrel Jerome"],["tt0069762","Badlands",1973,0,"Action, Crime, Drama",94,"Terrence Malick","Martin Sheen, Sissy Spacek, Warren Oates"],["tt0100150","Miller's Crossing",1990,0,"Crime, Drama, Thriller",115,"Joel Coen, Ethan Coen","Gabriel Byrne, Albert Finney, John Turturro"],["tt1821549","Nebraska",2013,0,"Drama",115,"Alexander Payne","Bruce Dern, Will Forte, June Squibb"],["tt0335266","Lost in Translation",2003,0,"Comedy, Drama",102,"Sofia Coppola","Bill Murray, Scarlett Johansson, Giovanni Ribisi"],["tt0107818","Philadelphia",1993,0,"Drama",125,"Jonathan Demme","Tom Hanks, Denzel Washington, Roberta Maxwell"],["tt27714581","Sentimental Value",2025,0,"Drama",133,"Joachim Trier","Renate Reinsve, Stellan Skarsgård, Inga Ibsdotter Lilleaas"],["tt0230600","The Others",2001,0,"Horror, Mystery, Thriller",104,"Alejandro Amenábar","Nicole Kidman, Christopher Eccleston, Fionnula Flanagan"],["tt0765443","Eastern Promises",2007,0,"Crime, Drama, Thriller",100,"David Cronenberg","Josef Altin, Mina E. Mina, Aleksandar Mikic"],["tt1306980","50/50",2011,0,"Comedy, Drama, Romance",100,"Jonathan Levine","Joseph Gordon-Levitt, Seth Rogen, Anna Kendrick"],["tt0104952","My Cousin Vinny",1992,0,"Comedy, Crime",120,"Jonathan Lynn","Joe Pesci, Marisa Tomei, Ralph Macchio"],["tt0106856","Falling Down",1993,0,"Crime, Drama, Thriller",113,"Joel Schumacher","Michael Douglas, Robert Duvall, Barbara Hershey"],["tt0103074","Thelma & Louise",1991,0,"Adventure, Crime, Drama",130,"Ridley Scott","Susan Sarandon, Geena Davis, Harvey Keitel"],["tt0104691","The Last of the Mohicans",1992,0,"Action, Adventure, Drama",112,"Michael Mann","Daniel Day-Lewis, Madeleine Stowe, Russell Means"],["tt0116922","Lost Highway",1997,0,"Drama, Mystery, Thriller",134,"David Lynch","Bill Pullman, Patricia Arquette, John Roselius"],["tt9071322","Dark Waters",2019,0,"Biography, Drama, History",126,"Todd Haynes","Mark Ruffalo, Anne Hathaway, Tim Robbins"],["tt0088680","After Hours",1985,0,"Comedy, Crime, Drama",97,"Martin Scorsese","Griffin Dunne, Rosanna Arquette, Verna Bloom"],["tt0117631","Shine",1996,0,"Biography, Drama, Music",105,"Scott Hicks","Geoffrey Rush, Armin Mueller-Stahl, Justin Braine"],["tt0075860","Close Encounters of the Third Kind",1977,0,"Drama, Sci-Fi",138,"Steven Spielberg","Richard Dreyfuss, François Truffaut, Teri Garr"],["tt19770238","Aftersun",2022,0,"Drama",102,"Charlotte Wells","Paul Mescal, Frankie Corio, Celia Rowlson-Hall"],["tt0120863","The Thin Red Line",1998,0,"Drama, History, War",170,"Terrence Malick","Jim Caviezel, Sean Penn, Nick Nolte"],["tt0091064","The Fly",1986,0,"Drama, Horror, Sci-Fi",96,"David Cronenberg","Jeff Goldblum, Geena Davis, John Getz"],["tt7664504","Three Identical Strangers",2018,0,"Documentary, Biography, Drama",96,"Tim Wardle","Robert Shafran, Michael Domnitz, Howard Schneider"],["tt5649144","The Florida Project",2017,0,"Drama",111,"Sean Baker","Brooklynn Prince, Bria Vinaite, Willem Dafoe"],["tt0307901","25th Hour",2002,0,"Drama",135,"Spike Lee","Edward Norton, Barry Pepper, Philip Seymour Hoffman"],["tt0454848","Inside Man",2006,0,"Crime, Drama, Mystery",129,"Spike Lee","Denzel Washington, Clive Owen, Jodie Foster"],["tt10235208","Tiptoe",2019,0,"Short, Biography, Drama",17,"I-Ju Lin","Tang-Ning Chiang, En-Tzu Hsieh, Nai-Han Hsu"],["tt21064584","The Iron Claw",2023,0,"Biography, Drama, Sport",132,"Sean Durkin","Zac Efron, Jeremy Allen White, Harris Dickinson"],["tt31193180","Sinners",2025,0,"Action, Drama, Horror",137,"Ryan Coogler","Michael B. Jordan, Jack O&apos;Connell, Hailee Steinfeld"],["tt0119167","Funny Games",1997,0,"Crime, Drama, Horror",108,"Michael Haneke","Susanne Lothar, Ulrich Mühe, Arno Frisch"],["tt0443680","The Assassination of Jesse James by the Coward Robert Ford",2007,0,"Biography, Crime, Drama",160,"Andrew Dominik","Brad Pitt, Casey Affleck, Sam Shepard"],["tt0383028","Synecdoche, New York",2008,0,"Drama",124,"Charlie Kaufman","Philip Seymour Hoffman, Samantha Morton, Michelle Williams"],["tt0443543","The Illusionist",2006,0,"Drama, Fantasy, Mystery",110,"Neil Burger","Edward Norton, Jessica Biel, Paul Giamatti"],["tt0119396","Jackie Brown",1997,0,"Crime, Drama, Thriller",154,"Quentin Tarantino","Pam Grier, Samuel L. Jackson, Robert Forster"],["tt29768334","Train Dreams",2025,0,"Drama",102,"Clint Bentley","Joel Edgerton, Clifton Collins Jr., Felicity Jones"],["tt8599532","Young Sherlock",2026,1,"Action, Adventure, Drama",0,"","Hero Fiennes Tiffin, Dónal Finn, Natascha McElhone"],["tt0887912","The Hurt Locker",2009,0,"Drama, Thriller, War",131,"Kathryn Bigelow","Jeremy Renner, Anthony Mackie, Brian Geraghty"],["tt0375063","Sideways",2004,0,"Comedy, Drama, Romance",127,"Alexander Payne","Paul Giamatti, Thomas Haden Church, Virginia Madsen"],["tt0408306","Munich",2005,0,"Drama, History, Thriller",164,"Steven Spielberg","Eric Bana, Daniel Craig, Marie-Josée Croze"],["tt0986233","Hunger",2008,0,"Biography, Crime, Drama",96,"Steve McQueen","Michael Fassbender, Liam Cunningham, Stuart Graham"],["tt33071426","The Drama",2026,0,"Comedy, Drama, Romance",105,"Kristoffer Borgli","Zendaya, Robert Pattinson, Alana Haim"],["tt0840361","The Town",2010,0,"Crime, Drama, Thriller",125,"Ben Affleck","Ben Affleck, Rebecca Hall, Jon Hamm"],["tt0165798","Ghost Dog: The Way of the Samurai",1999,0,"Crime, Drama",116,"Jim Jarmusch","Forest Whitaker, Henry Silva, John Tormey"],["tt11127680","Boiling Point",2021,0,"Drama, Thriller",92,"Philip Barantini","Stephen Graham, Vinette Robinson, Alice Feetham"],["tt0181865","Traffic",2000,0,"Crime, Drama, Thriller",147,"Steven Soderbergh","Michael Douglas, Benicio Del Toro, Catherine Zeta-Jones"],["tt0464141","The Orphanage",2007,0,"Drama, Horror, Mystery",105,"J.A. Bayona","Belén Rueda, Fernando Cayo, Roger Príncep"],["tt1038988","REC",2007,0,"Horror, Mystery, Thriller",78,"Jaume Balagueró, Paco Plaza","Manuela Velasco, Ferran Terraza, Jorge-Yamam Serrano"],["tt0103905","Man Bites Dog",1992,0,"Comedy, Crime, Drama",95,"Rémy Belvaux, André Bonzel, Benoît Poelvoorde","Benoît Poelvoorde, Jacqueline Poelvoorde-Pappaert, Nelly Pappaert"],["tt0099871","Jacob's Ladder",1990,0,"Drama, Horror, Mystery",113,"Adrian Lyne","Tim Robbins, Elizabeth Peña, Danny Aiello"],["tt2397535","Predestination",2014,0,"Action, Drama, Sci-Fi",97,"Michael Spierig, Peter Spierig","Ethan Hawke, Sarah Snook, Noah Taylor"],["tt0091530","The Mission",1986,0,"Adventure, Drama, History",125,"Roland Joffé","Robert De Niro, Jeremy Irons, Ray McAnally"],["tt0272152","K-PAX",2001,0,"Drama, Mystery, Sci-Fi",120,"Iain Softley","Kevin Spacey, Jeff Bridges, Mary McCormack"],["tt0074285","Carrie",1976,0,"Horror",98,"Brian De Palma","Sissy Spacek, Piper Laurie, Amy Irving"],["tt0109642","Dolores Claiborne",1995,0,"Crime, Drama, Mystery",132,"Taylor Hackford","Kathy Bates, Jennifer Jason Leigh, Christopher Plummer"],["tt12300742","Bugonia",2025,0,"Comedy, Crime, Sci-Fi",118,"Yorgos Lanthimos","Emma Stone, Jesse Plemons, Aidan Delbis"],["tt0147800","10 Things I Hate About You",1999,0,"Comedy, Drama, Romance",97,"Gil Junger","Heath Ledger, Julia Stiles, Joseph Gordon-Levitt"],["tt0465551","Notes on a Scandal",2006,0,"Crime, Drama, Romance",92,"Richard Eyre","Cate Blanchett, Judi Dench, Andrew Simpson"],["tt0116209","The English Patient",1996,0,"Drama, Romance, War",162,"Anthony Minghella","Ralph Fiennes, Juliette Binoche, Willem Dafoe"],["tt0399146","A History of Violence",2005,0,"Action, Crime, Drama",96,"David Cronenberg","Viggo Mortensen, Maria Bello, Ed Harris"],["tt0154506","Following",1998,0,"Crime, Mystery, Thriller",69,"Christopher Nolan","Jeremy Theobald, Alex Haw, Lucy Russell"],["tt1790885","Zero Dark Thirty",2013,0,"Drama, History, Thriller",157,"Kathryn Bigelow","Jessica Chastain, Joel Edgerton, Chris Pratt"],["tt4975722","Moonlight",2016,0,"Drama",111,"Barry Jenkins","Mahershala Ali, Naomie Harris, Trevante Rhodes"],["tt2042568","Inside Llewyn Davis",2013,0,"Drama, Music",104,"Ethan Coen, Joel Coen","Oscar Isaac, Carey Mulligan, John Goodman"],["tt4925292","Lady Bird",2017,0,"Comedy, Drama",94,"Greta Gerwig","Saoirse Ronan, Laurie Metcalf, Tracy Letts"],["tt14444726","Tár",2022,0,"Drama, Music",158,"Todd Field","Cate Blanchett, Noémie Merlant, Nina Hoss"],["tt0112681","Citizen X",1995,0,"Biography, Crime, Drama",105,"Chris Gerolmo","Stephen Rea, Donald Sutherland, Max von Sydow"],["tt0078718","And Justice for All",1979,0,"Crime, Drama, Thriller",119,"Norman Jewison","Al Pacino, Jack Warden, John Forsythe"],["tt32273171","The Death of Robin Hood",2026,0,"Action, Adventure, Drama",123,"Michael Sarnoski","Hugh Jackman, Jodie Comer, Bill Skarsgård"],["tt2140479","The Accountant",2016,0,"Action, Crime, Drama",128,"Gavin O'Connor","Ben Affleck, Anna Kendrick, J.K. Simmons"],["tt0309698","Identity",2003,0,"Mystery, Thriller",90,"James Mangold","John Cusack, Ray Liotta, Amanda Peet"],["tt0320661","Kingdom of Heaven",2005,0,"Action, Adventure, Drama",144,"Ridley Scott","Orlando Bloom, Eva Green, Liam Neeson"],["tt1078588","My Sister's Keeper",2009,0,"Drama, Family",109,"Nick Cassavetes","Cameron Diaz, Abigail Breslin, Alec Baldwin"],["tt0172493","Girl, Interrupted",1999,0,"Biography, Drama",127,"James Mangold","Winona Ryder, Angelina Jolie, Clea DuVall"],["tt12908150","The Life of Chuck",2025,0,"Drama, Fantasy, Sci-Fi",111,"Mike Flanagan","Tom Hiddleston, Jacob Tremblay, Benjamin Pajak"],["tt0119094","Face/Off",1997,0,"Action, Crime, Sci-Fi",138,"John Woo","John Travolta, Nicolas Cage, Joan Allen"],["tt0102685","Point Break",1991,0,"Action, Crime, Thriller",122,"Kathryn Bigelow","Patrick Swayze, Keanu Reeves, Gary Busey"],["tt0111503","True Lies",1994,0,"Action, Comedy, Thriller",141,"James Cameron","Arnold Schwarzenegger, Jamie Lee Curtis, Tom Arnold"],["tt0120655","Dogma",1999,0,"Adventure, Comedy, Drama",130,"Kevin Smith","Ben Affleck, Matt Damon, Linda Fiorentino"],["tt0101540","Cape Fear",1991,0,"Crime, Drama, Thriller",128,"Martin Scorsese","Robert De Niro, Nick Nolte, Jessica Lange"],["tt14364480","Wake Up Dead Man",2025,0,"Comedy, Crime, Drama",144,"Rian Johnson","Daniel Craig, Josh O'Connor, Glenn Close"],["tt1817273","The Place Beyond the Pines",2012,0,"Crime, Drama, Thriller",140,"Derek Cianfrance","Ryan Gosling, Bradley Cooper, Eva Mendes"],["tt1120985","Blue Valentine",2010,0,"Drama, Romance",112,"Derek Cianfrance","Ryan Gosling, Michelle Williams, John Doman"],["tt31688586","Nouvelle Vague",2025,0,"Biography, Comedy, Drama",106,"Richard Linklater","Guillaume Marbeck, Zoey Deutch, Aubry Dullin"],["tt32141377","28 Years Later: The Bone Temple",2026,0,"Horror, Sci-Fi, Thriller",109,"Nia DaCosta","Jack O'Connell, Alfie Williams, Connor Newall"],["tt1675192","Take Shelter",2011,0,"Drama, Thriller",120,"Jeff Nichols","Michael Shannon, Jessica Chastain, Shea Whigham"],["tt1213641","First Man",2018,0,"Biography, Drama, History",141,"Damien Chazelle","Ryan Gosling, Claire Foy, Jason Clarke"],["tt4068576","The Nightingale",2018,0,"Adventure, Drama, Thriller",136,"Jennifer Kent","Aisling Franciosi, Maya Christie, Baykali Ganambarr"],["tt0443272","Lincoln",2012,0,"Biography, Drama, History",150,"Steven Spielberg","Daniel Day-Lewis, Sally Field, David Strathairn"],["tt2402927","Carol",2015,0,"Drama, Romance",118,"Todd Haynes","Cate Blanchett, Rooney Mara, Sarah Paulson"],["tt0404390","Running Scared",2006,0,"Action, Crime, Drama",122,"Wayne Kramer","Paul Walker, Cameron Bright, Chazz Palminteri"],["tt0120768","The Negotiator",1998,0,"Action, Crime, Drama",140,"F. Gary Gray","Samuel L. Jackson, Kevin Spacey, David Morse"],["tt29028515","Wasteman",2026,0,"Crime, Drama, Thriller",90,"Cal McMau","Tom Blyth, David Jonsson, Alex Hassell"],["tt4244994","The Last Duel",2021,0,"Drama, History, Thriller",152,"Ridley Scott","Matt Damon, Adam Driver, Jodie Comer"],["tt1057500","Invictus",2009,0,"Biography, Drama, History",134,"Clint Eastwood","Morgan Freeman, Matt Damon, Tony Kgoroge"],["tt0090329","Witness",1985,0,"Crime, Drama, Romance",112,"Peter Weir","Harrison Ford, Kelly McGillis, Lukas Haas"],["tt0451279","Wonder Woman",2017,0,"Action, Adventure, Fantasy",141,"Patty Jenkins","Gal Gadot, Chris Pine, Robin Wright"],["tt0112461","The Basketball Diaries",1995,0,"Biography, Crime, Drama",102,"Scott Kalvert","Leonardo DiCaprio, Lorraine Bracco, Marilyn Sokol"],["tt0091474","Manhunter",1986,0,"Crime, Mystery, Thriller",120,"Michael Mann","William Petersen, Kim Greist, Joan Allen"],["tt0212720","A.I. Artificial Intelligence",2001,0,"Adventure, Drama, Sci-Fi",146,"Steven Spielberg","Haley Joel Osment, Jude Law, Frances O'Connor"],["tt0114558","Strange Days",1995,0,"Crime, Drama, Sci-Fi",145,"Kathryn Bigelow","Ralph Fiennes, Angela Bassett, Juliette Lewis"],["tt0105265","A River Runs Through It",1992,0,"Drama",123,"Robert Redford","Craig Sheffer, Brad Pitt, Tom Skerritt"],["tt0116367","From Dusk Till Dawn",1996,0,"Action, Crime, Horror",108,"Robert Rodriguez","Harvey Keitel, George Clooney, Juliette Lewis"],["tt0085407","The Dead Zone",1983,0,"Drama, Fantasy, Thriller",103,"David Cronenberg","Christopher Walken, Brooke Adams, Tom Skerritt"],["tt0488120","Fracture",2007,0,"Crime, Drama, Thriller",113,"Gregory Hoblit","Anthony Hopkins, Ryan Gosling, David Strathairn"],["tt0100935","Wild at Heart",1990,0,"Crime, Drama, Thriller",125,"David Lynch","Nicolas Cage, Laura Dern, Willem Dafoe"],["tt0159097","The Virgin Suicides",1999,0,"Drama, Romance",97,"Sofia Coppola","Kirsten Dunst, Josh Hartnett, James Woods"],["tt0070379","Mean Streets",1973,0,"Crime, Drama, Thriller",112,"Martin Scorsese","Robert De Niro, Harvey Keitel, David Proval"],["tt0094964","Dead Ringers",1988,0,"Drama, Horror, Thriller",116,"David Cronenberg","Jeremy Irons, Geneviève Bujold, Heidi von Palleske"],["tt9764362","The Menu",2022,0,"Comedy, Horror, Thriller",107,"Mark Mylod","Ralph Fiennes, Anya Taylor-Joy, Nicholas Hoult"],["tt0375912","Layer Cake",2004,0,"Crime, Drama, Thriller",105,"Matthew Vaughn","Daniel Craig, Sienna Miller, Michael Gambon"],["tt0780571","Mr. Brooks",2007,0,"Crime, Drama, Mystery",120,"Bruce A. Evans","Kevin Costner, Demi Moore, Dane Cook"],["tt0264616","Frailty",2001,0,"Crime, Drama, Thriller",100,"Bill Paxton","Bill Paxton, Matthew McConaughey, Powers Boothe"],["tt0280707","Gosford Park",2001,0,"Comedy, Drama, Mystery",137,"Robert Altman","Maggie Smith, Michael Gambon, Kristin Scott Thomas"],["tt0122690","Ronin",1998,0,"Action, Crime, Thriller",122,"John Frankenheimer","Robert De Niro, Jean Reno, Natascha McElhone"],["tt0200465","The Bank Job",2008,0,"Crime, Thriller",111,"Roger Donaldson","Jason Statham, Saffron Burrows, Stephen Campbell Moore"],["tt0110005","Heavenly Creatures",1994,0,"Biography, Crime, Drama",99,"Peter Jackson","Melanie Lynskey, Kate Winslet, Sarah Peirse"],["tt5478478","Hostiles",2017,0,"Drama, Western",134,"Scott Cooper","Scott Shepherd, Rosamund Pike, Ava Cooper"],["tt0096446","Willow",1988,0,"Action, Adventure, Drama",126,"Ron Howard","Val Kilmer, Joanne Whalley, Warwick Davis"],["tt1800241","American Hustle",2013,0,"Crime, Drama",138,"David O. Russell","Christian Bale, Amy Adams, Bradley Cooper"],["tt1343727","Dredd",2012,0,"Action, Crime, Sci-Fi",95,"Pete Travis","Karl Urban, Olivia Thirlby, Lena Headey"],["tt0251160","John Q",2002,0,"Crime, Drama, Thriller",116,"Nick Cassavetes","Denzel Washington, Robert Duvall, Gabriela Oltean"],["tt1228987","Let Me In",2010,0,"Drama, Fantasy, Horror",116,"Matt Reeves","Kodi Smit-McPhee, Chloë Grace Moretz, Richard Jenkins"],["tt0089885","Re-Animator",1985,0,"Comedy, Horror, Sci-Fi",84,"Stuart Gordon","Jeffrey Combs, Bruce Abbott, Barbara Crampton"],["tt0112851","Desperado",1995,0,"Action, Crime, Drama",104,"Robert Rodriguez","Antonio Banderas, Salma Hayek, Joaquim de Almeida"],["tt2359024","Blue Ruin",2013,0,"Crime, Drama, Thriller",90,"Jeremy Saulnier","Macon Blair, Devin Ratray, Amy Hargreaves"],["tt0093640","No Way Out",1987,0,"Action, Crime, Drama",114,"Roger Donaldson","Kevin Costner, Gene Hackman, Sean Young"],["tt11866324","Prey",2022,0,"Action, Adventure, Horror",100,"Dan Trachtenberg","Amber Midthunder, Dakota Beavers, Dane DiLiegro"],["tt1051906","The Invisible Man",2020,0,"Drama, Horror, Mystery",124,"Leigh Whannell","Elisabeth Moss, Oliver Jackson-Cohen, Harriet Dyer"],["tt32843349","Sorry, Baby",2025,0,"Comedy, Drama",103,"Eva Victor","Eva Victor, Naomi Ackie, Louis Cancelmi"],["tt1931533","Seven Psychopaths",2012,0,"Comedy, Crime",110,"Martin McDonagh","Colin Farrell, Woody Harrelson, Sam Rockwell"],["tt0393109","Brick",2005,0,"Crime, Drama, Mystery",110,"Rian Johnson","Joseph Gordon-Levitt, Lukas Haas, Emilie de Ravin"],["tt0414993","The Fountain",2006,0,"Drama, Mystery, Romance",97,"Darren Aronofsky","Hugh Jackman, Rachel Weisz, Sean Patrick Thomas"],["tt0366627","The Jacket",2005,0,"Drama, Fantasy, Mystery",103,"John Maybury","Adrien Brody, Keira Knightley, Daniel Craig"],["tt1399683","Winter's Bone",2010,0,"Crime, Drama, Mystery",100,"Debra Granik","Jennifer Lawrence, John Hawkes, Garret Dillahunt"],["tt6053438","First Reformed",2017,0,"Drama, Mystery, Thriller",113,"Paul Schrader","Ethan Hawke, Amanda Seyfried, Cedric The Entertainer"],["tt5657856","Brawl in Cell Block 99",2017,0,"Crime, Drama, Thriller",132,"S. Craig Zahler","Vince Vaughn, Jennifer Carpenter, Don Johnson"],["tt0433035","Real Steel",2011,0,"Action, Drama, Sci-Fi",127,"Shawn Levy","Hugh Jackman, Evangeline Lilly, Dakota Goyo"],["tt11083552","Wrath of Man",2021,0,"Action, Crime, Thriller",119,"Guy Ritchie","Jason Statham, Holt McCallany, Josh Hartnett"],["tt3640424","Allied",2016,0,"Action, Drama, Romance",124,"Robert Zemeckis","Brad Pitt, Marion Cotillard, Jared Harris"],["tt0089175","Fright Night",1985,0,"Horror",106,"Tom Holland","Chris Sarandon, William Ragsdale, Amanda Bearse"],["tt26657236","Backrooms",2026,0,"Horror, Sci-Fi, Thriller",110,"Kane Parsons","Chiwetel Ejiofor, Renate Reinsve, Mark Duplass"],["tt1060277","Cloverfield",2008,0,"Action, Horror, Sci-Fi",85,"Matt Reeves","Mike Vogel, Jessica Lucas, Lizzy Caplan"],["tt7740496","Nightmare Alley",2021,0,"Crime, Drama, Thriller",150,"Guillermo del Toro","Bradley Cooper, Cate Blanchett, Toni Collette"],["tt0099763","Henry: Portrait of a Serial Killer",1986,0,"Biography, Crime, Drama",83,"John McNaughton","Michael Rooker, Tracy Arnold, Tom Towles"],["tt5950044","Superman",2025,0,"Action, Adventure, Sci-Fi",129,"James Gunn","David Corenswet, Rachel Brosnahan, Nicholas Hoult"],["tt11539996","Relay",2025,0,"Action, Drama, Thriller",112,"David Mackenzie","Riz Ahmed, Lily James, Sam Worthington"],["tt27403986","Juror #2",2024,0,"Crime, Drama, Mystery",114,"Clint Eastwood","Nicholas Hoult, Toni Collette, J.K. Simmons"],["tt0116629","Independence Day",1996,0,"Action, Adventure, Sci-Fi",145,"Roland Emmerich","Will Smith, Bill Pullman, Jeff Goldblum"],["tt4263482","The Witch",2016,0,"Drama, Fantasy, Horror",92,"Robert Eggers","Anya Taylor-Joy, Ralph Ineson, Kate Dickie"],["tt1450321","Filth",2013,0,"Action, Comedy, Crime",97,"Jon S. Baird","James McAvoy, Jamie Bell, Eddie Marsan"],["tt1706593","Chronicle",2012,0,"Drama, Sci-Fi, Thriller",84,"Josh Trank","Dane DeHaan, Alex Russell, Michael B. Jordan"],["tt0139809","The Thirteenth Floor",1999,0,"Mystery, Sci-Fi, Thriller",100,"Josef Rusnak","Craig Bierko, Armin Mueller-Stahl, Gretchen Mol"],["tt9639470","Last Night in Soho",2021,0,"Drama, Horror, Mystery",116,"Edgar Wright","Thomasin McKenzie, Anya Taylor-Joy, Matt Smith"],["tt0119099","Fallen",1998,0,"Action, Crime, Drama",124,"Gregory Hoblit","Denzel Washington, John Goodman, Donald Sutherland"],["tt0317740","The Italian Job",2003,0,"Action, Crime, Thriller",111,"F. Gary Gray","Donald Sutherland, Mark Wahlberg, Edward Norton"],["tt0118771","Breakdown",1997,0,"Action, Crime, Drama",93,"Jonathan Mostow","Kurt Russell, J.T. Walsh, Kathleen Quinlan"],["tt1028528","Death Proof",2007,0,"Drama, Thriller",127,"Quentin Tarantino","Kurt Russell, Zoë Bell, Rosario Dawson"],["tt1355644","Passengers",2016,0,"Drama, Romance, Sci-Fi",116,"Morten Tyldum","Jennifer Lawrence, Chris Pratt, Michael Sheen"],["tt11003218","Pig",2021,0,"Drama, Mystery",92,"Michael Sarnoski","Nicolas Cage, Alex Wolff, Adam Arkin"],["tt0093177","Hellraiser",1987,0,"Horror, Thriller",94,"Clive Barker","Andrew Robinson, Clare Higgins, Ashley Laurence"],["tt0129332","Ravenous",1999,0,"Adventure, Drama, Horror",101,"Antonia Bird","Guy Pearce, Robert Carlyle, David Arquette"],["tt0099703","The Grifters",1990,0,"Crime, Drama, Thriller",110,"Stephen Frears","Anjelica Huston, John Cusack, Annette Bening"],["tt1187064","Triangle",2009,0,"Fantasy, Mystery, Sci-Fi",99,"Christopher Smith","Melissa George, Joshua McIvor, Jack Taylor"],["tt7798634","Ready or Not",2019,0,"Action, Comedy, Horror",95,"Matt Bettinelli-Olpin, Tyler Gillett","Samara Weaving, Adam Brody, Mark O'Brien"],["tt8359848","Climax",2018,0,"Drama, Horror, Music",97,"Gaspar Noé","Sofia Boutella, Romain Guillermic, Souheila Yacoub"],["tt3569230","Legend",2015,0,"Biography, Crime, Drama",132,"Brian Helgeland","Tom Hardy, Emily Browning, Taron Egerton"],["tt0300214","Morvern Callar",2002,0,"Drama",97,"Lynne Ramsay","Samantha Morton, Kathleen McDermott, Linda McGuire"],["tt1493274","Caught Stealing",2025,0,"Action, Comedy, Crime",107,"Darren Aronofsky","Austin Butler, Regina King, Zoë Kravitz"],["tt2321549","The Babadook",2014,0,"Drama, Horror, Mystery",94,"Jennifer Kent","Essie Davis, Noah Wiseman, Daniel Henshall"],["tt32536315","Blue Moon",2025,0,"Biography, Comedy, Drama",100,"Richard Linklater","Ethan Hawke, Bobby Cannavale, Andrew Scott"],["tt32642706","The Rip",2026,0,"Action, Crime, Drama",113,"Joe Carnahan","Matt Damon, Ben Affleck, Steven Yeun"],["tt0120907","eXistenZ",1999,0,"Horror, Mystery, Sci-Fi",97,"David Cronenberg","Jude Law, Jennifer Jason Leigh, Ian Holm"],["tt6857112","Us",2019,0,"Horror, Mystery, Thriller",116,"Jordan Peele","Lupita Nyong'o, Winston Duke, Elisabeth Moss"],["tt0399201","The Island",2005,0,"Action, Sci-Fi, Thriller",136,"Michael Bay","Scarlett Johansson, Ewan McGregor, Djimon Hounsou"],["tt0478304","The Tree of Life",2011,0,"Drama, Fantasy",139,"Terrence Malick","Brad Pitt, Sean Penn, Jessica Chastain"],["tt32430579","Crime 101",2026,0,"Crime, Drama, Thriller",140,"Bart Layton","Chris Hemsworth, Mark Ruffalo, Barry Keoghan"],["tt0114681","To Die For",1995,0,"Comedy, Crime, Drama",106,"Gus Van Sant","Nicole Kidman, Matt Dillon, Joaquin Phoenix"],["tt0265459","One Hour Photo",2002,0,"Drama, Thriller",96,"Mark Romanek","Robin Williams, Connie Nielsen, Michael Vartan"],["tt0486822","Disturbia",2007,0,"Crime, Drama, Mystery",105,"D.J. Caruso","Shia LaBeouf, David Morse, Carrie-Anne Moss"],["tt0227445","The Score",2001,0,"Crime, Drama, Thriller",124,"Frank Oz","Robert De Niro, Edward Norton, Marlon Brando"],["tt1037705","The Book of Eli",2010,0,"Action, Adventure, Drama",118,"Albert Hughes, Allen Hughes","Denzel Washington, Mila Kunis, Ray Stevenson"],["tt1020530","Eden Lake",2008,0,"Horror, Thriller",91,"James Watkins","Kelly Reilly, Michael Fassbender, Tara Ellis"],["tt1136617","The Killer",2023,0,"Action, Adventure, Crime",118,"David Fincher","Michael Fassbender, Tilda Swinton, Charles Parnell"],["tt30988739","Black Bag",2025,0,"Drama, Mystery, Romance",93,"Steven Soderbergh","Michael Fassbender, Gustaf Skarsgård, Cate Blanchett"],["tt31184028","Together",2025,0,"Horror, Romance",102,"Michael Shanks","Dave Franco, Alison Brie, Damon Herriman"],["tt28083456","Is This Thing On?",2025,0,"Comedy, Drama",121,"Bradley Cooper","Will Arnett, Laura Dern, Andra Day"],["tt3395184","Spring",2014,0,"Drama, Horror, Romance",109,"Justin Benson, Aaron Moorhead","Lou Taylor Pucci, Nadia Hilker, Francesco Carnelutti"],["tt1034415","Suspiria",2018,0,"Drama, Fantasy, Horror",152,"Luca Guadagnino","Chloë Grace Moretz, Tilda Swinton, Doris Hick"],["tt0278731","Spider",2002,0,"Drama, Mystery, Thriller",98,"David Cronenberg","Ralph Fiennes, Miranda Richardson, Gabriel Byrne"],["tt1188729","Pandorum",2009,0,"Action, Horror, Mystery",108,"Christian Alvart","Dennis Quaid, Ben Foster, Cam Gigandet"],["tt26470109","Oddity",2024,0,"Horror, Thriller",98,"Damian Mc Carthy","Carolyn Bracken, Gwilym Lee, Steve Wall"],["tt0118636","Apt Pupil",1998,0,"Crime, Drama, Thriller",111,"Bryan Singer","Ian McKellen, Brad Renfro, Joshua Jackson"],["tt0219699","The Gift",2000,0,"Drama, Fantasy, Horror",111,"Sam Raimi","Cate Blanchett, Katie Holmes, Keanu Reeves"],["tt0395584","The Devil's Rejects",2005,0,"Crime, Drama, Horror",107,"Rob Zombie","Sid Haig, Sheri Moon Zombie, Bill Moseley"],["tt0145681","The Bone Collector",1999,0,"Crime, Drama, Mystery",118,"Phillip Noyce","Denzel Washington, Angelina Jolie, Queen Latifah"],["tt0104389","The Hand That Rocks the Cradle",1992,0,"Drama, Thriller",110,"Curtis Hanson","Annabella Sciorra, Rebecca De Mornay, Matt McCoy"],["tt0476964","The Brave One",2007,0,"Action, Crime, Drama",122,"Neil Jordan","Jodie Foster, Terrence Howard, Naveen Andrews"],["tt0237572","The Pledge",2001,0,"Crime, Drama, Mystery",124,"Sean Penn","Jack Nicholson, Benicio Del Toro, Patricia Clarkson"],["tt0107302","Kalifornia",1993,0,"Crime, Drama, Thriller",117,"Dominic Sena","Brad Pitt, Juliette Lewis, Kathy Larson"],["tt0162677","Summer of Sam",1999,0,"Crime, Drama, Romance",142,"Spike Lee","John Leguizamo, Adrien Brody, Mira Sorvino"],["tt0120681","From Hell",2001,0,"Crime, Horror, Mystery",122,"Albert Hughes, Allen Hughes","Johnny Depp, Heather Graham, Ian Holm"],["tt1599348","Safe House",2012,0,"Action, Thriller",115,"Daniel Espinosa","Denzel Washington, Ryan Reynolds, Robert Patrick"],["tt0343737","The Good Shepherd",2006,0,"Drama, History, Thriller",167,"Robert De Niro","Matt Damon, Angelina Jolie, Robert De Niro"],["tt1127180","Drag Me to Hell",2009,0,"Horror",99,"Sam Raimi","Alison Lohman, Justin Long, Ruth Livier"],["tt1535108","Elysium",2013,0,"Action, Drama, Sci-Fi",109,"Neill Blomkamp","Matt Damon, Jodie Foster, Sharlto Copley"],["tt1853739","You're Next",2011,0,"Drama, Horror, Mystery",95,"Adam Wingard","Sharni Vinson, Joe Swanberg, AJ Bowen"],["tt5109784","Mother!",2017,0,"Drama, Horror, Mystery",121,"Darren Aronofsky","Jennifer Lawrence, Javier Bardem, Ed Harris"],["tt0407304","War of the Worlds",2005,0,"Action, Adventure, Sci-Fi",117,"Steven Spielberg","Tom Cruise, Dakota Fanning, Tim Robbins"],["tt2388715","Oculus",2013,0,"Horror, Mystery, Thriller",104,"Mike Flanagan","Karen Gillan, Brenton Thwaites, Katee Sackhoff"],["tt34819091","The Testament of Ann Lee",2026,0,"Biography, Drama, History",136,"Mona Fastvold","Amanda Seyfried, Lewis Pullman, Thomasin McKenzie"],["tt0112722","Copycat",1995,0,"Drama, Mystery, Thriller",123,"Jon Amiel","Sigourney Weaver, Holly Hunter, Dermot Mulroney"],["tt0389722","30 Days of Night",2007,0,"Horror, Thriller",113,"David Slade","Josh Hartnett, Melissa George, Danny Huston"],["tt0119468","Kiss the Girls",1997,0,"Crime, Drama, Mystery",115,"Gary Fleder","Morgan Freeman, Ashley Judd, Cary Elwes"],["tt5022702","Hush",2016,0,"Horror, Thriller",82,"Mike Flanagan","John Gallagher Jr., Kate Siegel, Michael Trucco"],["tt0380510","The Lovely Bones",2009,0,"Drama, Fantasy, Thriller",135,"Peter Jackson","Rachel Weisz, Mark Wahlberg, Saoirse Ronan"],["tt31176520","Eddington",2025,0,"Comedy, Drama, Western",148,"Ari Aster","Joaquin Phoenix, Deirdre O'Connell, Emma Stone"],["tt0439815","Slither",2006,0,"Comedy, Horror, Sci-Fi",95,"James Gunn","Nathan Fillion, Elizabeth Banks, Michael Rooker"],["tt2554274","Crimson Peak",2015,0,"Drama, Horror, Mystery",119,"Guillermo del Toro","Mia Wasikowska, Jessica Chastain, Tom Hiddleston"],["tt0099052","Arachnophobia",1990,0,"Comedy, Horror, Thriller",109,"Frank Marshall","Jeff Daniels, Julian Sands, John Goodman"],["tt4332232","Fractured",2019,0,"Drama, Mystery, Thriller",99,"Brad Anderson","Sam Worthington, Lily Rabe, Lucy Capri"],["tt3986820","The Endless",2017,0,"Horror, Mystery, Sci-Fi",111,"Justin Benson, Aaron Moorhead","Aaron Moorhead, Justin Benson, Callie Hernandez"],["tt32792934","The Plague",2025,0,"Drama, Thriller",98,"Charlie Polinger","Joel Edgerton, Everett Blunck, Kayo Martin"],["tt0466893","Margaret",2011,0,"Drama, Mystery",150,"Kenneth Lonergan","Anna Paquin, Matt Damon, Mark Ruffalo"],["tt0808279","Funny Games",2007,0,"Crime, Drama, Thriller",111,"Michael Haneke","Naomi Watts, Tim Roth, Michael Pitt"],["tt0844708","The Last House on the Left",2009,0,"Horror, Thriller",113,"Dennis Iliadis","Garret Dillahunt, Monica Potter, Tony Goldwyn"],["tt0080569","Cruising",1980,0,"Crime, Drama, Mystery",102,"William Friedkin","Al Pacino, Paul Sorvino, Karen Allen"],["tt0455407","The Crazies",2010,0,"Horror",101,"Breck Eisner","Radha Mitchell, Timothy Olyphant, Danielle Panabaker"],["tt32550101","Straw",2025,0,"Drama, Thriller",105,"Tyler Perry","Taraji P. Henson, Sherri Shepherd, Teyana Taylor"],["tt22408160","Kinds of Kindness",2024,0,"Comedy, Drama, Horror",164,"Yorgos Lanthimos","Emma Stone, Jesse Plemons, Willem Dafoe"],["tt0082533","The Howling",1981,0,"Horror",91,"Joe Dante","Dee Wallace, Patrick Macnee, Dennis Dugan"],["tt7939766","I'm Thinking of Ending Things",2020,0,"Drama, Thriller",134,"Charlie Kaufman","Jesse Plemons, Jessie Buckley, Toni Collette"],["tt0464196","Severance",2006,0,"Comedy, Horror",96,"Christopher Smith","Danny Dyer, Laura Harris, Tim McInnerny"],["tt2051879","Europa Report",2013,0,"Drama, Mystery, Sci-Fi",90,"Sebastián Cordero","Sharlto Copley, Michael Nyqvist, Christian Camargo"],["tt4267026","Hell House LLC",2015,0,"Horror, Mystery",93,"Stephen Cognetti","Gore Abrams, Alice Bahlke, Danny Bellini"],["tt1291570","Solace",2015,0,"Crime, Drama, Mystery",101,"Afonso Poyart","Anthony Hopkins, Jeffrey Dean Morgan, Abbie Cornish"],["tt8508734","His House",2020,0,"Drama, Horror, Thriller",93,"Remi Weekes","Sope Dirisu, Wunmi Mosaku, Malaika Wakoli-Abigaba"],["tt0261983","Session 9",2001,0,"Drama, Horror, Mystery",97,"Brad Anderson","David Caruso, Stephen Gevedon, Paul Guilfoyle"],["tt0209958","The Cell",2000,0,"Crime, Horror, Sci-Fi",107,"Tarsem Singh","Jennifer Lopez, Vince Vaughn, Vincent D'Onofrio"],["tt2345737","The Rover",2014,0,"Action, Crime, Drama",103,"David Michôd","Guy Pearce, Robert Pattinson, Scoot McNairy"],["tt13507778","No Man of God",2021,0,"Biography, Crime, Drama",100,"Amber Sealey","Elijah Wood, Luke Kirby, Aleksa Palladino"],["tt0421239","Red Eye",2005,0,"Thriller",85,"Wes Craven","Rachel McAdams, Cillian Murphy, Brian Cox"],["tt4731136","A Cure for Wellness",2016,0,"Drama, Fantasy, Horror",146,"Gore Verbinski","Dane DeHaan, Jason Isaacs, Mia Goth"],["tt31777964","Guru",2025,0,"Thriller",126,"Yann Gozlan","Pierre Niney, Marion Barbeau, Anthony Bajon"],["tt0104291","Forever Young",1992,0,"Drama, Romance, Sci-Fi",102,"Steve Miner","Mel Gibson, Jamie Lee Curtis, Elijah Wood"],["tt1327194","The Lucky One",2012,0,"Drama, Mystery, Romance",101,"Scott Hicks","Zac Efron, Taylor Schilling, Blythe Danner"],["tt12747748","Leave the World Behind",2023,0,"Drama, Mystery, Thriller",138,"Sam Esmail","Julia Roberts, Mahershala Ali, Ethan Hawke"],["tt0081114","Maniac",1980,0,"Crime, Drama, Horror",87,"William Lustig","Joe Spinell, Caroline Munro, Abigail Clayton"],["tt0337876","Birth",2004,0,"Drama, Fantasy, Mystery",100,"Jonathan Glazer","Nicole Kidman, Cameron Bright, Lauren Bacall"],["tt1441395","Under the Skin",2013,0,"Drama, Horror, Mystery",108,"Jonathan Glazer","Scarlett Johansson, Jeremy McWilliams, Lynsey Taylor Mackay"],["tt2870612","As Above, So Below",2014,0,"Adventure, Horror, Mystery",93,"John Erick Dowdle","Perdita Weeks, Ben Feldman, Edwin Hodge"],["tt13269536","Girl in the Basement",2021,0,"Crime, Thriller",88,"Elisabeth Röhm","Judd Nelson, Stefanie Scott, Joely Fisher"],["tt0116287","Fear",1996,0,"Drama, Thriller",97,"James Foley","Mark Wahlberg, Reese Witherspoon, William Petersen"],["tt3811906","Malignant",2021,0,"Crime, Horror, Mystery",111,"James Wan","Annabelle Wallis, Maddie Hasson, George Young"],["tt4805316","A Dark Song",2016,0,"Drama, Horror",100,"Liam Gavin","Steve Oram, Catherine Walker, Susan Loughnane"],["tt32897959","Wuthering Heights",2026,0,"Drama, Romance",136,"Emerald Fennell","Margot Robbie, Jacob Elordi, Hong Chau"],["tt0816556","Lake Mungo",2008,0,"Drama, Horror, Mystery",87,"Joel Anderson","Rosie Traynor, David Pledger, Martin Sharpe"],["tt32612507","Lee Cronin's The Mummy",2026,0,"Horror",134,"Lee Cronin","Jack Reynor, Laia Costa, May Calamawy"],["tt0263488","Jeepers Creepers",2001,0,"Horror, Mystery",90,"Victor Salva","Gina Philips, Justin Long, Jonathan Breck"],["tt5867314","The Empty Man",2020,0,"Drama, Horror, Mystery",137,"David Prior","James Badge Dale, Marin Ireland, Sasha Frolova"],["tt7711170","Alone",2020,0,"Drama, Mystery, Thriller",98,"John Hyams","Jules Willcox, Marc Menchaca, Anthony Heald"],["tt1422136","A Lonely Place to Die",2011,0,"Crime, Thriller",99,"Julian Gilbey","Alec Newman, Ed Speleers, Melissa George"],["tt0115907","City Hall",1996,0,"Crime, Drama, Mystery",111,"Harold Becker","Al Pacino, John Cusack, Bridget Fonda"],["tt35892608","Undertone",2026,0,"Horror, Sci-Fi, Thriller",94,"Ian Tuason","Nina Kiri, Adam DiMarco, Michèle Duquet"],["tt0120184","Sphere",1998,0,"Mystery, Sci-Fi, Thriller",134,"Barry Levinson","Dustin Hoffman, Sharon Stone, Samuel L. Jackson"],["tt0482606","The Strangers",2008,0,"Horror, Mystery, Thriller",86,"Bryan Bertino","Scott Speedman, Liv Tyler, Gemma Ward"],["tt0119675","Mimic",1997,0,"Horror, Sci-Fi",105,"Guillermo del Toro","Mira Sorvino, Jeremy Northam, Alexander Goodwin"],["tt32558992","Heart Eyes",2025,0,"Comedy, Horror, Mystery",97,"Josh Ruben","Mason Gooding, Olivia Holt, Gigi Zumbado"],["tt10365998","Infinity Pool",2023,0,"Crime, Horror, Mystery",117,"Brandon Cronenberg","Alexander Skarsgård, Mia Goth, Cleopatra Coleman"],["tt13841850","Men",2022,0,"Drama, Fantasy, Horror",100,"Alex Garland","Jessie Buckley, Rory Kinnear, Paapa Essiedu"],["tt3387648","The Taking of Deborah Logan",2014,0,"Horror, Mystery, Thriller",90,"Adam Robitel","Jill Larson, Anne Ramsay, Michelle Ang"],["tt21815562","The Alto Knights",2025,0,"Biography, Crime, Drama",123,"Barry Levinson","Robert De Niro, Debra Messing, Kathrine Narducci"],["tt4823992","The Bad Seed",2018,0,"Drama, Horror, Thriller",87,"Rob Lowe","Rob Lowe, Mckenna Grace, Sarah Dugdale"],["tt0411061","88 Minutes",2007,0,"Crime, Drama, Mystery",108,"Jon Avnet","Al Pacino, Alicia Witt, Ben McKenzie"],["tt7130300","The Woman in Cabin 10",2025,0,"Drama, Mystery, Thriller",92,"Simon Stone","Keira Knightley, Guy Pearce, David Ajala"],["tt0078935","Cannibal Holocaust",1980,0,"Adventure, Horror",95,"Ruggero Deodato","Robert Kerman, Francesca Ciardi, Perry Pirkanen"],["tt20112746","Sting",2024,0,"Horror, Sci-Fi, Thriller",91,"Kiah Roache-Turner","Noni Hazlehurst, Jermaine Fowler, Alyla Browne"],["tt32159989","After the Hunt",2025,0,"Crime, Drama, Thriller",138,"Luca Guadagnino","Julia Roberts, Ayo Edebiri, Andrew Garfield"],["tt30851137","The Bride!",2026,0,"Drama, Horror, Romance",126,"Maggie Gyllenhaal","Jessie Buckley, Christian Bale, Annette Bening"],["tt0117645","Den sidste viking",1997,0,"Action, Drama",88,"Jesper W. Nielsen","Holger Thaarup, René Hansen, Moa Lagercrantz"],["tt0810779","Bound by Blood",2007,0,"Action",1,"Randy Bettelon","Chris Cones, Sean Eichenberg, Kenny Bigbee Jr."],["tt2101441","Spring Breakers",2012,0,"Crime, Drama, Thriller",94,"Harmony Korine","Vanessa Hudgens, Selena Gomez, Ashley Benson"],["tt5085522","Hostile",2017,0,"Drama, Horror, Romance",83,"Mathieu Turi","Brittany Ashworth, Grégory Fitoussi, Javier Botet"],["tt29550683","Whistle",2026,0,"Horror",100,"Corin Hardy","Dafne Keen, Sophie Nélisse, Sky Yang"],["tt21307994","Skinamarink",2022,0,"Horror, Mystery",100,"Kyle Edward Ball","Lucas Paul, Dali Rose Tetreault, Ross Paul"],["tt11609626","The Calling Witch",2026,0,"Thriller",97,"Mark Wilson","Danika Golombek, Grayson Eddey, Nathalie Söderqvist"],["tt0818124","The Obsession",2006,0,"Thriller",88,"David Winkler","Daphne Zuniga, Elise Gatien, Sebastian Spence"],["tt37520267","Flush",2025,0,"Thriller",70,"Grégory Morin","Rémy Adriaens, Elliot Jenicot, Jonathan Lambert"],["tt33045418","Hellcat",2025,0,"Horror, Thriller",91,"Brock Bodell","Dakota Gorman, Todd Terry, Jordan Mullins"],["tt29373684","Hunting Matthew Nichols",2024,0,"Thriller",96,"Markian Tarasiuk","Markian Tarasiuk, Miranda MacDougall, Ryan Alexander McDonald"],["tt35255434","Blood Shine",2025,0,"Horror",100,"Emily Bennett, Justin Brooks","Emily Bennett, Brendan Sexton III, David Call"],["tt29870331","Appofeniacs",2025,0,"Horror, Thriller",92,"Chris Marrs Piliero","Sean Gunn, Michael Abbott Jr., Jermaine Fowler"],["tt35997699","Vladimir",2026,1,"Comedy, Drama",0,"","Rachel Weisz, Kayli Carter, Elisa Moolecherry"],["tt4945904","The Space Within",2015,0,"Short",10,"Sebastian Barrios",""],["tt33764258","The Odyssey",2026,0,"Action, Adventure, Fantasy",0,"Christopher Nolan","Matt Damon, Tom Holland, Anne Hathaway"],["tt0427340","Masters of the Universe",2026,0,"Action, Adventure, Fantasy",132,"Travis Knight","Nicholas Galitzine, Camila Mendes, Idris Elba"]];
+const oldTicks=new Set(seed.oldTicks||[]);
+const filmInfo=new Map();
+const filmTags=[...new Set(filmRows.flatMap(r=>r[4].split(', ')))].filter(Boolean).sort();
+let offset=0;
+function addArchive(){
+  const existing=new Set(library.map(identifier));
+  for(const a of filmRows){
+    const row={title:a[1]+' ('+a[2]+')',kind:a[3]?'Show to watch':'Film to watch',by:'',min:0,max:0};
+    const id=identifier(row);
+    filmInfo.set(id,a);
+    if(!existing.has(id)){
+      library.push({...row,votes:names.map(()=>0),flags:names.map(()=>'')});
+      existing.add(id);
+    }
+  }
+}
+function filmMeta(x){return filmInfo.get(identifier(x))}
+function tags(x){
+  const c=isKind(x.kind);
+  if(c==='games')return [['','Collection?'],['have','I own it'],['lack','Don’t own'],['want','Want to buy'],['pass','Skip buying']];
+  if(c==='screen'||c==='cinema')return [['','Seen?'],['new','Not seen'],['seen','Seen · unsure'],['again','Seen · again'],['done','Seen · done']];
+  return [['','']];
+}
+const flagOK=(x,v)=>tags(x).some(([code])=>code===v);
+const hasReply=(x,i)=>!!(x.votes[i]||x.flags?.[i]);
+const owners=(x,ids=audience())=>ids.filter(i=>x.flags?.[i]==='have');
+const buyers=(x,ids=audience())=>ids.filter(i=>x.flags?.[i]==='want');
+const expansion=x=>x.kind==='Expansion';
+function baseOf(x){
+  return expansion(x)?library.find(t=>isKind(t.kind)==='games'&&!expansion(t)&&norm(t.title)===norm(x.by)):null;
+}
+function onHand(x,ids=audience()){
+  if(!owners(x,ids).length)return false;
+  const base=baseOf(x);
+  return !expansion(x)||!!(base&&owners(base,ids).length);
+}
+function available(x,ids){
+  if(isKind(x.kind)==='games')return onHand(x,ids);
+  return true;
+}
+function gameLists(ids=audience()){
+  const all=items('games'),rank=(a,b)=>buyers(b,ids).length-buyers(a,ids).length||a.title.localeCompare(b.title);
+  const wants=all.filter(x=>buyers(x,ids).length).sort(rank);
+  return {owned:all.filter(x=>owners(x,ids).length),wish:wants.filter(x=>!expansion(x)),extras:wants.filter(expansion)};
+}
+function orderPanel(){
+  const g=gameLists();
+  const part=(title,rows,fn)=>'<details class="buyBlock"'+(rows.length?' open':'')+'><summary>'+title+' · '+rows.length+'</summary>'+
+    (rows.length?rows.map(x=>'<div class="buyLine"><b>'+esc(titleOf(x))+'</b><span>'+listNames(fn(x))+'</span>'+
+    (fn===buyers&&owners(x).length?'<small>Already owned by '+listNames(owners(x))+'</small>':'')+
+    (expansion(x)&&(!baseOf(x)||!owners(baseOf(x)).length)?'<small>Check who can bring the base game.</small>':'')+'</div>').join(''):'<p class="muted">No entries yet.</p>')+'</details>';
+  return '<div class="buyGrid">'+part('Owned games & extras',g.owned,owners)+part('New game wishlist',g.wish,buyers)+part('Expansion wishlist',g.extras,buyers)+'</div>';
+}
+function setFlag(x,i,flag){
+  if(!flagOK(x,flag)||!audience().includes(i))throw Error('Invalid status.');
+  const prev=x.flags[i];
+  x.flags[i]=flag;
+  if(!rec(x)){
+    if(flag==='again')x.votes[i]=1;
+    else if(flag==='done')x.votes[i]=-1;
+    else if(flag==='seen'||['again','done'].includes(prev))x.votes[i]=0;
+  }
+}
+function flagUI(x,k,i){
+  if(tags(x).length===1)return '';
+  return '<select class="history" data-status-for="'+k+','+i+'" aria-label="'+esc(names[i]+' · '+titleOf(x)+(page==='games'?' · Ownership and purchase interest':' · Watch history and rewatch'))+'">'+
+    tags(x).map(([v,label])=>'<option value="'+v+'"'+(v===x.flags[i]?' selected':'')+'>'+label+'</option>').join('')+'</select>';
+}
+function extraTools(x,k){
+  if(page==='games')return expansion(x)?'<small>Expansion for '+esc(x.by)+'</small>':'<button class="remove" data-extra="'+k+'">+ Expansion</button>';
+  const a=filmMeta(x);
+  if(!a)return '';
+  return '<a href="https://www.imdb.com/title/'+a[0]+'/" rel="noopener noreferrer" target="_blank">IMDb ↗</a>';
+}
+function filmLine(x){
+  const a=filmMeta(x);if(!a)return '';
+  return '<small>'+esc(a[4])+(a[5]?' · '+a[5]+' min':'')+'</small>'+
+    (oldTicks.has(a[0])?'<small>Film Swap · watched, viewer unknown</small>':'');
+}
+function conditions(x,ids,state){
+  const counts=flag=>ids.filter(i=>x.flags[i]===flag).length;
+  switch(state){
+    case '':return true;
+    case 'trip':return tally(x).yes.length>=2;
+    case 'allnew':return counts('new')===ids.length;
+    case 'unseen':return counts('new')>0;
+    case 'seen':return !!(counts('seen')+counts('again')+counts('done'));
+    case 'again':return counts('again')>0;
+    case 'old':return oldTicks.has(filmMeta(x)?.[0]);
+    case 'archive':return !!filmMeta(x);
+    case 'owned':return owners(x,ids).length>0;
+    case 'want':return !expansion(x)&&buyers(x,ids).length>0;
+    case 'extras':return expansion(x)&&buyers(x,ids).length>0;
+    case 'available':return onHand(x,ids)&&eligible(x,ids.length);
+    case 'updated':return ids.some(i=>hasReply(x,i));
+    default:return state===statusFor(x,ids);
+  }
+}
+function filterChoices(){
+  const arr=[['updated',guest?'My answers':'With answers']];
+  if(page==='screen'||page==='cinema'){
+    arr.push(['allnew',guest?'Not seen':'New to everyone'],['seen','Already seen'],['again','Would rewatch']);
+    if(page==='screen'){
+      arr.push(['archive','Film Swap archive']);
+      if(oldTicks.size)arr.push(['old','Film Swap watched']);
+    }
+  }
+  if(page==='games'){
+    arr.push(['owned','Owned'],['want','New game wishlist'],['extras','Expansion wishlist']);
+    if(!guest)arr.push(['available','On hand & fits group']);
+  }
+  return arr;
+}
+function catalogMatch(x,q){
+  const a=filmMeta(x);
+  if(page==='screen'&&$('genreFilter').value&&!a?.[4].split(', ').includes($('genreFilter').value))return false;
+  return !q||norm(pickText(x)+(a?' '+a[4]+' '+a[6]+' '+a[7]:'')).includes(q);
+}
+function paged(list){
+  if(offset>=list.length)offset=0;
+  $('pager').hidden=list.length<=24;
+  $('prior').disabled=offset===0;
+  $('later').disabled=offset+24>=list.length;
+  $('sliceCount').textContent=(offset+1)+'–'+Math.min(offset+24,list.length)+' of '+list.length;
+  return list.slice(offset,offset+24);
+}
+function wireLibrary(){
+  $('genreFilter').innerHTML=optionList([['','All genres'],...filmTags.map(g=>[g,g])]);
+  $('genreFilter').value='';
+  for(const id of ['findTitle','stateFilter','typeFilter','genreFilter'])$(id).oninput=()=>{offset=0;drawVotes()};
+  $('later').onclick=()=>{offset+=24;drawVotes()};
+  $('prior').onclick=()=>{offset=Math.max(0,offset-24);drawVotes()};
+  $('voteArea').onchange=e=>{
+    const code=e.target.dataset.statusFor;if(!code)return;
+    const [k,i]=code.split(',').map(Number);
+    const x=library[k];setFlag(x,i,e.target.value);
+    storePicks();if(!guest)drawPlan();refreshAfterVote(code,true);
+  };
+  $('myShelf').onclick=()=>{
+    if(guest){showBallot();return}
+    const g=gameLists(),lines=[];
+    for(const [label,xs] of [['New games',g.wish],['Expansions',g.extras]]){
+      if(xs.length)lines.push(label+'\n'+xs.map(x=>'• '+titleOf(x)+' · '+listNames(buyers(x))+(owners(x).length?' (owned by '+listNames(owners(x))+')':'')).join('\n'));
+    }
+    if(!lines.length){notify('Mark a game or expansion “Want to buy” to start a wishlist.');return}
+    present('Game wishlist',lines.join('\n\n'));
+  };
+}
+
+let library=hydrate(seed.picks), page=guest?'music':'home', lastPage='home', person=-1;
+const shelfKey=key+'.picks';
+let shelfStored=null, canStore=!guest;
+function warnStore(){canStore=false;$('disk').textContent='Votes are held in this tab only. Save a private copy before closing.'}
+if(!guest){
+  try{
+    shelfStored=localStorage.getItem(shelfKey);
+    if(shelfStored!==null)library=hydrate(JSON.parse(shelfStored));
+  }catch{warnStore()}
+  window.addEventListener('storage',e=>{if(e.key===shelfKey||e.key===null)warnStore()});
+}
+addArchive();
+function storePicks(){
+  if(!canStore)return;
+  try{
+    if(localStorage.getItem(shelfKey)!==shelfStored)throw Error();
+    const s=JSON.stringify(library);localStorage.setItem(shelfKey,s);shelfStored=s;
+  }catch{warnStore()}
+}
+function portable(publicForm){
+  const next=publicForm?{id:'ballot',guest:true,picks:library.map(detailsOf)}:
+    {guest:false,id:Date.now()+'-'+Math.random().toString(36).slice(2),records:db,picks:library,oldTicks:[...oldTicks]};
+  const data=JSON.stringify(next).replace(/</g,'\\u003c');
+  let html=pristine.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+data+b);
+  if(publicForm){
+    html=html.replace(/<script id="originalReply" type="application\/json">[\s\S]*?<\/script>/,'')
+      .replace(/<title>[^<]*<\/title>/,'<title>Round Table | Guest form</title>');
+    if(html.split('<scr'+'ipt>')[0].includes('id="originalReply"')||!html.includes('<script id="seed" type="application/json">'+data+'</scr'+'ipt>'))throw Error('Guest form could not be verified.');
+  }
+  return html;
+}
+$('backup').onclick=()=>download('Round-Table-Private-'+new Date().toISOString().slice(0,10)+'.html',portable(false),'text/html');
+$('invite').onclick=()=>{
+  try{download('Round-Table-Guests.html',portable(true),'text/html');notify('Guest form prepared with names and suggestions only.')}
+  catch{notify('Unable to verify guest form. Keep this host file private.')}
+};
+function audience(){return guest?(person<0?[]:[person]):active}
+function eligible(x,n){return !x.min||(x.min<=n&&n<=x.max)}
+function tally(x,ids=audience()){
+  const yes=ids.filter(i=>x.votes[i]===1),no=ids.filter(i=>x.votes[i]===-1);
+  const fit=eligible(x,ids.length);
+  const state=!fit?'size':no.length?'no':yes.length===ids.length&&ids.length?'all':'open';
+  return {yes,no,fit,state};
+}
+const items=c=>library.filter(x=>isKind(x.kind)===c);
+const agreed=c=>items(c).filter(x=>tally(x).state==='all'&&available(x,audience()));
+const tracks=()=>agreed('music').filter(x=>x.kind==='Track');
+const outings=()=>items('cinema').filter(x=>tally(x).yes.length>=2);
+const listNames=ids=>ids.map(i=>names[i]).join(', ');
+const rec=x=>x.kind.endsWith('recommend');
+function pairings(section=''){
+  const pairs=[];
+  for(const [k,a] of active.entries())for(const b of active.slice(k+1)){
+    const rated=library.filter(x=>(!section||isKind(x.kind)===section)&&x.votes[a]&&x.votes[b]);
+    const shared=rated.filter(x=>x.votes[a]===1&&x.votes[b]===1);
+    const union=rated.filter(x=>x.votes[a]===1||x.votes[b]===1).length;
+    if(shared.length)pairs.push({a,b,shared,union,rated:rated.length,score:Math.round(shared.length/union*100)});
+  }
+  return pairs.sort((u,v)=>v.shared.length-u.shared.length||v.score-u.score);
+}
+const linkMusic=x=>'<a rel="noopener noreferrer" target="_blank" href="https://open.spotify.com/search/'+encodeURIComponent(x.title+' '+x.by)+'">Spotify ↗</a>';
+const pickText=x=>x.kind+' · '+titleOf(x)+(x.min?' ('+x.min+'–'+x.max+' players)':'');
+function resultGroups(c){
+  if(c==='music')return [['Playlist',tracks()],['Also liked',agreed(c).filter(x=>x.kind!=='Track')]];
+  if(c==='games')return [['Games',agreed(c)]];
+  if(c==='screen')return [['Watchlist',agreed(c).filter(x=>!rec(x))],['Recommended together',agreed(c).filter(rec)]];
+  return [['Cinema trips',outings()]];
+}
+function resultText(c){
+  return resultGroups(c).filter(([,xs])=>xs.length).map(([label,xs])=>label+'\n'+xs.map((x,j)=>
+    (j+1)+'. '+(x.kind==='Track'?titleOf(x):c==='cinema'?x.title+' ('+listNames(tally(x).yes)+')':pickText(x))).join('\n')).join('\n\n');
+}
+function resultPanel(c){
+  if(guest)return '';
+  const lists=resultGroups(c).filter(([,xs])=>xs.length);
+  if(!lists.length)return '<div class="summary">'+(c==='cinema'?'Two people need to say yes to the same film to plan a trip.':'No shared picks yet. Everyone selected needs to vote yes.')+'</div>';
+  return lists.map(([label,xs])=>'<div class="summary"><b>'+label+' · '+xs.length+'</b><ol>'+xs.map(x=>'<li>'+esc(c==='music'&&x.kind==='Track'||c==='cinema'?titleOf(x):pickText(x))+(c==='cinema'?' · '+listNames(tally(x).yes):c==='music'?linkMusic(x):'')+'</li>').join('')+'</ol></div>').join('');
+}
+function drawHome(){
+  const pairs=pairings(),first=pairs[0],votes=library.filter(x=>active.some(i=>x.votes[i])).length;
+  const summary={
+    food:[summaries.filter(v=>v==='yes').length+' ingredients everyone accepts','Dietary answers pending · '+active.filter(i=>dietKeys.some(k=>!getExtras(db[i])[k])).length],
+    drinks:[active.filter(i=>hasDrinks(getExtras(db[i]))).length+' of '+active.length+' answered','Coffee, tea, water, soft drinks and special orders'],
+    music:[tracks().length+' tracks on the playlist','Songs, artists, bands, albums and genres'],
+    games:[agreed('games').length+' ready to play',gameLists().owned.length+' owned · '+(gameLists().wish.length+gameLists().extras.length)+' on wishlists'],
+    screen:[agreed('screen').filter(x=>!rec(x)).length+' on the watchlist','Compare watch history and rewatch choices'],
+    cinema:[outings().length+' possible outings','Find two or more people up for the same film'],
+    matches:[first?names[first.a]+' & '+names[first.b]+' · '+first.shared.length+' shared':'Find your taste matches','See who else likes your picks']
+  };
+  $('hubHome').innerHTML='<div class="intro spread"><div><h2>'+(votes?'Plans for '+active.length:'Start with a vote')+'</h2><p>'+(votes?votes+' of '+library.length+' suggestions have votes from this group.':'Try a few starter picks or add your own. No votes have been assumed.')+'</p></div><button data-page="music">Open music →</button></div><div class="shelves">'+Object.keys(summary).map(c=>{
+    const [chip,art]=cardInfo[c];
+    return '<button class="shelf" data-page="'+c+'"><span class="topline"><span class="tileIcon" style="--chip:'+chip+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+art+'</svg></span><span aria-hidden="true">↗</span></span><span class="stitle">'+sections[c]+'</span><small>'+summary[c][1]+'</small><span class="go">'+summary[c][0]+'</span></button>';
+  }).join('')+'</div>';
+}
+let pairFilter='';
+function digest(i,c=''){
+  const liked=library.filter(x=>(!c||isKind(x.kind)===c)&&x.votes[i]===1);
+  const hits=liked.map(x=>[x,active.filter(j=>j!==i&&x.votes[j]===1)]).filter(([,others])=>others.length);
+  if(!hits.length)return '';
+  return names[i]+', here’s who shares your picks'+String.fromCharCode(10,10)+
+    hits.map(([x,others])=>'• '+pickText(x)+' · '+listNames(others)).join(String.fromCharCode(10));
+}
+function drawPairs(){
+  const pairs=pairings(pairFilter);
+  const updates=active.filter(i=>digest(i,pairFilter)).map(i=>'<button data-digest="'+i+'">'+names[i]+'</button>').join('');
+  const digestBox=updates?'<div class="summary"><b>Personal updates</b><p>Choose a person to preview a message with their shared picks and who else said yes.</p><div class="row wrap" style="margin-top:10px">'+updates+'</div></div>':'';
+  $('hubPairs').innerHTML='<div class="spread"><h2>Taste matches</h2><select aria-label="Compare tastes by category" id="pairCategory">'+optionList([['','All entertainment'],...categories.map(c=>[c,sections[c]])])+'</select></div><p class="muted" style="margin-top:8px">Ranked by shared yes votes. The percentage compares suggestions both rated and at least one liked. Skips and shared dislikes don’t count. Food and drinks are excluded.</p>'+
+    digestBox+(pairs.length?pairs.map(p=>{
+      const who=names[p.a]+' &amp; '+names[p.b];
+      const suggestions=[p.a,p.b].map((i,n)=>{
+        const j=n?p.a:p.b;
+        const unseen=library.filter(x=>(!pairFilter||isKind(x.kind)===pairFilter)&&x.votes[i]===1&&x.votes[j]===0).slice(0,3);
+        return unseen.length?'<p>'+names[j]+' might like · '+unseen.map(x=>esc(titleOf(x))).join(', ')+'</p>':'';
+      }).join('');
+      return '<div class="card"><div class="spread"><h3>'+who+'</h3><b>'+p.shared.length+' of '+p.union+' · '+p.score+'%</b></div><div class="meter"><div style="width:'+p.score+'%"></div></div><small>'+p.rated+' rated together'+(p.union<4?' · Early result, only a few votes':'')+'</small><p>'+p.shared.map(x=>esc(pickText(x))).join(' &nbsp; / &nbsp; ')+'</p>'+suggestions+'<button class="link" data-pair="'+p.a+','+p.b+'">Share these picks</button></div>';
+    }).join(''):'<div class="card empty">Select at least two people and vote yes on a shared pick to see a match.</div>');
+  $('pairCategory').value=pairFilter;
+  $('pairCategory').onchange=()=>{pairFilter=$('pairCategory').value;drawPairs()};
+}
+function filters(){
+  if(!categories.includes(page))return;
+  offset=0;$('genreFilter').value='';$('genreFilter').hidden=page!=='screen';
+  $('findTitle').placeholder=page==='screen'?'Title, year, cast or director':'Search suggestions';
+  $('findTitle').value='';
+  $('typeFilter').innerHTML=optionList([['','All types'],...kinds[page].map(k=>[k,k])]);
+  $('stateFilter').innerHTML=optionList([['','All suggestions'],...filterChoices(),...(guest?[['open','Not voted'],['all','My yeses'],['no','My passes']]:
+    [['all','Everyone likes'],['open','Awaiting votes'],['no','Someone passed'],...(page==='games'?[['size','Outside player range']]:[]),...(page==='cinema'?[['trip','Possible trips']]:[])])]);
+  $('typeFilter').value=$('stateFilter').value='';
+}
+function statusFor(x,ids){
+  const t=tally(x,ids);
+  if(guest)return t.yes.length?'all':t.no.length?'no':'open';
+  return t.state;
+}
+function drawVotes(){
+  const ids=audience(),q=norm($('findTitle').value),type=$('typeFilter').value,state=$('stateFilter').value;
+  $('shelfTitle').textContent=sections[page];
+  $('shelfNote').textContent=prompts[page]+(guest?' Vote for yourself.':' Vote under each name.')+' Tap a selected answer again to clear it.';
+  $('newTitle').textContent=page==='games'?'+ Add game or expansion':'+ Add a pick';
+  $('myShelf').hidden=page!=='games'||guest;
+  $('collection').innerHTML=page==='games'?orderPanel():'';
+  const group=items(page),shown=group.filter(x=>catalogMatch(x,q)&&(!type||x.kind===type)&&conditions(x,ids,state));
+  const rows=paged(shown).map(x=>{
+    const k=library.indexOf(x),t=tally(x,ids);
+    const size=x.min?' · '+x.min+'–'+x.max+' players':page==='games'?' · Check player count':'';
+    const groupCell=t.state==='size'?pill('ask','Group size'):t.state==='all'?pill('yes','All yes'):t.state==='no'?pill('no','Pass'):pill('ask',t.yes.length+'/'+ids.length+' yes');
+    const tools=extraTools(x,k)+(page==='music'?linkMusic(x):'')+
+      (!guest&&page==='games'?'<button class="remove" data-range="'+k+'">Set players</button>':'')+(guest||filmMeta(x)?'':'<button class="remove" data-remove="'+k+'">Remove</button>');
+    return '<tr><th scope="row">'+esc(x.title)+(x.by&&!expansion(x)?'<small>'+esc(x.by)+'</small>':'')+filmLine(x)+'<small>'+x.kind+size+'</small>'+(tools?'<span class="actions">'+tools+'</span>':'')+'</th>'+
+      (guest?'':'<td>'+groupCell+(page==='games'?'<small>'+(onHand(x,ids)?'On hand':'Check copy')+'</small>':'')+(page==='cinema'&&t.yes.length?'<small>'+listNames(t.yes)+'</small>':'')+'</td>')+
+      ids.map(i=>'<td><div class="pick">'+[1,-1].map(n=>'<button class="'+(n===1?'yes':'no')+'" data-vote="'+k+','+i+','+n+'" aria-label="'+esc(names[i]+' · '+pickText(x)+' · '+(n===1?'Yes':'No'))+'" aria-pressed="'+(x.votes[i]===n)+'">'+(n===1?'Yes':'No')+'</button>').join('')+'</div>'+flagUI(x,k,i)+'</td>').join('')+'</tr>';
+  });
+  const matrix=rows.length?'<div class="tablebox" role="region" aria-label="Voting matrix" tabindex="0" id="choicesBox"><table><thead><tr><th scope="col">Suggestion</th>'+(guest?'':'<th scope="col">Group</th>')+ids.map(i=>'<th scope="col">'+names[i]+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<div class="card empty">No suggestions here. Clear the filters or add a pick.</div>';
+  $('voteArea').innerHTML=matrix+resultPanel(page);
+  $('voteCount').textContent=shown.length+' of '+group.length+' suggestions'+(guest?' · '+group.filter(x=>hasReply(x,person)).length+' answered':' · Scroll across for more guests');
+  $('shareList').textContent=guest?'Send my picks':page==='music'?'Share playlist & favourites':'Share shortlist';
+  $('shareList').disabled=!guest&&!resultText(page);
+  $('submitVotes').textContent='Send my picks ('+library.filter(x=>hasReply(x,person)).length+')';
+}
+function changePage(to,reset=true){
+  if(guest&&(to==='food'||to==='drinks')){if(person>=0){if(to==='drinks')openDrinkProfile(person);else edit(person)}return}
+  if(!Object.hasOwn(sections,to)||guest&&!categories.includes(to))return;
+  page=to;lastPage=page;view(false);
+  if(reset)filters();
+  refreshClub();
+}
+function refreshClub(){
+  const ready=!!audience().length;
+  $('sections').innerHTML=Object.entries(sections).filter(([id])=>!guest||!['matches','home'].includes(id)).map(([id,title])=>
+    '<button data-page="'+id+'" aria-pressed="'+(page===id)+'">'+title+'</button>').join('');
+  $('sections').hidden=guest&&!ready;
+  $('clubEmpty').hidden=ready;
+  $('clubEmpty').innerHTML='<div class="welcomeGrid">'+[
+    ['food','Dinner & drinks','Tell the host what you eat and how you take your coffee. Send those details privately.'],
+    ['screen','Film Swap','Search 374 archive titles, add new finds and tell friends which ones deserve another watch.'],
+    ['games','Games night','List the games you own, then vote on new games and expansions.']
+  ].map(([k,title,blurb])=>'<section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+cardInfo[k][1]+'</svg><h3>'+title+'</h3><p>'+blurb+'</p></section>').join('')+'</div>';
+  $('hubHome').hidden=!ready||page!=='home';
+  $('dinnerArea').hidden=!ready||page!=='food';
+  $('drinksArea').hidden=!ready||page!=='drinks';
+  $('hubPairs').hidden=!ready||page!=='matches';
+  $('hubVotes').hidden=!ready||!categories.includes(page);
+  $('submitVotes').disabled=$('resumePicks').disabled=!ready;
+  $('planText').disabled=!ready;
+  if(!guest)drawPlan();
+  if(!ready)return;
+  if(page==='home')drawHome();
+  if(page==='drinks')drawDrinks();
+  if(page==='matches')drawPairs();
+  if(categories.includes(page))drawVotes();
+}
+function vote(k,i,n){
+  if(!library[k]||!audience().includes(i)||![1,-1].includes(n))return;
+  const x=library[k];x.votes[i]=x.votes[i]===n?0:n;
+  if(!rec(x)&&['again','seen','done'].includes(x.flags[i]))x.flags[i]=x.votes[i]===1?'again':x.votes[i]===-1?'done':'seen';
+  storePicks();
+}
+function refreshAfterVote(btn,isFlag=false){
+  const box=$('choicesBox'),y=box?.scrollTop||0,x=box?.scrollLeft||0;
+  drawVotes();
+  const next=$('choicesBox');
+  if(next){
+    next.scrollTop=y;next.scrollLeft=x;
+    next.querySelector('['+(isFlag?'data-status-for':'data-vote')+'="'+btn+'"]')?.focus({preventScroll:true});
+  }
+}
+$('voteArea').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.extra!==undefined){
+    const base=library[+b.dataset.extra];
+    $('newTitle').onclick();$('newKind').value='Expansion';kindFields();
+    $('parentGame').value=base.title;$('intent').value='want';
+  }else if(b.dataset.vote){
+    const val=b.dataset.vote;
+    vote(...val.split(',').map(Number));if(!guest)drawPlan();refreshAfterVote(val);
+  }else if(!guest&&b.dataset.range!==undefined){
+    const x=library[+b.dataset.range];
+    const raw=prompt('Player range for '+x.title+' (for example 2-6). Leave it blank to clear the range.',x.min?x.min+'-'+x.max:'');
+    if(raw===null)return;
+    const a=raw.trim().split(/ *[-–] */);
+    if(raw.trim()&&(!a.every(v=>/^[1-9][0-9]{0,2}$/.test(v))||a.length>2||Number(a[0])>Number(a.at(-1)))){
+      notify('Use a range like 2-6, or a single number for a fixed player count.');return;
+    }
+    x.min=Number(a[0]);x.max=Number(a.at(-1));storePicks();drawVotes();
+  }else if(!guest&&b.dataset.remove!==undefined){
+    const k=+b.dataset.remove;
+    if(page==='games'&&library.some(t=>baseOf(t)===library[k])){notify('Remove linked expansions first.');return}
+    if(confirm('Remove '+titleOf(library[k])+' and its votes?')){library.splice(k,1);storePicks();refreshClub()}
+  }
+};
+for(const id of ['findTitle','stateFilter','typeFilter'])$(id).oninput=drawVotes;
+for(const id of ['sections','hubHome'])$(id).onclick=e=>{
+  const b=e.target.closest('button');if(b?.dataset.page)changePage(b.dataset.page);
+};
+$('hubPairs').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.digest!==undefined){
+    const who=+b.dataset.digest;
+    present('Update for '+names[who],digest(who,pairFilter));return;
+  }
+  if(!b.dataset.pair)return;
+  const [a,d]=b.dataset.pair.split(',').map(Number);
+  const p=pairings(pairFilter).find(t=>t.a===a&&t.b===d);
+  if(p)present('Shared favourites',names[a]+' & '+names[d]+' both said yes to\n'+p.shared.map(x=>'• '+pickText(x)).join('\n'));
+};
+function kindFields(){
+  const k=$('newKind').value;
+  $('byLine').hidden=!['Album','Track'].includes(k);
+  $('newBy').required=!$('byLine').hidden;
+  $('capacity').hidden=isKind(k)!=='games';
+  const games=page==='games',extra=k==='Expansion';
+  $('baseField').hidden=!extra;$('parentGame').required=extra;
+  $('ownField').hidden=!games||guest;$('actionField').hidden=!games;
+  if(extra){
+    $('parentGame').innerHTML='<option value="">Select a base game</option>'+items('games').filter(x=>!expansion(x)).map(x=>'<option value="'+esc(x.title)+'">'+esc(x.title)+'</option>').join('');
+    $('intent').value='want';
+  }
+  if(games){$('newNote').textContent='Add the base game first. Ownership and the wish to buy are separate from the vote to play. Player limits are optional.';return}
+  $('newNote').textContent=(guest?'Adding a suggestion also gives it your yes vote.':'Add a suggestion, then vote under each name.')+(page==='games'?' Both player limits are optional. Enter both or neither.':'');
+}
+$('newKind').onchange=kindFields;
+$('newTitle').onclick=()=>{
+  $('keeper').innerHTML=optionList(names.map((n,i)=>[i,n]));
+  $('keeper').value=String(guest?person:active.includes(current)?current:active[0]);$('intent').value='have';
+  $('newKind').innerHTML=optionList(kinds[page].map(k=>[k,k]));
+  $('newKind').value=$('typeFilter').value||kinds[page][0];
+  for(const id of ['newName','newBy','low','high'])$(id).value='';
+  $('addError').textContent='';kindFields();$('addBox').showModal();$('newName').focus();
+};
+function addPick(x){
+  const row=cleanPick(x);
+  if(library.length>=3000)throw Error('The list is full.');
+  if(library.some(t=>identifier(t)===identifier(row)))throw Error('Already listed. Clear your filters to find it.');
+  row.flags=names.map(()=>'');
+  row.votes=names.map((_,i)=>guest&&person===i&&isKind(x.kind)!=='games'?1:0);
+  if(expansion(row)&&!baseOf(row))throw Error('Choose a base game first.');
+  library.unshift(row);storePicks();return row;
+}
+$('newPick').onsubmit=e=>{
+  e.preventDefault();
+  try{
+    const row=addPick({kind:$('newKind').value,title:$('newName').value,by:$('newKind').value==='Expansion'?$('parentGame').value:$('byLine').hidden?'':$('newBy').value,
+      min:page==='games'?Number($('low').value):0,max:page==='games'?Number($('high').value):0});
+    if(page==='games'){
+      const i=guest?person:+$('keeper').value;
+      row.flags[i]=$('intent').value;
+      if(guest&&!row.flags[i])row.votes[i]=1;
+      storePicks();
+    }
+    $('addBox').close();filters();refreshClub();
+  }catch(err){$('addError').textContent=err.message}
+};
+function ballot(i){
+  if(!names[i])throw Error('Choose your name first.');
+  const rows=library.filter(x=>hasReply(x,i)).map(x=>[x.kind,x.title,x.by,x.min,x.max,x.votes[i]===1?'Yes':x.votes[i]===-1?'No':'Pending',x.flags[i]]);
+  if(!rows.length)throw Error('Record a vote, viewing status or game first.');
+  return ['Round Table votes · '+names[i],...rows.map(r=>JSON.stringify(r)),'End votes · '+rows.length].join('\n');
+}
+function parseBallot(text){
+  if(text.length>1500000)throw Error('Reply too long.');
+  const lines=text.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const i=names.findIndex(n=>norm(lines[0]||'')===norm('Round Table votes · '+n));
+  if(i<0||lines.length<3||lines.at(-1)!=='End votes · '+(lines.length-2))throw Error('Paste a single, complete Round Table vote reply including the last line.');
+  const used=new Set(),merged=library.map(x=>({...x,votes:[...x.votes],flags:[...x.flags]})),lookup=new Map(merged.map(x=>[identifier(x),x]));
+  let additions=0,changed=0,changes=[],newNames=[];
+  for(const l of lines.slice(1,-1)){
+    let a;try{a=JSON.parse(l)}catch{throw Error('A vote could not be read. Try the saved text file.')}
+    if(!Array.isArray(a)||![6,7].includes(a.length)||!['Yes','No','Pending'].includes(a[5])||(a[5]==='Pending'&&!a[6]))throw Error('Invalid vote.');
+    const [kind,title,by,min,max,answer]=a;
+    const row=cleanPick({kind,title,by,min,max}),id=identifier(row);
+    if(used.has(id))throw Error('Duplicate suggestion in the reply.');
+    used.add(id);
+    let x=lookup.get(id);
+    if(!x){
+      x={...row,votes:names.map(()=>0),flags:names.map(()=>'')};merged.push(x);additions++;newNames.push(pickText(x));
+    }
+    const flag=a[6]||'';
+    const v=answer==='Yes'?1:answer==='No'?-1:0;
+    if(!flagOK(x,flag)||(!rec(x)&&((flag==='again'&&v!==1)||(flag==='done'&&v!==-1)||(flag==='seen'&&v!==0))))throw Error('Inconsistent vote or history.');
+    if(flag){
+      if(x.flags[i]&&x.flags[i]!==flag){changed++;changes.push(titleOf(x)+' → '+flag)}
+      x.flags[i]=flag;
+    }
+    if(!v&&flag!=='seen')continue;
+    if(!flag&&!rec(x)&&['again','done','seen'].includes(x.flags[i]))x.flags[i]=v===1?'again':'done';
+    if(x.votes[i]&&x.votes[i]!==v){changed++;changes.push(titleOf(x)+' → '+answer)}
+    x.votes[i]=v;
+  }
+  for(const x of merged.filter(expansion)){
+    if(!merged.some(t=>isKind(t.kind)==='games'&&!expansion(t)&&norm(t.title)===norm(x.by))){
+      const base=cleanPick({kind:'Other game',title:x.by,by:'',min:0,max:0});
+      merged.push({...base,flags:names.map(()=>''),votes:names.map(()=>0)});additions++;newNames.push(pickText(base));
+    }
+  }
+  if(merged.length>3000)throw Error('Too many suggestions.');
+  return {i,merged,additions,changed,summary:names[i]+' · '+used.size+' votes · '+additions+' new suggestions · '+changed+' changed votes.'+
+    (newNames.length?'\nNew suggestions · '+newNames.join(', '):'')+(changed?'\nChanges · '+changes.join(', '):'')};
+}
+let transferName='';
+function present(title,body,importing=false,reply=false){
+  transferName=reply?names[person]+'-votes.txt':'Round-Table-picks.txt';
+  $('transferTitle').textContent=title;
+  $('transferHelp').textContent=importing?'Paste a vote reply or open a text file. Only the named person’s listed votes change. Unlisted votes stay as they are.':
+    reply?'Send this complete text or file to the host. It contains your votes, viewing choices, game collection and wishlist. Save a text file to reload them later. Send diet and drink details separately in private.':
+    'Review before sharing. This message includes no food records or individual no votes.';
+  $('transcript').readOnly=!importing;$('transcript').value=body;
+  $('previewVotes').textContent='';$('ballotFile').value='';
+  $('ballotFile').hidden=$('merge').hidden=!importing;$('merge').disabled=true;
+  $('copyPicks').hidden=$('filePicks').hidden=importing;
+  $('sendPicks').hidden=importing||typeof navigator.share!=='function';
+  $('transfer').showModal();
+}
+function showBallot(){try{present('My votes',ballot(person),false,true)}catch(err){notify(err.message)}}
+$('submitVotes').onclick=showBallot;
+$('shareList').onclick=()=>guest?showBallot():present(sections[page],listNames(active)+'\n\n'+resultText(page));
+$('planText').onclick=()=>{
+  const text=categories.map(resultText).filter(Boolean).join('\n\n');
+  if(!text){notify('No shared picks yet. Try voting on the same title.');return}
+  present('Tonight’s picks','Round Table · '+listNames(active)+'\n\n'+text);
+};
+$('readBallot').onclick=()=>present('Import votes','',true);
+function previewVotes(){
+  $('merge').disabled=true;
+  try{
+    const preview=parseBallot($('transcript').value);
+    $('previewVotes').textContent=preview.summary;$('merge').disabled=false;
+  }catch(err){$('previewVotes').textContent=err.message}
+}
+$('transcript').oninput=previewVotes;
+$('ballotFile').onchange=async()=>{
+  const f=$('ballotFile').files[0];if(!f)return;
+  $('merge').disabled=true;
+  try{if(f.size>1500000)throw Error();$('transcript').value=await f.text();previewVotes()}
+  catch{$('previewVotes').textContent='Could not read the file. Paste the votes instead.'}
+};
+$('merge').onclick=()=>{
+  try{
+    const updated=parseBallot($('transcript').value);
+    if(guest&&updated.i!==person)throw Error('Choose your own name before loading a saved reply.');
+    if(updated.changed&&!confirm('Replace '+updated.changed+' existing votes for '+names[updated.i]+'?'))return;
+    library=updated.merged;storePicks();$('transfer').close();
+    refreshClub();notify(guest?'Picks loaded.':'Votes recorded for '+names[updated.i]+(active.includes(updated.i)?'':'. Select them to see their matches.'));
+  }catch(err){$('previewVotes').textContent=err.message}
+};
+$('copyPicks').onclick=async()=>{
+  const t=$('transcript');t.focus();t.select();t.setSelectionRange(0,t.value.length);
+  try{await navigator.clipboard.writeText(t.value);$('previewVotes').textContent='Copied.'}
+  catch{$('previewVotes').textContent='Use Copy on the selected text, or save the file.'}
+};
+$('sendPicks').onclick=async()=>{
+  try{await navigator.share({text:$('transcript').value})}
+  catch{$('previewVotes').textContent='No share confirmed. Copy or save the text instead.'}
+};
+$('filePicks').onclick=()=>download(transferName,$('transcript').value,'text/plain');
+$('who').innerHTML=optionList([[-1,'Select your name'],...names.map((n,i)=>[i,n])]);$('who').value='-1';
+$('who').onchange=()=>{
+  const next=+$('who').value;
+  if(person>=0&&person!==next){
+    if(!confirm('Changing your name clears this tab’s votes, suggestions and food answers. Save them first. Continue?')){$('who').value=String(person);return}
+    db=names.map(()=>blank());library=hydrate(seed.picks);addArchive();
+  }
+  person=next;current=next;filters();refreshClub();
+};
+$('foodEdit').onclick=()=>edit(active.includes(current)?current:active[0]);
+$('plannerTab').onclick=()=>changePage(lastPage);
+$('return').onclick=()=>changePage(guest?lastPage:page==='drinks'?'drinks':'food');
+wireLibrary();
+$('resumePicks').onclick=()=>{if(person<0){notify('Choose your name first.');return}present('Load my reply','',true)};
+setupExtras();
+$('identity').hidden=true;
+$('hostPick').hidden=$('desk').hidden=$('guide').hidden=guest;
+$('guestTag').textContent='Guest edition';$('guestTag').hidden=false;$('navigation').hidden=true;
+$('editorTab').hidden=guest;
+$('return').hidden=false;
+if(guest){
+  $('choose').disabled=true;
+  $('clubTag').textContent='Round Table / Guest form';
+  $('clubTitle').textContent='What’s the plan?';
+  $('clubIntro').textContent='Pick the music, choose a film or bring a game. Tell your host what works for you.';
+  $('storageHelp').textContent='No shared database. Answers stay in this tab until you save or send a reply. This page is publicly accessible. Links to IMDb and Spotify open other sites.';
+}else $('storageHelp').textContent='Private host file. Save a private copy to back up food profiles and votes. Share only the guest form or a reviewed list. Files do not sync across devices.';
+
+$('enter').onsubmit=e=>{
+  e.preventDefault();
+  const who=$('first').value.trim().replace(/ +/g,' ');
+  if(!/^[\p{L}][\p{L}\p{M} ’'.-]{0,35}$/u.test(who)){
+    $('nameError').textContent='Use your first name with letters, spaces, apostrophes or hyphens.';return;
+  }
+  names[0]=who;
+  $('nameError').textContent='';
+  $('enter').hidden=true;$('inside').hidden=false;$('identity').hidden=false;
+  $('personal').textContent='Planning as '+who;
+  $('privacy').textContent='Save or send your picks before leaving. Food and drink answers have their own private reply.';
+  $('choose').innerHTML=optionList([[0,who]]);
+  $('who').value='0';$('who').onchange();
+  changePage('screen');
+};
+$('restart').onclick=()=>{
+  if(confirm('Clear your answers from this tab and start again? Save any replies you want to keep first.'))location.reload();
+};
+changePage(page);
+$('loading').hidden=true;
+</script>
+</body>
+</html>
