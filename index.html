@@ -172,6 +172,12 @@ dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
 #publicID .muted{flex-basis:100%}
 #baseField select,#ownField select{max-width:100%}
 @media(max-width:710px){.buyGrid{grid-template-columns:1fr}#voteArea .tablebox th:first-child{min-width:128px;max-width:145px}#voteArea .history{width:134px;font-size:16px}#pager{gap:6px}#pager button{padding:7px}#genreFilter{flex-basis:100%}#stockBtns{flex-wrap:wrap}#publicID input{width:100%}}
+#sweetStart{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;scroll-margin:16px}
+#dessertSuggestions{margin:12px 0;gap:7px}
+#dessertSuggestions button{border-radius:24px;padding:8px 14px;min-height:40px}
+#dessertSuggestions button[aria-pressed=true]{background:var(--pine);color:white}
+#dessertMode{max-width:100%}
+@media(min-width:1000px){#hubHome .shelves{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #publicID{background:#fffefa;border:1px solid #d5dacd;margin:6px 0 16px}
 #publicID form{gap:14px}#publicID p{margin:9px 0 0}
 #publicID #first{min-height:46px}
@@ -247,6 +253,8 @@ dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
 <div class="cupBoard" id="drinksArea" hidden>
 <div class="spread"><h2>Drinks for tonight</h2><div class="row wrap"><button class="link" id="drinkDinner">Check dietary needs</button><button id="drinkEdit">Edit drinks</button></div></div>
 <div id="drinkRows"></div></div>
+<div class="cupBoard" id="sweetsArea" hidden><div class="spread"><h2>Desserts for tonight</h2>
+<div class="row wrap"><button class="link" id="sweetDinner">Check dietary needs</button><button id="sweetEdit">Edit desserts</button></div></div><div id="sweetRows"></div></div>
 <div id="hubPairs" hidden></div>
 <div id="dinnerArea" hidden><div class="spread"><h2>Dinner</h2><button id="foodEdit">Profiles &amp; private replies</button></div>
 <div id="mealPlan"></div><div id="notesBox" class="info" hidden></div>
@@ -265,7 +273,7 @@ dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
 <details class="card" id="guide"><summary>How to collect votes in the group chat</summary><p>Add suggestions, then choose <b>Save guest form</b>. Send that file to the group. It has names and suggestions only. Keep the host file private.</p><p>Each person opens the form in a browser, picks their name and sends you their votes. Use <b>Import votes</b> to review each reply. For food and drinks, ask guests to send their checklist or short update privately and import it under <b>Food &amp; drinks</b>.</p><p>Save a fresh guest form when the list changes. Use <b>Share tonight’s picks</b> for the group or <b>Matches</b> for smaller plans. Copies do not sync. Save a private backup after collecting replies.</p></details>
 </section>
 <div id="editor" hidden>
-<div class="hero"><div id="kicker" class="eyebrow">Guest profiles</div><h1 id="edTitle">Food &amp; drinks</h1><p id="edIntro" style="max-width:100%"></p></div>
+<div class="hero"><div id="kicker" class="eyebrow">Guest profiles</div><h1 id="edTitle">Food, drinks &amp; desserts</h1><p id="edIntro" style="max-width:100%"></p></div>
 <div class="card">
 <div class="spread"><div class="row"><label for="choose" id="chooseLabel">Guest</label><select id="choose"></select></div><button id="paste">Import reply</button></div>
 <div id="profileCount" class="muted" style="margin-top:14px"></div><div class="progress"><span id="meter"></span></div>
@@ -273,7 +281,7 @@ dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
 <details id="original" class="card" hidden><summary style="cursor:pointer;font-weight:600">Original reply · 21 December 2026</summary><div id="originalText" style="margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px"></div></details>
 <div id="edContent" hidden>
 <div id="profileExtras" class="card">
-<div class="spread"><h2>Dietary needs</h2><button class="link" id="jumpDrinks">Go to drinks ↓</button></div>
+<div class="spread"><h2>Dietary needs</h2><div class="row wrap"><button class="link" id="jumpDrinks">Drinks ↓</button><button class="link" id="jumpSweets">Desserts ↓</button></div></div>
 <p class="muted">Choose what applies. Leave anything you haven’t confirmed unanswered.</p>
 <div class="dietFields">
 <label>Eating pattern<select id="diet"></select></label>
@@ -296,8 +304,19 @@ dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
 </div>
 <div class="checks"><label><input type="checkbox" id="anyDrink">No particular drink preference</label></div>
 <p class="muted">Separate different soft drinks or other drinks with commas. A blank choice means no answer.</p>
-<div id="shortReply" hidden><button class="primary" id="sendExtras">Send diet &amp; drinks only</button>
-<p class="muted">This private update includes dietary needs, allergies and drinks. For ingredient or cooking changes, send the full checklist.</p></div>
+<div id="sweetStart">
+<div class="spread"><h2>Favourite desserts</h2><select id="dessertMode" aria-label="Dessert preference">
+<option value="">List favourites or leave blank</option><option value="open">No particular preference</option><option value="skip">Skip dessert</option></select></div>
+<p class="muted">Tap a suggestion or write your own. Put each dessert on a separate line. Include any brands or flavours you love.</p>
+<div id="dessertSuggestions" class="row wrap"></div>
+<div class="fields">
+<label>My favourites<textarea id="desserts" maxlength="1600" rows="4" placeholder="One dessert per line"></textarea></label>
+<label>Serving notes<textarea id="dessertNotes" maxlength="800" rows="4" placeholder="Texture, toppings or anything you’d rather skip"></textarea></label>
+</div>
+<p class="muted">Use the allergy field above for any medical restrictions. Include your full dessert list each time you update it.</p>
+</div>
+<div id="shortReply" hidden><button class="primary" id="sendExtras">Send short update</button>
+<p class="muted">This private update includes dietary needs, allergies, drinks and desserts. For ingredient or cooking changes, send the full checklist.</p></div>
 </div>
 
 <div class="card">
@@ -340,7 +359,7 @@ dialog::backdrop{background:#0f322b7a}dialog p{margin:10px 0}
 <div class="row wrap"><button id="merge" class="primary">Apply votes</button><button id="copyPicks" class="primary">Copy text</button><button id="sendPicks">Share…</button><button id="filePicks">Save text ↓</button></div>
 </dialog>
 <dialog id="importer" aria-label="Import a reply"><div class="spread"><h2 id="importTitle">Import reply</h2><button data-close>Close</button></div>
-<p>Paste one full checklist or a short diet and drinks update. Blank fields keep earlier answers. An answered drinks section replaces the previous drinks list. Review any changes to allergies before saving.</p>
+<p>Paste one full checklist or a short food, drink and dessert update. Blank fields keep earlier answers. New drink and dessert lists each replace the previous list in that category. Review any changes to allergies before saving.</p>
 <input type="file" id="upload" accept=".txt,text/plain" aria-label="Load text reply" style="width:100%">
 <textarea rows="7" id="raw" aria-label="Paste reply" placeholder="Paste a checklist or diet and drinks update…"></textarea>
 <p id="review" role="status" class="note"></p>
@@ -373,9 +392,79 @@ const dietLabels={
 };
 const cups={coffee:'Coffee',tea:'Tea',still:'Still water',sparkling:'Sparkling water',soft:'Soft drinks',otherDrink:'Other drinks'};
 const cupIds=Object.keys(cups), dietKeys=Object.keys(dietLabels);
-const emptyExtras=()=>({diet:'',gluten:'',wheat:'',dietNotes:'',anyDrink:false,drinks:{}});
+const dessertModes=['','open','skip'];
+const dessertChoices=['Cheesecake','Apple crumble','Chocolate cake','Fruit salad','Sorbet','Ice cream'];
+const dessertID=t=>norm(t).replace(/\s+/g,' ');
+function favourites(ex){
+  const list=new Map();
+  for(const entry of (ex.desserts||'').split(/[\n,]+/)){
+    const label=entry.trim(),id=dessertID(label);
+    if(id&&!list.has(id))list.set(id,label);
+  }
+  return [...list.values()];
+}
+function dessertLine(ex){
+  return ex.dessertMode==='skip'?'Skip dessert':ex.dessertMode==='open'?'No particular preference':favourites(ex).join(' · ')||'Ask first';
+}
+function hasSweets(ex){return !!(ex.dessertMode||favourites(ex).length||ex.dessertNotes?.trim())}
+function dessertsFor(ids){
+  const menu=new Map(),pending=[];
+  for(const i of ids){
+    const ex=getExtras(db[i]);
+    if(!ex.dessertMode&&!favourites(ex).length)pending.push(i);
+    for(const label of favourites(ex)){
+      const id=dessertID(label);
+      if(!menu.has(id))menu.set(id,{label,people:[]});
+      menu.get(id).people.push(i);
+    }
+  }
+  return {pending,ranked:[...menu.values()].sort((a,b)=>b.people.length-a.people.length||a.label.localeCompare(b.label))};
+}
+function drawSweets(){
+  const {pending,ranked}=dessertsFor(active);
+  $('sweetRows').innerHTML='<p class="muted">Favourites are ranked by how many of the selected guests listed them. Check the recipe against dietary needs and allergies before serving.</p>'+
+    (pending.length?'<p class="attention">Ask about dessert · '+listNames(pending)+'</p>':'')+
+    (ranked.length?'<div class="serveGrid">'+ranked.map(o=>'<div class="card"><span class="pill '+(o.people.length>1?'yes':'ask')+'">'+o.people.length+' of '+active.length+'</span><strong>'+esc(o.label)+'</strong><span>'+listNames(o.people)+'</span></div>').join('')+'</div>':'')+
+    '<div class="card"><h3>Favourites & serving notes</h3><p class="muted">Select a name to edit.</p>'+
+    active.map(i=>{const x=getExtras(db[i]);return '<div class="serveLine"><button class="link" data-profile="'+i+'">'+names[i]+'</button><div>'+esc(dessertLine(x))+(x.dessertNotes?.trim()?'<br><b>Notes</b> · '+esc(x.dessertNotes.trim()):'')+'</div></div>'}).join('')+'</div>';
+}
+function openSweets(i){edit(i);$('sweetStart').scrollIntoView?.({block:'start'})}
+function updateChips(){
+  const picked=favourites({desserts:$('desserts').value}).map(dessertID);
+  $('dessertSuggestions').innerHTML=dessertChoices.map((s,i)=>'<button data-treat="'+i+'" aria-pressed="'+picked.includes(dessertID(s))+'">'+s+'</button>').join('');
+}
+function setupSweets(){
+  $('desserts').oninput=()=>{if($('desserts').value.trim())$('dessertMode').value='';updateChips();readExtras('desserts')};
+  $('dessertMode').onchange=()=>{
+    if($('dessertMode').value&&favourites({desserts:$('desserts').value}).length){
+      if(!confirm('Replace your dessert list with this answer?')){$('dessertMode').value='';return}
+    }
+    if($('dessertMode').value)$('desserts').value='';
+    updateChips();readExtras('dessertMode');
+  };
+  $('dessertNotes').oninput=()=>readExtras('dessertNotes');
+  $('dessertSuggestions').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const label=dessertChoices[+b.dataset.treat];
+    const currentList=favourites({desserts:$('desserts').value}),rest=currentList.filter(s=>dessertID(s)!==dessertID(label));
+    if(rest.length===currentList.length)rest.push(label);
+    const value=rest.join('\n');
+    if(value.length>1600){notify('Please shorten your list first.');return}
+    $('desserts').value=value;$('desserts').oninput();
+  };
+  $('sweetRows').onclick=e=>{const b=e.target.closest('button');if(b)openSweets(+b.dataset.profile)};
+  $('sweetEdit').onclick=()=>openSweets(active.includes(current)?current:active[0]);
+  $('sweetDinner').onclick=()=>changePage('food');
+  $('jumpSweets').onclick=()=>$('sweetStart').scrollIntoView?.({block:'start'});
+}
+
+const emptyExtras=()=>({desserts:'',dessertNotes:'',dessertMode:'',diet:'',gluten:'',wheat:'',dietNotes:'',anyDrink:false,drinks:{}});
 function validExtras(ex){
-  if(!ex||typeof ex!=='object'||Array.isArray(ex)||Object.keys(ex).sort().join()!=='anyDrink,diet,dietNotes,drinks,gluten,wheat')return false;
+  if(!ex||typeof ex!=='object'||Array.isArray(ex)||Object.keys(ex).some(k=>!Object.hasOwn(emptyExtras(),k))||
+     !dessertModes.includes(ex.dessertMode??'')||(ex.dessertMode!==undefined&&typeof ex.dessertMode!=='string')||
+     (ex.desserts!==undefined&&(typeof ex.desserts!=='string'||ex.desserts.length>1600))||
+     (ex.dessertNotes!==undefined&&(typeof ex.dessertNotes!=='string'||ex.dessertNotes.length>800))||
+     (ex.dessertMode&&favourites(ex).length))return false;
   const drinks=ex.drinks;
   return dietKeys.every(k=>ex[k]===''||dietLabels[k].slice(1).includes(ex[k]))&&
     typeof ex.dietNotes==='string'&&ex.dietNotes.length<=1600&&typeof ex.anyDrink==='boolean'&&
@@ -384,12 +473,14 @@ function validExtras(ex){
 }
 function getExtras(p){return p.extras||emptyExtras()}
 function hasDrinks(ex){return ex.anyDrink||Object.keys(ex.drinks).length>0}
-function hasExtras(ex){return hasDrinks(ex)||dietKeys.some(k=>ex[k])||!!ex.dietNotes.trim()}
-function hydrateProfile(p){return {...p,extras:getExtras(p)}}
+function hasExtras(ex){return hasSweets(ex)||hasDrinks(ex)||dietKeys.some(k=>ex[k])||!!ex.dietNotes.trim()}
+function hydrateProfile(p){return {...p,extras:{...emptyExtras(),...getExtras(p)}}}
 function loadExtras(p){
   const ex=getExtras(p);
   for(const k of dietKeys)$(k).value=ex[k];
   $('dietNotes').value=ex.dietNotes;
+  for(const k of ['dessertMode','desserts','dessertNotes'])$(k).value=ex[k]||'';
+  updateChips();
   $('anyDrink').checked=ex.anyDrink;
   for(const k of cupIds){
     $(k).checked=Object.hasOwn(ex.drinks,k);$(k+'Note').value=ex.drinks[k]||'';
@@ -410,6 +501,7 @@ function readExtras(source){
   const ex=emptyExtras();
   for(const k of dietKeys)ex[k]=$(k).value;
   ex.dietNotes=$('dietNotes').value;
+  for(const k of ['dessertMode','desserts','dessertNotes'])ex[k]=$(k).value;
   if(source==='anyDrink'&&$('anyDrink').checked){
     for(const k of cupIds){$(k).checked=false;$(k+'Note').value=''}
   }
@@ -506,7 +598,7 @@ function setupExtras(){
   $('drinkDinner').onclick=()=>changePage('food');
   $('shortReply').hidden=!guest;
   $('sendExtras').onclick=()=>{
-    if(!hasExtras(getExtras(db[current]))&&!db[current].allergy.trim()){notify('Add a dietary answer or drink first.');return}
+    if(!hasExtras(getExtras(db[current]))&&!db[current].allergy.trim()){notify('Add a dietary answer, drink or dessert first.');return}
     showFoodReply(true);
   };
 }
@@ -559,7 +651,7 @@ function persist(){
   if(!guest && writable){
     try{
       if(localStorage.getItem(key)!==lastStored)throw Error();
-      const next=JSON.stringify(db);
+      const next=JSON.stringify(db.map((p,i)=>i===1?{...p,menuRevision:1}:p));
       localStorage.setItem(key,next);lastStored=next;
     } catch {diskWarning('Could not safely update browser storage.')}
   }
@@ -573,6 +665,13 @@ function download(name,body,type){
 let timer;
 function notify(msg){$('alert').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('alert').textContent='',3500)}
 db=db.map(hydrateProfile);
+if(!guest&&seed.id==='roundtable-hub-1'&&seed.records?.[1]?.extras&&db[1]&&!db[1].menuRevision){
+  const prev=db[1].extras, supplied=seed.records[1].extras;
+  for(const k of dietKeys)if(!prev[k])prev[k]=supplied[k];
+  if(!hasDrinks(prev)){prev.drinks={...supplied.drinks};prev.anyDrink=false}
+  if(!hasSweets(prev)){prev.desserts=supplied.desserts;prev.dessertNotes=supplied.dessertNotes}
+}
+if(!guest&&db[1])delete db[1].menuRevision;
 let active=[0], current=guest?-1:1, summaries=[];
 function verdict(values){
   if(values.some(v=>tone[v]==='no'))return 'no';
@@ -606,7 +705,7 @@ function drawPlan(){
   $('headCount').textContent=active.length+' of '+names.length+' selected';
   $('people').innerHTML=names.map((name,i)=>{
     const on=active.includes(i),n=count(db[i]);
-    return '<button class="person" aria-pressed="'+on+'" data-i="'+i+'"><span class="avatar" aria-hidden="true" style="--tint:'+tones[i]+'">'+(on?'✓':name[0])+'</span><span>'+name+'<small>'+(page==='food'?(n?n+' / '+N:'No answers'):page==='drinks'?(hasDrinks(getExtras(db[i]))?'Answered':'Ask first'):library.filter(x=>hasReply(x,i)).length+' picks')+'</small></span></button>';
+    return '<button class="person" aria-pressed="'+on+'" data-i="'+i+'"><span class="avatar" aria-hidden="true" style="--tint:'+tones[i]+'">'+(on?'✓':name[0])+'</span><span>'+name+'<small>'+(page==='food'?(n?n+' / '+N:'No answers'):page==='desserts'?(hasSweets(getExtras(db[i]))?'Answered':'Ask first'):page==='drinks'?(hasDrinks(getExtras(db[i]))?'Answered':'Ask first'):library.filter(x=>hasReply(x,i)).length+' picks')+'</small></span></button>';
   }).join('');
   $('results').hidden=!active.length;$('empty').hidden=!!active.length;
   renderNotes();drawDiet();
@@ -741,6 +840,10 @@ function buildUpdate(raw,i){
   const merged={...old};
   for(const k of [...dietKeys,'dietNotes'])if(ex[k].trim())merged[k]=ex[k];
   if(hasDrinks(ex)){merged.drinks=ex.drinks;merged.anyDrink=ex.anyDrink}
+  if(ex.dessertMode||favourites(ex).length){
+    merged.dessertMode=ex.dessertMode||'';merged.desserts=ex.desserts||'';
+  }
+  if(ex.dessertNotes?.trim())merged.dessertNotes=ex.dessertNotes;
   const next={...p,extras:merged};
   if(reply.allergy.trim())next.allergy=reply.allergy;
   if(!short){
@@ -748,9 +851,10 @@ function buildUpdate(raw,i){
     if(reply.notes.trim())next.notes=reply.notes;
     next.fried=reply.fried||p.fried;next.fat=reply.fat||p.fat;
   }
-  const lines=[names[i]+' · '+(short?'Diet and drinks update':count(reply)+' ingredient answers')];
+  const lines=[names[i]+' · '+(short?'Food, drinks and desserts update':count(reply)+' ingredient answers')];
   if(dietKeys.some(k=>ex[k]))lines.push(dietLine(next));
   if(ex.dietNotes.trim())lines.push('Diet notes · '+ex.dietNotes);
+  if(hasSweets(ex))lines.push('Desserts · '+dessertLine(merged)+(merged.dessertNotes?' · '+merged.dessertNotes:''));
   if(hasDrinks(ex))lines.push('New drinks list · '+drinkLine(ex));
   if(reply.allergy.trim())lines.push('New allergy notes · '+next.allergy);
   if(!short)lines.push(next.answers.filter(v=>tone[v]==='no').length+' to avoid · '+next.answers.filter(v=>v===3).length+' with limits · '+next.answers.filter(v=>v===5).length+' prefer not');
@@ -842,7 +946,7 @@ $('apply').onclick=()=>{
   let next;
   try{next=buildUpdate($('raw').value,current).next}catch{review();return}
   const p=db[current];
-  if((count(p)||p.notes||p.allergy||p.fried||p.fat||hasExtras(getExtras(p)))&&!confirm('Apply the reviewed changes for '+names[current]+'? Blank fields keep previous answers. An updated drinks list replaces the old one.'))return;
+  if((count(p)||p.notes||p.allergy||p.fried||p.fat||hasExtras(getExtras(p)))&&!confirm('Apply the reviewed changes for '+names[current]+'? Blank fields keep previous answers. Updated drink and dessert lists replace prior lists in those categories.'))return;
   db[current]=next;persist();$('importer').close();edit(current);notify('Imported answers for '+names[current]);
 };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -863,12 +967,12 @@ $('category').innerHTML=$('editCategory').innerHTML=optionList([['','All groups'
 $('filter').innerHTML=optionList([['','All answers'],...Object.entries(labels)]);
 $('navigation').hidden=$('backup').hidden=$('return').hidden=$('paste').hidden=guest;
 $('guestTag').hidden=$('send').hidden=!guest;
-$('edIntro').textContent=guest?'Send a short diet and drinks update, or fill in the ingredients too and send the full checklist. Send either reply privately to your host.':'Enter answers here or import a guest’s private reply. Keep the host backup private.';
+$('edIntro').textContent=guest?'Send a short diet, drinks and desserts update, or fill in the ingredients too and send the full checklist. Send either reply privately to your host.':'Enter answers here or import a guest’s private reply. Keep the host backup private.';
 $('storageHelp').textContent=guest?'This form keeps answers in this tab only. Use Send full checklist to send or save a text file before closing.':'Private host file. Edits are saved in this browser when available. Use Private backup to keep the latest answers or move to another device. Copies do not sync.';
 if(guest){
   $('paste').textContent='Resume from reply';$('kicker').textContent='Dinner invitation';$('chooseLabel').textContent='Your name';
 }
-const sections={home:'Tonight',food:'Dinner',drinks:'Drinks',music:'Music',games:'Games',screen:'Films & TV',cinema:'Cinema',matches:'Matches'};
+const sections={home:'Tonight',food:'Dinner',drinks:'Drinks',desserts:'Desserts',music:'Music',games:'Games',screen:'Films & TV',cinema:'Cinema',matches:'Matches'};
 const kinds={
   music:['Track','Artist','Band','Album','Genre'],
   games:['Card game','Board game','Party game','Video game','Other game','Expansion'],
@@ -884,6 +988,7 @@ const prompts={
 const cardInfo={
   food:['#dfeaca','<circle cx="12" cy="12" r="6"/><path d="M2 3v6q1.5 2 3 0V3M3.5 10v11M21 21V3q-4 5-3 10h3"/>'],
   drinks:['#c7e4dd','<path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 3l1 3m4-3 1 3M2 22h19"/>'],
+  desserts:['#f5d9de','<path d="M3 11l13-6 5 6v9H3zM3 11h18M3 15q3-2 6 0t6 0 6 0"/><circle cx="13" cy="5" r="2"/><path d="M13 3l2-2"/>'],
   music:['#f5d5ad','<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12q0-5 5-7m4 14q5-2 5-7"/>'],
   games:['#e8dff1','<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1M8 16h.1M16 16h.1M12 12h.1"/>'],
   screen:['#cde3e5','<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M10 9l5 2.5-5 2.5Z"/>'],
@@ -1151,6 +1256,7 @@ function drawHome(){
   const summary={
     food:[summaries.filter(v=>v==='yes').length+' ingredients everyone accepts','Dietary answers pending · '+active.filter(i=>dietKeys.some(k=>!getExtras(db[i])[k])).length],
     drinks:[active.filter(i=>hasDrinks(getExtras(db[i]))).length+' of '+active.length+' answered','Coffee, tea, water, soft drinks and special orders'],
+    desserts:[active.filter(i=>hasSweets(getExtras(db[i]))).length+' of '+active.length+' answered','Favourite treats and serving notes'],
     music:[tracks().length+' tracks on the playlist','Songs, artists, bands, albums and genres'],
     games:[agreed('games').length+' ready to play',gameLists().owned.length+' owned · '+(gameLists().wish.length+gameLists().extras.length)+' on wishlists'],
     screen:[agreed('screen').filter(x=>!rec(x)).length+' on the watchlist','Compare watch history and rewatch choices'],
@@ -1228,6 +1334,7 @@ function drawVotes(){
   $('submitVotes').textContent='Send my picks ('+library.filter(x=>hasReply(x,person)).length+')';
 }
 function changePage(to,reset=true){
+  if(guest&&to==='desserts'){if(person>=0)openSweets(person);return}
   if(guest&&(to==='food'||to==='drinks')){if(person>=0){if(to==='drinks')openDrinkProfile(person);else edit(person)}return}
   if(!Object.hasOwn(sections,to)||guest&&!categories.includes(to))return;
   page=to;lastPage=page;view(false);
@@ -1241,12 +1348,13 @@ function refreshClub(){
   $('sections').hidden=guest&&!ready;
   $('clubEmpty').hidden=ready;
   $('clubEmpty').innerHTML='<div class="welcomeGrid">'+[
-    ['food','Dinner & drinks','Tell the host what you eat and how you take your coffee. Send those details privately.'],
+    ['food','Dinner, drinks & desserts','Share your dietary needs, coffee order and favourite desserts privately with your host.'],
     ['screen','Film Swap','Search 374 archive titles, add new finds and tell friends which ones deserve another watch.'],
     ['games','Games night','List the games you own, then vote on new games and expansions.']
   ].map(([k,title,blurb])=>'<section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+cardInfo[k][1]+'</svg><h3>'+title+'</h3><p>'+blurb+'</p></section>').join('')+'</div>';
   $('hubHome').hidden=!ready||page!=='home';
   $('dinnerArea').hidden=!ready||page!=='food';
+  $('sweetsArea').hidden=!ready||page!=='desserts';
   $('drinksArea').hidden=!ready||page!=='drinks';
   $('hubPairs').hidden=!ready||page!=='matches';
   $('hubVotes').hidden=!ready||!categories.includes(page);
@@ -1255,6 +1363,7 @@ function refreshClub(){
   if(!guest)drawPlan();
   if(!ready)return;
   if(page==='home')drawHome();
+  if(page==='desserts')drawSweets();
   if(page==='drinks')drawDrinks();
   if(page==='matches')drawPairs();
   if(categories.includes(page))drawVotes();
@@ -1473,10 +1582,10 @@ $('who').onchange=()=>{
 };
 $('foodEdit').onclick=()=>edit(active.includes(current)?current:active[0]);
 $('plannerTab').onclick=()=>changePage(lastPage);
-$('return').onclick=()=>changePage(guest?lastPage:page==='drinks'?'drinks':'food');
+$('return').onclick=()=>changePage(guest?lastPage:['drinks','desserts'].includes(page)?page:'food');
 wireLibrary();
 $('resumePicks').onclick=()=>{if(person<0){notify('Choose your name first.');return}present('Load my reply','',true)};
-setupExtras();
+setupExtras();setupSweets();
 $('identity').hidden=true;
 $('hostPick').hidden=$('desk').hidden=$('guide').hidden=guest;
 $('guestTag').textContent='Guest edition';$('guestTag').hidden=false;$('navigation').hidden=true;
@@ -1486,7 +1595,7 @@ if(guest){
   $('choose').disabled=true;
   $('clubTag').textContent='Round Table / Guest form';
   $('clubTitle').textContent='What’s the plan?';
-  $('clubIntro').textContent='Pick the music, choose a film or bring a game. Tell your host what works for you.';
+  $('clubIntro').textContent='Choose your name. Use Dinner, Drinks or Desserts to send a private update. Send your entertainment votes separately.';
   $('storageHelp').textContent='No shared database. Answers stay in this tab until you save or send a reply. This page is publicly accessible. Links to IMDb and Spotify open other sites.';
 }else $('storageHelp').textContent='Private host file. Save a private copy to back up food profiles and votes. Share only the guest form or a reviewed list. Files do not sync across devices.';
 
@@ -1500,7 +1609,7 @@ $('enter').onsubmit=e=>{
   $('nameError').textContent='';
   $('enter').hidden=true;$('inside').hidden=false;$('identity').hidden=false;
   $('personal').textContent='Planning as '+who;
-  $('privacy').textContent='Save or send your picks before leaving. Food and drink answers have their own private reply.';
+  $('privacy').textContent='Save or send your picks before leaving. Food, drinks and desserts have a separate private reply.';
   $('choose').innerHTML=optionList([[0,who]]);
   $('who').value='0';$('who').onchange();
   changePage('screen');
