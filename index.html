@@ -370,7 +370,7 @@ dialog::backdrop{background:#000b}
 
 <p id="disk" role="status"></p>
 <p id="loading" class="card">To use the interactive hub, download this file and open it in a browser with JavaScript enabled.</p>
-<section id="club" hidden><div class="info" style="margin-top:14px">This is the blank demo. To save your answers, use your personal invite or <a href="https://majestic-margarita-meetups.mark-hald-5013.chatgpt.site" style="font-size:15px">open the group sign-in page</a>.</div>
+<section id="club" hidden><div class="info" style="margin-top:14px">This is a demo. For autosave and Help me improve, use the link from the group chat or <a target="_blank" rel="noopener noreferrer" href="https://majestic-margarita-meetups.mark-hald-5013.chatgpt.site" style="font-size:15px">open the group sign-in page</a>.</div>
 <div class="hero">
 <div class="welcome">
 <div class="eyebrow" id="clubTag">Majestic Margarita Meetups</div>
@@ -1610,8 +1610,8 @@ function welcome(ready){
   $('club').setAttribute('data-mode',front?'lobby':guest?'guest':'host');
   $('clubTag').textContent=front?'Santa Margarita · The usual suspects':guest?'Your picks':'The host’s table';
   if(front){
-    $('clubTitle').innerHTML='Right, what’s <em>the plan?</em>';
-    $('clubIntro').textContent='I reckon we spend longer picking a film than we do watching it. Let’s sort that out.';
+    $('clubTitle').innerHTML='Let’s make it <em>majestic.</em>';
+    $('clubIntro').textContent='Because without a bit of planning, a meetup in Santa Margarita can quickly turn into a CATastrophy.';
   }else{
     $('clubTitle').textContent=oneLiners[page];
     $('clubIntro').textContent=chat[page];
