@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#0b0b0b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Round Table | Plan a night together</title>
+<title>Majestic Margarita Meetups | Plan a night together</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -354,11 +354,15 @@ dialog::backdrop{background:#000b}
 #club[data-mode=host] .welcome{grid-row:1/3}
 @media(min-width:711px) and (max-width:880px){#club[data-mode=lobby] .hero{grid-template-columns:54% 46%}#club[data-mode=lobby] h1{font-size:6.8vw}#publicID #first{min-width:120px}}
 @media(max-width:710px){#club[data-mode=lobby] #clubIntro{max-width:355px}#club .hero .welcome{position:static}}
+@media(min-width:1001px){.lineup{grid-template-columns:repeat(5,minmax(0,1fr))}.feature{padding:18px}.feature strong{font-size:24px}.people{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:711px) and (max-width:1130px){.bar{flex-wrap:wrap}#navigation{order:5;flex:1 0 100%}#navigation button{flex:1}.people{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:710px){.brand{font-size:19px;white-space:normal;line-height:1.04;max-width:205px}.brand svg{flex:none}.brand span{max-width:155px}.bar{justify-content:space-between}.lineup .feature:last-child{grid-column:1/-1}.people{grid-template-columns:repeat(2,minmax(0,1fr))}#how{font-size:12px;padding:3px}#navigation{order:5}}
+@media(max-width:360px){.brand{font-size:16px;max-width:162px}.brand svg{width:24px}}
 </style>
 </head>
 <body>
 <header><div class="bar">
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="20" stroke-width="1"/><path d="M10 15l6 5 5-9 5 9 6-5-3 11H13zM14 29h14"/><g fill="currentColor" stroke="none"><path d="M21 18l2 3-2 3-2-3z"/><circle cx="10" cy="14" r="1.6"/><circle cx="32" cy="14" r="1.6"/><circle cx="21" cy="10" r="1.6"/></g></svg><span>Round <em>Table</em></span></div>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="20" stroke-width="1"/><path d="M10 15l6 5 5-9 5 9 6-5-3 11H13zM14 29h14"/><g fill="currentColor" stroke="none"><path d="M21 18l2 3-2 3-2-3z"/><circle cx="10" cy="14" r="1.6"/><circle cx="32" cy="14" r="1.6"/><circle cx="21" cy="10" r="1.6"/></g></svg><span>Majestic <em>Margarita</em> Meetups</span></div>
 <nav hidden id="navigation" aria-label="Views"><button id="plannerTab" aria-pressed="true">Group plans</button><button id="editorTab" aria-pressed="false">Food &amp; drinks</button></nav>
 <button hidden id="backup">Private backup ↓</button><span id="guestTag" class="muted" hidden>Guest edition</span>
 <button id="how" aria-haspopup="dialog">House rules</button></div></header>
@@ -366,10 +370,10 @@ dialog::backdrop{background:#000b}
 
 <p id="disk" role="status"></p>
 <p id="loading" class="card">To use the interactive hub, download this file and open it in a browser with JavaScript enabled.</p>
-<section id="club" hidden>
+<section id="club" hidden><div class="info" style="margin-top:14px">This is the blank demo. To save your answers, use your personal invite or <a href="https://majestic-margarita-meetups.mark-hald-5013.chatgpt.site" style="font-size:15px">open the group sign-in page</a>.</div>
 <div class="hero">
 <div class="welcome">
-<div class="eyebrow" id="clubTag">Round Table</div>
+<div class="eyebrow" id="clubTag">Majestic Margarita Meetups</div>
 <h1 id="clubTitle">Right, what’s the plan?</h1>
 <p id="clubIntro"></p>
 </div>
@@ -390,7 +394,7 @@ dialog::backdrop{background:#000b}
 <div class="row wrap"><button id="invite">Save guest form ↓</button><button id="readBallot">Import votes</button></div>
 <button id="planText" class="primary">Share tonight’s picks</button>
 </div>
-<div class="sections" id="sections" aria-label="Round Table sections"></div>
+<div class="sections" id="sections" aria-label="Majestic Margarita Meetups sections"></div>
 <div id="hubHome"></div>
 <div id="hubVotes" hidden>
 <div class="spread"><h2 id="shelfTitle"></h2><button class="primary" id="newTitle">+ Add a pick</button></div>
@@ -436,12 +440,12 @@ dialog::backdrop{background:#000b}
 <div class="dietFields">
 <label>Eating pattern<select id="diet"></select></label>
 <label>Gluten requirements<select id="gluten"></select></label>
-<label>Wheat allergy<select id="wheat"></select></label>
+<label>Wheat allergy<select id="wheat"></select></label><label>Halal requirements<select id="halal"></select></label>
 </div>
 <label class="longField">Other requirements and preparation notes
 <textarea id="dietNotes" maxlength="1600" rows="2" placeholder="For example, halal, kosher, dairy-free, exceptions, or how to avoid cross-contact"></textarea></label>
 <label class="longField">Allergies &amp; cross-contact<textarea id="allergy" rows="3" placeholder="List allergens, including foods outside this list, and precautions. Write “None” only if confirmed."></textarea></label>
-<div id="checkDiet" role="status" hidden></div>
+<div id="rulesLive" class="attention" style="white-space:pre-line" role="status" hidden></div><div id="checkDiet" role="status" hidden></div>
 <div class="spread" id="drinksStart"><h2>Favourite drinks</h2><button class="link" id="jumpDiet">Back to diet ↑</button></div>
 <p class="muted">How strong? Any milk or sugar? If you can tell the difference between two brands of cola, now’s the time to say so. Send your full drinks list each time.</p>
 <div class="cups">
@@ -481,12 +485,13 @@ dialog::backdrop{background:#000b}
 <h2>Ingredients</h2>
 <p class="muted" style="margin-top:7px">Choose “Allergy” for each listed allergen, even if you wrote it above. Explain any limits above. Leave anything uncertain unanswered.</p>
 <div class="tools"><input id="editSearch" type="search" aria-label="Find an ingredient" placeholder="Find an ingredient"><select id="editCategory" aria-label="Filter by ingredient group"></select><button id="edReset" class="link">Clear filters</button></div>
+<div class="card" style="padding:14px"><div class="row wrap"><label>Group answer <select id="fillChoice"><option value="1">Can eat</option><option value="2">Cannot eat</option><option value="3">With limits</option><option value="5">Prefer not</option></select></label><button id="allFill">Fill all visible blanks</button><button id="undoFill" hidden>Undo last fill</button></div><p class="muted" style="margin-top:8px">Use the button beside a category to fill just that group. Only unanswered foods matching the filters change. “Can eat” skips recipe checks. Mark individual allergies first.</p></div>
 <div id="edRows"></div>
 <div class="bottom spread"><div><strong id="progress"></strong><div class="muted" id="saveState"></div></div><div class="row"><button id="return" class="primary">Back to plans</button><button id="send" class="primary">Send full checklist</button></div></div>
 </div>
 </div>
 <dialog id="house" aria-labelledby="ruleTitle">
-<div class="spread"><div class="eyebrow">Round Table</div><button data-close>Close</button></div>
+<div class="spread"><div class="eyebrow">Majestic Margarita Meetups</div><button data-close>Close</button></div>
 <h2 id="ruleTitle">House rules</h2>
 <p class="aside">“I don’t mind” is absolutely fine. You do, however, forfeit the right to spend the next 20 minutes saying “yeah, but what else is on?”</p>
 <div id="guestRules">
@@ -512,10 +517,11 @@ dialog::backdrop{background:#000b}
 <footer><p id="storageHelp"></p><p>This checklist covers 130 foods, mainly vegetables, herbs and spices. Check other ingredients, product labels, preparation and cross-contact with guests. A yes here cannot guarantee allergy safety.</p></footer>
 </main>
 <dialog id="addBox" aria-label="New suggestion">
-<div class="spread"><h2>Add a pick</h2><button data-close>Close</button></div>
+<div class="spread"><h2 id="addTitle">Add a pick</h2><button data-close>Close</button></div>
 <form id="newPick">
 <label>Type<select id="newKind"></select></label>
 <label>Name or title<input id="newName" required maxlength="120" placeholder="What should we try?"></label>
+<div id="eventFields" hidden><label>Where? (optional)<input id="venue" maxlength="80" placeholder="Town or venue"></label><label>When? (optional, local time)<input id="when" type="date"></label><label>Time (optional)<input id="clock" type="time"></label></div>
 <label id="byLine">Artist or band<input id="newBy" maxlength="100"></label>
 <div class="row" id="capacity"><label>Min. players<input id="low" type="number" min="1" max="999"></label><label>Max. players<input id="high" type="number" min="1" max="999"></label></div>
 <label id="baseField" hidden>Base game<select id="parentGame"></select></label>
@@ -562,7 +568,7 @@ const signs = {yes:'✓',limit:'◐',prefer:'−',no:'×',ask:'?'};
 const dietLabels={
   diet:['Unanswered','No dietary pattern restrictions','Vegan','Vegetarian','Pescatarian','Flexitarian','Plant-based','Other / ask me'],
   gluten:['Unanswered','No gluten restriction','Coeliac disease','Gluten-free required','Gluten sensitivity / intolerance','Prefer gluten-free','Unsure / ask me'],
-  wheat:['Unanswered','No','Yes','Unsure / ask me']
+  halal:['Unanswered','No halal requirement','Halal only','Avoid pork and alcohol','Other / ask me'],wheat:['Unanswered','No','Yes','Unsure / ask me']
 };
 const cups={coffee:'Coffee',tea:'Tea',still:'Still water',sparkling:'Sparkling water',soft:'Soft drinks',otherDrink:'Other drinks'};
 const cupIds=Object.keys(cups), dietKeys=Object.keys(dietLabels);
@@ -632,7 +638,7 @@ function setupSweets(){
   $('jumpSweets').onclick=()=>$('sweetStart').scrollIntoView?.({block:'start'});
 }
 
-const emptyExtras=()=>({desserts:'',dessertNotes:'',dessertMode:'',diet:'',gluten:'',wheat:'',dietNotes:'',anyDrink:false,drinks:{}});
+const emptyExtras=()=>({halal:'',desserts:'',dessertNotes:'',dessertMode:'',diet:'',gluten:'',wheat:'',dietNotes:'',anyDrink:false,drinks:{}});
 function validExtras(ex){
   if(!ex||typeof ex!=='object'||Array.isArray(ex)||Object.keys(ex).some(k=>!Object.hasOwn(emptyExtras(),k))||
      !dessertModes.includes(ex.dessertMode??'')||(ex.dessertMode!==undefined&&typeof ex.dessertMode!=='string')||
@@ -640,7 +646,7 @@ function validExtras(ex){
      (ex.dessertNotes!==undefined&&(typeof ex.dessertNotes!=='string'||ex.dessertNotes.length>800))||
      (ex.dessertMode&&favourites(ex).length))return false;
   const drinks=ex.drinks;
-  return dietKeys.every(k=>ex[k]===''||dietLabels[k].slice(1).includes(ex[k]))&&
+  return dietKeys.every(k=>(k==='halal'&&ex[k]===undefined)||ex[k]===''||dietLabels[k].slice(1).includes(ex[k]))&&
     typeof ex.dietNotes==='string'&&ex.dietNotes.length<=1600&&typeof ex.anyDrink==='boolean'&&
     !!drinks&&typeof drinks==='object'&&!Array.isArray(drinks)&&
     (!ex.anyDrink||Object.keys(drinks).length===0)&&Object.entries(drinks).every(([k,v])=>cupIds.includes(k)&&typeof v==='string'&&v.length<=300);
@@ -666,7 +672,55 @@ function conflicts(p){
   const a=norm(p.allergy);
   return (ex.wheat==='Yes'||p.answers.includes(4))&&/^(none|no|no allergies|none known|no known allergies|no allergies at all)[.!]?$/.test(a);
 }
+function checks(ex){
+ const stop=[],ask=[];
+ if(ex.wheat==='Yes')stop.push('Wheat and wheat ingredients');
+ if(['Coeliac disease','Gluten-free required'].includes(ex.gluten))stop.push('Wheat, rye and barley containing gluten');
+ if(ex.gluten&&ex.gluten!=='No gluten restriction')ask.push('Flavoured products, sauces, pickles, fermented foods and cross-contact');
+ if(ex.wheat==='Yes'||ex.wheat==='Unsure / ask me')ask.push('Wheat on labels, including gluten-free products');
+ if(['Halal only','Avoid pork and alcohol'].includes(ex.halal))stop.push('Pork, lard and alcohol');
+ if(ex.halal==='Halal only')ask.push('Halal sourcing of meat, stocks, gelatine, additives and preparation');
+ if(ex.halal==='Other / ask me')ask.push('Individual halal requirements');
+ if(['Vegan','Vegetarian','Pescatarian'].includes(ex.diet))stop.push('Meat, poultry and meat stock');
+ if(['Vegan','Vegetarian'].includes(ex.diet))stop.push('Fish, shellfish and fish sauce');
+ if(ex.diet==='Vegan')stop.push('Dairy, eggs, honey and other animal products');
+ if(['Vegan','Vegetarian'].includes(ex.diet))ask.push('Kimchi ingredients, stocks and sauces');
+ return [stop,ask];
+}
+function reviewItem(p,j){
+ const ex=getExtras(p),f=foods[j];
+ return (f.group==='Pickled and fermented'&&((ex.gluten&&ex.gluten!=='No gluten restriction')||['Yes','Unsure / ask me'].includes(ex.wheat)||['Halal only','Avoid pork and alcohol','Other / ask me'].includes(ex.halal)))||
+   (f.name==='Kimchi'&&['Vegan','Vegetarian'].includes(ex.diet));
+}
+function effective(p,j){
+ const v=p.answers[j];
+ return reviewItem(p,j)&&![2,4,5].includes(v)?0:v;
+}
+function drawRules(p){
+ const [stop,ask]=checks(getExtras(p));
+ $('rulesLive').hidden=!stop.length&&!ask.length;
+ $('rulesLive').textContent=[stop.length?'Avoid · '+stop.join(' / '):'',ask.length?'Check first · '+ask.join(' / '):''].filter(Boolean).join('\n');
+}
+let lastFill=null;
+function fillFoods(g,value){
+ const p=db[current],q=norm($('editSearch').value),cat=$('editCategory').value;
+ if(!p||![1,2,3,5].includes(value))return;
+ const ix=foods.map((f,j)=>j).filter(j=>!p.answers[j]&&(g<0||foods[j].group===groups[g][0])&&matches(foods[j],q,cat)&&!(value===1&&reviewItem(p,j)));
+ if(!ix.length){notify('Nothing left to fill. Check any flagged items individually.');return}
+ if(g<0&&!confirm('Apply “'+choices[value]+'” to '+ix.length+' unanswered foods? Existing answers stay as they are.'))return;
+ ix.forEach(j=>p.answers[j]=value);lastFill={p,ix,value};$('undoFill').hidden=false;
+ renderEditor();progress();persist();notify(ix.length+' answers added. You can still change individual foods.');
+}
+$('edRows').onclick=e=>{const b=e.target.closest('button[data-fill]');if(b)fillFoods(+b.dataset.fill,+$('fillChoice').value)};
+$('allFill').onclick=()=>fillFoods(-1,+$('fillChoice').value);
+$('undoFill').onclick=()=>{
+ if(!lastFill||lastFill.p!==db[current])return;
+ const {p,ix,value}=lastFill;ix.forEach(j=>{if(p.answers[j]===value)p.answers[j]=0});
+ $('undoFill').hidden=true;lastFill=null;renderEditor();progress();persist();
+};
+
 function warnDiet(p){
+  drawRules(p);
   const b=$('checkDiet');
   b.hidden=!conflicts(p);b.textContent=b.hidden?'':'The allergy notes say none, but an allergy is marked. Check both answers before serving.';
 }
@@ -685,7 +739,7 @@ function readExtras(source){
     if($(k).checked){ex.drinks[k]=$(k+'Note').value;$('anyDrink').checked=false}
   }
   ex.anyDrink=$('anyDrink').checked;
-  db[current].extras=ex;warnDiet(db[current]);persist();
+  db[current].extras=ex;warnDiet(db[current]);if(dietKeys.includes(source))renderEditor();persist();
 }
 function drinkLine(ex){
   if(ex.anyDrink)return 'No particular preference';
@@ -713,10 +767,15 @@ function drinksFor(ids){
 }
 function dietLine(p){
   const ex=getExtras(p);
-  return [ex.diet||'Diet unanswered',ex.gluten||'Gluten unanswered','Wheat allergy · '+(ex.wheat||'Unanswered')].join('  /  ');
+  return [ex.halal||'Halal unanswered',ex.diet||'Diet unanswered',ex.gluten||'Gluten unanswered','Wheat allergy · '+(ex.wheat||'Unanswered')].join('  /  ');
 }
 function foodPlan(ids){
   const x=ids.map(i=>getExtras(db[i])),plans=[];
+  const limits=x.map(checks);
+  for(const [key,title] of [[0,'Avoid'],[1,'Check first']]){
+    const all=[...new Set(limits.flatMap(v=>v[key]))];
+    if(all.length)plans.push(title+' · '+all.join(' / '));
+  }
   const diets=x.map(ex=>ex.diet);
   if(diets.includes('Vegan'))plans.push('Plan a vegan option. Check stocks, sauces and toppings too.');
   else if(diets.includes('Vegetarian'))plans.push('Plan a vegetarian option without meat or fish.');
@@ -884,7 +943,7 @@ function drawPlan(){
   $('results').hidden=!active.length;$('empty').hidden=!!active.length;
   renderNotes();drawDiet();
   if(!active.length)return;
-  summaries=foods.map((_,j)=>verdict(active.map(i=>db[i].answers[j])));
+  summaries=foods.map((_,j)=>verdict(active.map(i=>effective(db[i],j))));
   $('counts').innerHTML=Object.keys(labels).map(k=>'<button class="stat '+k+'" data-status="'+k+'" aria-pressed="'+($('filter').value===k)+'"><span>'+signs[k]+' &nbsp;'+labels[k]+'</span><b>'+summaries.filter(v=>v===k).length+'</b></button>').join('');
   $('thead').innerHTML='<tr><th scope="col">Ingredient</th><th scope="col">Group</th>'+active.map(i=>'<th scope="col">'+names[i]+'</th>').join('')+'</tr>';
   drawRows();
@@ -896,7 +955,7 @@ function drawRows(){
   foods.forEach((f,j)=>{
     if(!matches(f,q,cat)||(filter&&summaries[j]!==filter))return;
     rows.push('<tr><th scope="row">'+f.name+'<small>'+f.group+'</small></th><td>'+pill(summaries[j],labels[summaries[j]])+'</td>'+
-      active.map(i=>{const v=db[i].answers[j];return '<td>'+pill(tone[v],choices[v])+'</td>'}).join('')+'</tr>');
+      active.map(i=>{const v=db[i].answers[j];return '<td>'+pill(tone[v],choices[v])+(reviewItem(db[i],j)?'<small>Check recipe</small>':'')+'</td>'}).join('')+'</tr>');
   });
   $('tbody').innerHTML=rows.join('');
   $('missing').hidden=!!rows.length;
@@ -942,7 +1001,7 @@ function edit(i){
       'Unanswered · None',...orig.messages
     ].join('\n\n');
   }
-  current=i;view(true);$('choose').value=String(i);
+  lastFill=null;$('undoFill').hidden=true;current=i;view(true);$('choose').value=String(i);
   $('edContent').hidden=i<0;
   if(i<0){$('profileCount').textContent='Select your name to begin.';return}
   const p=db[i];
@@ -965,10 +1024,10 @@ function renderEditor(){
     if(!matches(f,q,cat))return;
     if(f.group!==last){
       if(last)html+='</div>';
-      html+='<h3 class="sectionHead">'+f.group+'</h3><div class="grid">';last=f.group;
+      html+='<div class="sectionHead spread"><h3>'+f.group+'</h3><button data-fill="'+groups.findIndex(x=>x[0]===f.group)+'" aria-label="Fill unanswered foods in '+f.group+'">Fill group · '+choices[+$('fillChoice').value||1]+'</button></div><div class="grid">';last=f.group;
     }
     const v=db[current].answers[j];
-    html+='<label class="item"><span>'+f.name+'</span><select data-food="'+j+'" class="'+tone[v]+'">'+choices.map((s,k)=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+    html+='<label class="item"><span>'+f.name+(reviewItem(db[current],j)?'<br><small style="color:var(--pine)">Check recipe</small>':'')+'</span><select data-food="'+j+'" class="'+tone[v]+'">'+choices.map((s,k)=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+s+'</option>').join('')+'</select></label>';
   });
   $('edRows').innerHTML=html?html+'</div>':'<p class="empty">No results. Add any other foods in the notes above.</p>';
 }
@@ -977,7 +1036,7 @@ $('edRows').onchange=e=>{
   db[current].answers[+el.dataset.food]=+el.value;el.className=tone[+el.value];warnDiet(db[current]);progress();persist();
 };
 for(const k of ['notes','allergy','fried','fat'])$(k).oninput=()=>{db[current][k]=$(k).type==='checkbox'?$(k).checked:$(k).value;warnDiet(db[current]);persist()};
-$('editSearch').oninput=$('editCategory').oninput=renderEditor;
+$('fillChoice').onchange=$('editSearch').oninput=$('editCategory').oninput=renderEditor;
 $('edReset').onclick=()=>{$('editSearch').value=$('editCategory').value='';renderEditor()};
 $('choose').onchange=()=>edit(+$('choose').value);
 $('editorTab').onclick=()=>edit(current);$('plannerTab').onclick=$('return').onclick=plan;
@@ -994,11 +1053,11 @@ function unpackExtras(raw){
 }
 function shortAnswer(i){
   const p=db[i];
-  return ['Round Table update · '+names[i],packExtras(p),'Allergies & cross-contact: '+JSON.stringify(p.allergy),'End update'].join('\n');
+  return ['Majestic Margarita Meetups update · '+names[i],packExtras(p),'Allergies & cross-contact: '+JSON.stringify(p.allergy),'End update'].join('\n');
 }
 function parseUpdate(s,i){
   const lines=s.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(norm(lines[0]||'')!==norm('Round Table update · '+names[i]))throw Error('Name mismatch. Choose the correct guest.');
+  if(norm(lines[0]||'')!==norm('Majestic Margarita Meetups update · '+names[i]))throw Error('Name mismatch. Choose the correct guest.');
   if(lines.length!==4||!lines[1].startsWith('Diet and drinks: ')||!lines[2].startsWith('Allergies & cross-contact: ')||lines[3]!=='End update')throw Error('Paste the complete update, including its last line.');
   const ex=unpackExtras(lines[1].slice('Diet and drinks: '.length));
   let allergy;
@@ -1008,11 +1067,12 @@ function parseUpdate(s,i){
   return {...blank(),extras:ex,allergy};
 }
 function buildUpdate(raw,i){
-  const short=raw.trimStart().startsWith('Round Table update · '),p=db[i];
+  raw=raw.replace(/^Round Table update · /,'Majestic Margarita Meetups update · ');
+  const short=raw.trimStart().startsWith('Majestic Margarita Meetups update · '),p=db[i];
   const reply=short?parseUpdate(raw,i):parseReply(raw,i);
   const old=getExtras(p),ex=getExtras(reply);
   const merged={...old};
-  for(const k of [...dietKeys,'dietNotes'])if(ex[k].trim())merged[k]=ex[k];
+  for(const k of [...dietKeys,'dietNotes'])if(ex[k]?.trim())merged[k]=ex[k];
   if(hasDrinks(ex)){merged.drinks=ex.drinks;merged.anyDrink=ex.anyDrink}
   if(ex.dessertMode||favourites(ex).length){
     merged.dessertMode=ex.dessertMode||'';merged.desserts=ex.desserts||'';
@@ -1146,18 +1206,18 @@ $('storageHelp').textContent=guest?'This form keeps answers in this tab only. Us
 if(guest){
   $('paste').textContent='Resume from reply';$('kicker').textContent='What do you fancy?';$('chooseLabel').textContent='Your name';
 }
-const sections={home:'Tonight',food:'Dinner',drinks:'Drinks',desserts:'Desserts',music:'Music',games:'Games',screen:'Films & TV',cinema:'Cinema',matches:'Matches'};
+const sections={home:'Tonight',food:'Dinner',drinks:'Drinks',desserts:'Desserts',music:'Music',games:'Games',screen:'Films & TV',cinema:'Events',matches:'Matches'};
 const kinds={
   music:['Track','Artist','Band','Album','Genre'],
   games:['Card game','Board game','Party game','Video game','Other game','Expansion'],
   screen:['Film to watch','Show to watch','Film I recommend','Show I recommend'],
-  cinema:['Cinema trip']
+  cinema:['Football','Cinema trip','Concert','Day out','Dinner out','Sport','Other event']
 };
 const prompts={
   music:'Vote yes if you’d stick it on. Tracks with a yes from everyone make the playlist. Artists, bands, albums and genres get their own shortlist.',
   games:'Vote yes if you’d play. Tell us what you own or fancy buying, including expansions. To make the shortlist, someone coming needs to own a copy. Check missing player limits.',
   screen:'Record what you’ve seen. “Again” means you’d rewatch and “done” means you’d pass. On recommendations, Yes means you recommend it. Film Swap is an archive. Add anything we’ve missed.',
-  cinema:'Add the film and vote yes if you’re in. Two yes votes put it on the list. Check local screening times before you get in the car.'
+  cinema:'Add a match, gig, film or day out. Leave the date open if you’re just testing the water. Two yes votes make a plan worth chasing. Check dates and tickets before booking.'
 };
 const cardInfo={
   food:['#dfeaca','<circle cx="12" cy="12" r="6"/><path d="M2 3v6q1.5 2 3 0V3M3.5 10v11M21 21V3q-4 5-3 10h3"/>'],
@@ -1180,7 +1240,7 @@ function cleanPick(x){
      typeof x.by!=='string'||x.by.length>120||/[\x00-\x1f]/.test(x.title+x.by)||
      ![x.min,x.max].every(n=>Number.isInteger(n)&&n>=0&&n<=999)||
      ((x.min||x.max)&&(!x.min||x.max<x.min||isKind(x.kind)!=='games'))||
-     (['Track','Album','Expansion'].includes(x.kind)?!x.by.trim():!!x.by))throw Error('Check the title, artist and player limits.');
+     (['Track','Album','Expansion'].includes(x.kind)?!x.by.trim():isKind(x.kind)!=='cinema'&&!!x.by))throw Error('Check the title, artist and player limits.');
   return {...detailsOf(x),title:x.title.trim(),by:x.by.trim()};
 }
 function hydrate(arr){
@@ -1218,7 +1278,7 @@ function filmMeta(x){return filmInfo.get(identifier(x))}
 function tags(x){
   const c=isKind(x.kind);
   if(c==='games')return [['','Collection?'],['have','I own it'],['lack','Don’t own'],['want','Want to buy'],['pass','Skip buying']];
-  if(c==='screen'||c==='cinema')return [['','Seen?'],['new','Not seen'],['seen','Seen · unsure'],['again','Seen · again'],['done','Seen · done']];
+  if(c==='screen'||x.kind==='Cinema trip')return [['','Seen?'],['new','Not seen'],['seen','Seen · unsure'],['again','Seen · again'],['done','Seen · done']];
   return [['','']];
 }
 const flagOK=(x,v)=>tags(x).some(([code])=>code===v);
@@ -1298,7 +1358,7 @@ function conditions(x,ids,state){
 }
 function filterChoices(){
   const arr=[['updated',guest?'My answers':'With answers']];
-  if(page==='screen'||page==='cinema'){
+  if(page==='screen'){
     arr.push(['allnew',guest?'Not seen':'New to everyone'],['seen','Already seen'],['again','Would rewatch']);
     if(page==='screen'){
       arr.push(['archive','Film Swap archive']);
@@ -1373,14 +1433,14 @@ function portable(publicForm){
   let html=pristine.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+data+b);
   if(publicForm){
     html=html.replace(/<script id="originalReply" type="application\/json">[\s\S]*?<\/script>/,'')
-      .replace(/<title>[^<]*<\/title>/,'<title>Round Table | Guest form</title>');
+      .replace(/<title>[^<]*<\/title>/,'<title>Majestic Margarita Meetups | Guest form</title>');
     if(html.split('<scr'+'ipt>')[0].includes('id="originalReply"')||!html.includes('<script id="seed" type="application/json">'+data+'</scr'+'ipt>'))throw Error('Guest form could not be verified.');
   }
   return html;
 }
-$('backup').onclick=()=>download('Round-Table-Private-'+new Date().toISOString().slice(0,10)+'.html',portable(false),'text/html');
+$('backup').onclick=()=>download('Majestic-Margarita-Meetups-Private-'+new Date().toISOString().slice(0,10)+'.html',portable(false),'text/html');
 $('invite').onclick=()=>{
-  try{download('Round-Table-Guests.html',portable(true),'text/html');notify('Guest form prepared with names and suggestions only.')}
+  try{download('Majestic-Margarita-Meetups-Guests.html',portable(true),'text/html');notify('Guest form prepared with names and suggestions only.')}
   catch{notify('Unable to verify guest form. Keep this host file private.')}
 };
 function audience(){return guest?(person<0?[]:[person]):active}
@@ -1413,16 +1473,16 @@ function resultGroups(c){
   if(c==='music')return [['Playlist',tracks()],['Also liked',agreed(c).filter(x=>x.kind!=='Track')]];
   if(c==='games')return [['Games',agreed(c)]];
   if(c==='screen')return [['Watchlist',agreed(c).filter(x=>!rec(x))],['Recommended together',agreed(c).filter(rec)]];
-  return [['Cinema trips',outings()]];
+  return [['Events with company',outings()]];
 }
 function resultText(c){
   return resultGroups(c).filter(([,xs])=>xs.length).map(([label,xs])=>label+'\n'+xs.map((x,j)=>
-    (j+1)+'. '+(x.kind==='Track'?titleOf(x):c==='cinema'?x.title+' ('+listNames(tally(x).yes)+')':pickText(x))).join('\n')).join('\n\n');
+    (j+1)+'. '+(x.kind==='Track'?titleOf(x):c==='cinema'?titleOf(x)+' ('+listNames(tally(x).yes)+')':pickText(x))).join('\n')).join('\n\n');
 }
 function resultPanel(c){
   if(guest)return '';
   const lists=resultGroups(c).filter(([,xs])=>xs.length);
-  if(!lists.length)return '<div class="summary">'+(c==='cinema'?'Two people need to say yes to the same film to plan a trip.':'No shared picks yet. Everyone selected needs to vote yes.')+'</div>';
+  if(!lists.length)return '<div class="summary">'+(c==='cinema'?'Two people need to say yes to the same event. Everyone else can stay on the sofa.':'No shared picks yet. Everyone selected needs to vote yes.')+'</div>';
   return lists.map(([label,xs])=>'<div class="summary"><b>'+label+' · '+xs.length+'</b><ol>'+xs.map(x=>'<li>'+esc(c==='music'&&x.kind==='Track'||c==='cinema'?titleOf(x):pickText(x))+(c==='cinema'?' · '+listNames(tally(x).yes):c==='music'?linkMusic(x):'')+'</li>').join('')+'</ol></div>').join('');
 }
 function drawHome(){
@@ -1434,7 +1494,7 @@ function drawHome(){
     music:[tracks().length+' tracks on the playlist','Songs, artists, bands, albums and genres'],
     games:[agreed('games').length+' ready to play',gameLists().owned.length+' owned · '+(gameLists().wish.length+gameLists().extras.length)+' on wishlists'],
     screen:[agreed('screen').filter(x=>!rec(x)).length+' on the watchlist','Seen it, loved it or slept through it?'],
-    cinema:[outings().length+' possible outings','Who’s coming and who’s waiting for streaming?'],
+    cinema:[outings().length+' possible outings','Football, films, gigs and any other excuse to get out.'],
     matches:[first?names[first.a]+' & '+names[first.b]+' · '+first.shared.length+' shared':'Find your taste matches','Find out who you can trust with the remote.']
   };
   $('hubHome').innerHTML='<div class="intro spread"><div><h2>'+(votes?'Plans for '+active.length:'Who’s on music?')+'</h2><p>'+(votes?votes+' of '+library.length+' suggestions have votes from this group.':'Pick a few favourites or add your own. Apparently “anything” isn’t a song title we can all agree on.')+'</p></div><button data-page="music">Open music →</button></div><div class="shelves">'+Object.keys(summary).map(c=>{
@@ -1486,14 +1546,14 @@ function drawVotes(){
   const ids=audience(),q=norm($('findTitle').value),type=$('typeFilter').value,state=$('stateFilter').value;
   $('shelfTitle').textContent=sections[page];
   $('shelfNote').textContent=prompts[page]+(guest?' Vote for yourself.':' Vote under each name.')+' Tap a selected answer again to clear it.';
-  $('newTitle').textContent=page==='games'?'+ Add game or expansion':'+ Add a pick';
+  $('newTitle').textContent=page==='games'?'+ Add game or expansion':page==='cinema'?'+ Add event':'+ Add a pick';
   $('myShelf').hidden=page!=='games'||guest;
   $('collection').innerHTML=page==='games'?orderPanel():'';
   const group=items(page),shown=group.filter(x=>catalogMatch(x,q)&&(!type||x.kind===type)&&conditions(x,ids,state));
   const rows=paged(shown).map(x=>{
     const k=library.indexOf(x),t=tally(x,ids);
     const size=x.min?' · '+x.min+'–'+x.max+' players':page==='games'?' · Check player count':'';
-    const groupCell=t.state==='size'?pill('ask','Group size'):t.state==='all'?pill('yes','All yes'):t.state==='no'?pill('no','Pass'):pill('ask',t.yes.length+'/'+ids.length+' yes');
+    const groupCell=page==='cinema'?pill(t.yes.length>=2?'yes':'ask',t.yes.length+' interested'):t.state==='size'?pill('ask','Group size'):t.state==='all'?pill('yes','All yes'):t.state==='no'?pill('no','Pass'):pill('ask',t.yes.length+'/'+ids.length+' yes');
     const tools=extraTools(x,k)+(page==='music'?linkMusic(x):'')+
       (!guest&&page==='games'?'<button class="remove" data-range="'+k+'">Set players</button>':'')+(guest||filmMeta(x)?'':'<button class="remove" data-remove="'+k+'">Remove</button>');
     return '<tr><th scope="row">'+esc(x.title)+(x.by&&!expansion(x)?'<small>'+esc(x.by)+'</small>':'')+filmLine(x)+'<small>'+x.kind+size+'</small>'+(tools?'<span class="actions">'+tools+'</span>':'')+'</th>'+
@@ -1535,19 +1595,20 @@ const chat={
   games:'If you own it, put it down. If you say it takes ten minutes to learn, I’m timing you.',
   music:'I’m happy for everyone to have a go at being DJ. I’d just like to hear the end of one song.',
   screen:'If you fell asleep ten minutes in and woke up for the credits, I reckon we can watch it again.',
-  cinema:'Two of you fancy the same film? Brilliant. Now for the difficult bit. Finding a date.',
+  cinema:'I’m up for a day out. I’d just like to know who else is coming before I start looking at trains.',
   matches:'Let’s see who’s been saying “yeah, I love that as well” and actually meant it.'
 };
 const door=[
   ['food','Food & drink','Tell me what you fancy for dinner and how you take your coffee. “Normal” means sod all to me.'],
   ['music','Music','Pick a few tracks for the playlist. If you put a live album on, you’re explaining the 14-minute drum solo.'],
   ['games','Games','What have you got at home? And more importantly, do you still have all the bits?'],
-  ['screen','Films & TV','Tell us what you’ve seen, what you’d watch again and what’s worth putting trousers on for at the cinema.']
+  ['screen','Films & TV','Tell us what you’ve seen and what you’d watch again. Waking up for the credits doesn’t count.'],
+  ['cinema','Events','Who’s up for a match, a gig or the cinema? Say yes now. We can argue about who’s driving later.']
 ];
 function welcome(ready){
   const front=guest&&!ready;
   $('club').setAttribute('data-mode',front?'lobby':guest?'guest':'host');
-  $('clubTag').textContent=front?'A night in with the usual suspects':guest?'Your picks':'The host’s table';
+  $('clubTag').textContent=front?'Santa Margarita · The usual suspects':guest?'Your picks':'The host’s table';
   if(front){
     $('clubTitle').innerHTML='Right, what’s <em>the plan?</em>';
     $('clubIntro').textContent='I reckon we spend longer picking a film than we do watching it. Let’s sort that out.';
@@ -1653,6 +1714,9 @@ $('hubPairs').onclick=e=>{
 };
 function kindFields(){
   const k=$('newKind').value;
+  $('eventFields').hidden=page!=='cinema';
+  $('addTitle').textContent=page==='cinema'?'Add an event':'Add a pick';
+  $('newName').placeholder=page==='cinema'?'Who’s playing or what’s on?':'What should we try?';
   $('byLine').hidden=!['Album','Track'].includes(k);
   $('newBy').required=!$('byLine').hidden;
   $('capacity').hidden=isKind(k)!=='games';
@@ -1672,7 +1736,7 @@ $('newTitle').onclick=()=>{
   $('keeper').value=String(guest?person:active.includes(current)?current:active[0]);$('intent').value='have';
   $('newKind').innerHTML=optionList(kinds[page].map(k=>[k,k]));
   $('newKind').value=$('typeFilter').value||kinds[page][0];
-  for(const id of ['newName','newBy','low','high'])$(id).value='';
+  for(const id of ['newName','newBy','low','high','venue','when','clock'])$(id).value='';
   $('addError').textContent='';kindFields();$('addBox').showModal();$('newName').focus();
 };
 function addPick(x){
@@ -1687,7 +1751,10 @@ function addPick(x){
 $('newPick').onsubmit=e=>{
   e.preventDefault();
   try{
-    const row=addPick({kind:$('newKind').value,title:$('newName').value,by:$('newKind').value==='Expansion'?$('parentGame').value:$('byLine').hidden?'':$('newBy').value,
+    const date=$('when').value,time=$('clock').value;
+    if(page==='cinema'&&time&&!date)throw Error('Choose a date for that time or leave both open.');
+    const eventInfo=[$('venue').value.trim(),date?(date+(time?' at '+time:'')):'Date open'].filter(Boolean).join(' · ');
+    const row=addPick({kind:$('newKind').value,title:$('newName').value,by:page==='cinema'?eventInfo:$('newKind').value==='Expansion'?$('parentGame').value:$('byLine').hidden?'':$('newBy').value,
       min:page==='games'?Number($('low').value):0,max:page==='games'?Number($('high').value):0});
     if(page==='games'){
       const i=guest?person:+$('keeper').value;
@@ -1702,13 +1769,13 @@ function ballot(i){
   if(!names[i])throw Error('Choose your name first.');
   const rows=library.filter(x=>hasReply(x,i)).map(x=>[x.kind,x.title,x.by,x.min,x.max,x.votes[i]===1?'Yes':x.votes[i]===-1?'No':'Pending',x.flags[i]]);
   if(!rows.length)throw Error('Record a vote, viewing status or game first.');
-  return ['Round Table votes · '+names[i],...rows.map(r=>JSON.stringify(r)),'End votes · '+rows.length].join('\n');
+  return ['Majestic Margarita Meetups votes · '+names[i],...rows.map(r=>JSON.stringify(r)),'End votes · '+rows.length].join('\n');
 }
 function parseBallot(text){
   if(text.length>1500000)throw Error('Reply too long.');
   const lines=text.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  const i=names.findIndex(n=>norm(lines[0]||'')===norm('Round Table votes · '+n));
-  if(i<0||lines.length<3||lines.at(-1)!=='End votes · '+(lines.length-2))throw Error('Paste a single, complete Round Table vote reply including the last line.');
+  const i=names.findIndex(n=>norm((lines[0]||'').replace(/^Round Table votes · /,'Majestic Margarita Meetups votes · '))===norm('Majestic Margarita Meetups votes · '+n));
+  if(i<0||lines.length<3||lines.at(-1)!=='End votes · '+(lines.length-2))throw Error('Paste a single, complete Majestic Margarita Meetups vote reply including the last line.');
   const used=new Set(),merged=library.map(x=>({...x,votes:[...x.votes],flags:[...x.flags]})),lookup=new Map(merged.map(x=>[identifier(x),x]));
   let additions=0,changed=0,changes=[],newNames=[];
   for(const l of lines.slice(1,-1)){
@@ -1746,7 +1813,7 @@ function parseBallot(text){
 }
 let transferName='';
 function present(title,body,importing=false,reply=false){
-  transferName=reply?names[person]+'-votes.txt':'Round-Table-picks.txt';
+  transferName=reply?names[person]+'-votes.txt':'Majestic-Margarita-Meetups-picks.txt';
   $('transferTitle').textContent=title;
   $('transferHelp').textContent=importing?'Paste a vote reply or open a text file. Only the named person’s listed votes change. Unlisted votes stay as they are.':
     reply?'Send this complete text or file to the host. It contains your votes, viewing choices, game collection and wishlist. Save a text file to reload them later. Send diet and drink details separately in private.':
@@ -1764,7 +1831,7 @@ $('shareList').onclick=()=>guest?showBallot():present(sections[page],listNames(a
 $('planText').onclick=()=>{
   const text=categories.map(resultText).filter(Boolean).join('\n\n');
   if(!text){notify('No shared picks yet. Try voting on the same title.');return}
-  present('Tonight’s picks','Round Table · '+listNames(active)+'\n\n'+text);
+  present('Tonight’s picks','Majestic Margarita Meetups · '+listNames(active)+'\n\n'+text);
 };
 $('readBallot').onclick=()=>present('Import votes','',true);
 function previewVotes(){
@@ -1822,7 +1889,7 @@ $('editorTab').hidden=guest;
 $('return').hidden=false;
 if(guest){
   $('choose').disabled=true;
-  $('clubTag').textContent='Round Table / Guest form';
+  $('clubTag').textContent='Majestic Margarita Meetups / Guest form';
   $('clubTitle').textContent='What’s the plan?';
   $('clubIntro').textContent='Choose your name. Use Dinner, Drinks or Desserts to send a private update. Send your entertainment votes separately.';
   $('storageHelp').textContent='No shared database. Answers stay in this tab until you save or send a reply. This page is publicly accessible. Links to IMDb and Spotify open other sites.';
